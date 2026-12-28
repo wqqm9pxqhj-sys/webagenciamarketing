@@ -119,7 +119,8 @@ details.sup[open] summary::after{transform:rotate(45deg)}
 .plans{display:grid;gap:8px;margin-top:14px}
 .plan{display:grid;grid-template-columns:auto minmax(0,1fr) 130px;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,background .2s}
 .plan.on{border-color:var(--ok);background:#f1f6ff}
-.plan input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.plan input[type=radio]{width:20px;height:20px;accent-color:var(--ok)}
+.plan.inc{border-color:#c6d8f8}.plan.inc .inp{opacity:.4}
 .plan .pn{font-weight:600;font-size:15px}
 .plan .pn small{display:block;font-weight:400;font-size:12.5px;color:var(--dim)}
 .plan .pn .rec{color:var(--rec);font-weight:600}
@@ -269,14 +270,14 @@ textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px rgba(29,
 
    <section class="card" aria-labelledby="h-pro">
     <h2 id="h-pro">Propuesta y rentabilidad</h2>
-    <p class="hint">Marca lo que le vas a proponer y ajusta la cuota. Se marca sola la fuga que más pesa hasta que toques algo.</p>
+    <p class="hint">Cada plan incluye los anteriores. Marca el que le vas a proponer y ajusta la cuota. Se marca solo el que cubre la fuga que más pesa hasta que toques algo.</p>
     <div class="plans">
-     <label class="plan" data-i="0"><input type="checkbox" id="p0"><span class="pn">Silla Llena<small>Recupera <span class="rec" id="pr0">—</span> al mes</small></span><span class="inp"><input id="c0" inputmode="numeric" aria-label="Cuota de Silla Llena"><span class="u">€</span></span></label>
-     <label class="plan" data-i="1"><input type="checkbox" id="p1"><span class="pn">Rescate de Facturación<small>Recupera <span class="rec" id="pr1">—</span> al mes</small></span><span class="inp"><input id="c1" inputmode="numeric" aria-label="Cuota de Rescate de Facturación"><span class="u">€</span></span></label>
-     <label class="plan" data-i="2"><input type="checkbox" id="p2"><span class="pn">Piloto Automático<small>Recupera <span class="rec" id="pr2">—</span> al mes</small></span><span class="inp"><input id="c2" inputmode="numeric" aria-label="Cuota de Piloto Automático"><span class="u">€</span></span></label>
+     <label class="plan" data-i="0"><input type="radio" name="plan" id="p0"><span class="pn">Silla Llena<small>Recupera <span class="rec" id="pr0">—</span> al mes</small></span><span class="inp"><input id="c0" inputmode="numeric" aria-label="Cuota de Silla Llena"><span class="u">€</span></span></label>
+     <label class="plan" data-i="1"><input type="radio" name="plan" id="p1"><span class="pn">Rescate de Facturación<small>Incluye Silla Llena. Recupera <span class="rec" id="pr1">—</span> al mes</small></span><span class="inp"><input id="c1" inputmode="numeric" aria-label="Cuota de Rescate de Facturación"><span class="u">€</span></span></label>
+     <label class="plan" data-i="2"><input type="radio" name="plan" id="p2"><span class="pn">Piloto Automático<small>Incluye los otros dos. Recupera <span class="rec" id="pr2">—</span> al mes</small></span><span class="inp"><input id="c2" inputmode="numeric" aria-label="Cuota de Piloto Automático"><span class="u">€</span></span></label>
     </div>
     <div class="gar" id="gar">
-     <div class="gh"><span class="dot"></span><span id="g-t">Marca al menos un plan.</span></div>
+     <div class="gh"><span class="dot"></span><span id="g-t">Marca un plan.</span></div>
      <p id="g-p"></p>
      <div class="kv">
       <div><b id="k-cuota">—</b><span>cuota al mes</span></div>
@@ -349,7 +350,7 @@ PLANS.forEach(function(p,i){$('c'+i).value=nf.format(p.d);
 /* cifras animadas */
 var anims=new WeakMap();
 function setNum(el,val,fmt){
- if(val===null){el.textContent='—';el.dataset.v='';return}
+ if(val===null){cancelAnimationFrame(anims.get(el));el.textContent='—';el.dataset.v='';return}
  var from=parseFloat(el.dataset.v);el.dataset.v=val;
  if(still||!isFinite(from)||from===val){el.innerHTML=fmt(val);return}
  cancelAnimationFrame(anims.get(el));var t0=performance.now(),D=420;
@@ -389,28 +390,29 @@ function run(){
  [0,1,2].forEach(function(i){var el=$('r'+(i+1)),val=r.recs[i];
   if(val===null){el.textContent=r.ok?'sin datos':'—';el.classList.add('none');el.dataset.v=''}else{el.classList.remove('none');setNum(el,val,eur)}
   $('b'+(i+1)).style.width=(val?Math.max(2,val/mx*100):0)+'%';
-  $('pr'+i).textContent=val===null?'—':eur(val)});
+  var inc=r.recs.slice(0,i+1);$('pr'+i).textContent=inc.some(function(x){return x===null})?'—':eur(inc.reduce(function(a,b){return a+b},0))});
  $('w1').textContent=r.ok?'Bajan las ausencias de '+pct(v.tasa)+' a '+pct(Math.min(v.tasa,sup.obj))+' al confirmar por WhatsApp ('+nf.format(Math.round(r.evit))+' citas al mes) y se llenan el '+pct(sup.rel)+' de los huecos que quedan ('+nf.format(Math.round(r.llen))+' citas).':'';
  $('w2').textContent=r.rec2!==null?'Unos '+nf.format(Math.round(r.ina))+' pacientes llevan más de un año sin venir ('+pct(sup.ina)+' de la base). Se escribe a '+nf.format(r.cont)+' al mes y vuelve el '+pct(sup.conv)+': unas '+nf1.format(r.vuelven)+' citas al mes.':(r.ok?'Falta el número de pacientes en la base de datos.':'');
  $('w3').textContent=r.rec3!==null?'De '+nf.format(v.consultas)+' consultas al mes, el '+pct(sup.sin)+' no recibe respuesta a tiempo y de esas acaba en cita el '+pct(sup.recu)+': unas '+nf1.format(r.citas3)+' citas al mes.':(r.ok?'Falta el número de consultas al mes.':'');
  setNum($('t-mes'),r.tot,eur);$('t-ano').textContent=r.tot===null?'—':eur(r.tot*12);
 
- /* plan: se marca solo el de la fuga que más pesa hasta que se toque */
+ /* planes acumulativos: cada uno incluye los anteriores y se paga solo su cuota */
  if(!touched){var best=-1,bv=-1;r.recs.forEach(function(x,i){if(x!==null&&x>bv){bv=x;best=i}});[0,1,2].forEach(function(i){$('p'+i).checked=i===best})}
- var cuota=0,recSel=0,n=0;
- [0,1,2].forEach(function(i){var on=$('p'+i).checked;document.querySelector('.plan[data-i="'+i+'"]').classList.toggle('on',on);
-  if(on){n++;cuota+=parse($('c'+i).value)||0;recSel+=r.recs[i]||0}});
- r.cuota=cuota;r.recSel=recSel;r.sel=[0,1,2].filter(function(i){return $('p'+i).checked});
+ var top=[2,1,0].find(function(i){return $('p'+i).checked}),n=top===undefined?0:1,cuota=n?parse($('c'+top).value)||0:0;
+ r.sel=n?[0,1,2].slice(0,top+1):[];r.top=n?top:null;
+ var recSel=r.sel.reduce(function(a,i){return a+(r.recs[i]||0)},0);
+ [0,1,2].forEach(function(i){var p=document.querySelector('.plan[data-i="'+i+'"]');p.classList.toggle('on',n===1&&i===top);p.classList.toggle('inc',n===1&&i<top)});
+ r.cuota=cuota;r.recSel=recSel;
  var g=$('gar'),x=cuota>0?recSel/cuota:null;r.x=x;r.cmax=recSel/2;
  g.className='gar';
- if(!r.ok||n===0){$('g-t').textContent=r.ok?'Marca al menos un plan.':'Faltan los datos de la fuga 1.';$('g-p').textContent='';$('k-cuota').textContent=n?eur(cuota):'—';$('k-x').textContent='—';$('k-max').textContent='—';r.gst=null}
+ if(!r.ok||n===0){$('g-t').textContent=r.ok?'Marca un plan.':'Faltan los datos de la fuga 1.';$('g-p').textContent='';$('k-cuota').textContent=n?eur(cuota):'—';$('k-x').textContent='—';$('k-max').textContent='—';r.gst=null}
  else{
   var miss=r.sel.some(function(i){return r.recs[i]===null});
   $('k-cuota').textContent=eur(cuota);$('k-x').textContent='×'+nf1.format(x);$('k-max').textContent=(recSel-cuota<0?'−':'')+eur(Math.abs(recSel-cuota));
-  if(miss){g.classList.add('a');r.gst='a';$('g-t').textContent='Falta un dato para calcularlo.';$('g-p').textContent='Uno de los planes marcados no tiene su dato. Pídeselo antes de hablar de cifras.'}
+  if(miss){g.classList.add('a');r.gst='a';$('g-t').textContent='Falta un dato para calcularlo.';$('g-p').textContent='El plan cubre una fuga que no tiene su dato. Pídeselo antes de hablar de cifras.'}
   else if(x>=2){g.classList.add('g');r.gst='g';$('g-t').textContent='Se paga solo con margen.';$('g-p').textContent='Con estos supuestos recupera '+nf1.format(x)+' veces lo que cuesta al mes.'}
-  else if(x>=1){g.classList.add('a');r.gst='a';$('g-t').textContent='Cubre la cuota, con poco margen.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Revisa los supuestos en la auditoría o súmale otra fuga.'}
-  else{g.classList.add('r');r.gst='r';$('g-t').textContent='No cubre la cuota.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Con estos números no le compensa: ajusta la cuota o propón otra fuga.'}
+  else if(x>=1){g.classList.add('a');r.gst='a';$('g-t').textContent='Cubre la cuota, con poco margen.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Revisa los supuestos en la auditoría o mira otro plan.'}
+  else{g.classList.add('r');r.gst='r';$('g-t').textContent='No cubre la cuota.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Con estos números no le compensa: ajusta la cuota o propón otro plan.'}
  }
  render()}
 
@@ -453,7 +455,7 @@ function notes(r){
  '· Rescate de Facturación: '+(r.rec2===null?'falta el dato de pacientes':eur(r.rec2)+' al mes'),
  '· Piloto Automático: '+(r.rec3===null?'falta el dato de consultas':eur(r.rec3)+' al mes'),
  '· Total: '+eur(r.tot)+' al mes',''];
- if(r.sel&&r.sel.length){L.push('PROPUESTA','· '+r.sel.map(function(i){return PLANS[i].n}).join(' + ')+' · cuota '+eur(r.cuota)+' al mes · instalación aparte (990–1.990 €)','· Recupera ×'+(r.x?nf1.format(r.x):'—')+' la cuota · le queda '+eur(r.recSel-r.cuota)+' al mes · '+(r.gst==='g'?'se paga solo con margen':r.gst==='a'?'cubre la cuota con poco margen o falta un dato':r.gst==='r'?'no cubre la cuota':'—'),'· Garantía: si en 30 días no funciona, se devuelve la instalación','')}
+ if(r.sel&&r.sel.length){L.push('PROPUESTA','· '+PLANS[r.top].n+(r.top?' (incluye '+r.sel.slice(0,-1).map(function(i){return PLANS[i].n}).join(' y ')+')':'')+' · cuota '+eur(r.cuota)+' al mes · instalación aparte (990–1.990 €)','· Recupera ×'+(r.x?nf1.format(r.x):'—')+' la cuota · le queda '+eur(r.recSel-r.cuota)+' al mes · '+(r.gst==='g'?'se paga solo con margen':r.gst==='a'?'cubre la cuota con poco margen o falta un dato':r.gst==='r'?'no cubre la cuota':'—'),'· Garantía: si en 30 días no funciona, se devuelve la instalación','')}
  L.push('PREGUNTAS PARA LA AUDITORÍA','· ¿Tenéis lista de espera? ¿Cuántas personas y cómo se lleva?','· ¿Con cuánta antelación suelen cancelar?','· ¿Qué parte de los pacientes usa WhatsApp?','· ¿Qué programa de agenda usáis? (comprobar que se puede conectar)','· ¿Quién aprobaría los mensajes en 48 horas?','· ¿Cuántas consultas llegan fuera de horario y quién las contesta?');
  return L.join('\n')}
 function render(){

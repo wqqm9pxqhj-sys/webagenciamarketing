@@ -15,5 +15,11 @@ a.b1:not(:has(.ico))::after,button.b1::after{content:"";flex:none;width:17px;hei
 }
 .b:active,.btn-cookie:active{transform:scale(.97);transition-duration:.08s}
 .b:disabled{opacity:.65;cursor:default;transform:none}
+/* botones pequeños: pie, cerrar panel, pasos del funcionamiento y pestañas */
+.foot button,.cookie-modal-close,.rows button,.tab,.hist button{transition:transform .22s cubic-bezier(.23,1,.32,1),background-color .2s,border-color .2s,box-shadow .2s,color .2s}
+.foot button:focus-visible,.cookie-modal-close:focus-visible{transform:translateY(-2px)}
+.rows button:focus-visible{transform:translateX(4px)}
+@media(hover:hover){.foot button:hover,.hist button:hover{transform:translateY(-2px)}.cookie-modal-close:hover{transform:rotate(90deg);color:var(--ink)}.rows button:hover{transform:translateX(4px)}.tab:hover{color:var(--ok)}}
+.foot button:active,.cookie-modal-close:active,.rows button:active,.hist button:active,.tab:active{transform:scale(.97)}
 @media(max-width:560px){.bar .b1::after{display:none}}
-@media(prefers-reduced-motion:reduce){.b,.b::after,.btn-cookie{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.b,.b::after,.btn-cookie,.foot button,.cookie-modal-close,.rows button,.tab,.hist button{transition:none!important;transform:none!important}}

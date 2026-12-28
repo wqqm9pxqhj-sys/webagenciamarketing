@@ -5,54 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora interna AXIONA</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#06231c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e7eaf0">
+<link rel="icon" href="/brand/favicon/favicon.svg" type="image/svg+xml">
 <style>
-/* Herramienta interna con el aspecto de la web nueva: verde muy oscuro, esmeralda para lo recuperable, coral para lo perdido */
-:root{color-scheme:dark;--bg:#061a14;--deep:#06231c;--card:#0a2c23;--card2:#0d3429;--line:#1d4a3c;--line2:#2a5a4b;--on:#eef7f3;--onm:#a9c7bc;--dim:#7e9c91;--ok:#2cc38c;--okd:#1f7a5e;--lost:#ff5b4a;--amb:#f2b632;--r:18px}
-:root[data-theme="light"]{color-scheme:dark}
+/* Herramienta interna con el aspecto de la portada: claro, azul de marca, verde solo para lo recuperable y rojo para lo perdido */
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/geist-var.woff2) format('woff2')}
+:root{color-scheme:light;--bg:#f8fafc;--deep:#fff;--card:#fff;--line:#e1e7f0;--line2:#c9d3e2;--on:#0d1b33;--onm:#4f5d75;--dim:#627088;--ok:#1d57c9;--rec:#0f7a55;--lost:#c23f2a;--amb:#8a5a00;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--on);font:400 16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-h1,h2,h3,h4{font-family:"Hanken Grotesk",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+body{background:var(--bg);color:var(--on);font:400 16px/1.55 Geist,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Geist,system-ui,sans-serif;font-weight:600;letter-spacing:-.022em;line-height:1.1}
 .wrap{width:min(1240px,100%);margin:0 auto;padding:0 max(16px,4vw)}
 .num{font-variant-numeric:tabular-nums}
 
-/* cabecera con la topografía */
-.hero{position:relative;background:var(--deep);overflow:hidden;border-bottom:1px solid var(--line)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
-.hero.no-gl{background:radial-gradient(120% 140% at 85% 0%,#0f4a39,#06231c 60%)}
-.hero .wrap{position:relative;z-index:1;padding-top:18px;padding-bottom:clamp(30px,5vw,56px)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 18px "Hanken Grotesk",sans-serif;letter-spacing:.02em}
-.logo i{width:18px;height:18px;border-radius:5px;background:var(--ok);box-shadow:inset 0 0 0 4px #0c3a2d}
-.tag{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);padding:6px 12px;border-radius:99px;border:1px solid #2cc38c55;background:#06231ccc}
-.navb{display:flex;gap:8px;flex-wrap:wrap}
-.hero h1{font-size:clamp(34px,5.2vw,64px);margin-top:clamp(28px,5vw,56px);max-width:15ch}
-.hero h1 span{color:var(--onm)}
-.hero p{color:var(--onm);max-width:58ch;margin-top:14px;font-size:clamp(15px,1.4vw,17px)}
+/* cabecera */
+.bar0{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(1200px,100% - 32px);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 22px;border-radius:16px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(13,27,51,.05),0 14px 36px -16px rgba(13,27,51,.28)}
+.bar0 img{display:block;height:28px;width:auto}
+.tag{font-size:14px;font-weight:600;color:var(--ok);padding:6px 14px;border-radius:99px;border:1px solid #c6d8f8;background:#f1f6ff}
+.navb{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero{background:radial-gradient(60% 90% at 78% 40%,#dbe6fb 0,transparent 70%),#e7eaf0}
+.hero .wrap{padding-top:clamp(120px,12vw,150px);padding-bottom:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:18ch;text-wrap:balance;padding-bottom:.08em;background:linear-gradient(95deg,#0d1b33 12%,#1d57c9 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--onm);max-width:62ch;margin-top:18px;font-size:clamp(16px,1.4vw,18px)}
 
-/* botones animados como en la web */
-.b{--h:44px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 18px;border-radius:99px;font:600 14.5px Inter,sans-serif;cursor:pointer;border:1px solid var(--line2);background:#06231c;color:var(--on);text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;white-space:nowrap}
+/* botones */
+.b{--h:44px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 18px;border-radius:12px;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line2);background:#fff;color:var(--on);text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;white-space:nowrap}
 .b:hover{border-color:var(--ok);transform:translateY(-1px)}
 .b:active{transform:translateY(0) scale(.98)}
 .b:focus-visible,input:focus-visible,summary:focus-visible,.tab:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
-.b1{background:var(--ok);border-color:var(--ok);color:#03130e;padding-right:6px}
-.b1 .ico{width:32px;height:32px;border-radius:50%;background:#03130e;color:var(--ok);display:grid;place-items:center;overflow:hidden;position:relative}
+.b1{background:var(--ok);border-color:var(--ok);color:#fff;padding-right:8px}
+.b1 .ico{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
 .b1 .ico svg{width:15px;height:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .b1:hover .ico svg{transform:translateX(3px)}
 .b.sm{--h:38px;font-size:13.5px;padding:0 14px}
-.b.ghost{background:transparent}
+.b.ghost{background:#fff}
 
 /* rejilla principal */
-main{padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
+main.wrap{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,96px)}
 .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
 .col{display:grid;gap:clamp(14px,2vw,20px);min-width:0}
-.sticky{position:sticky;top:16px}
+.sticky{position:sticky;top:96px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,26px);min-width:0}
 .card h2{font-size:clamp(19px,1.8vw,22px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card h2 .k{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.card h2 .k{font:600 14px Geist,system-ui,sans-serif;color:var(--ok)}
 .card .hint{font-size:13.5px;color:var(--dim);margin-top:6px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .fields .full{grid-column:1/-1}
@@ -60,11 +55,11 @@ main{padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
 .f label{font-size:13.5px;font-weight:500;color:var(--onm)}
 .f label b{color:var(--ok);font-weight:600}
 .inp{display:flex;align-items:center;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--deep);transition:border-color .2s,box-shadow .2s}
-.inp:focus-within{border-color:var(--ok);box-shadow:0 0 0 3px #2cc38c2e}
+.inp:focus-within{border-color:var(--ok);box-shadow:0 0 0 3px rgba(29,87,201,.16)}
 .inp{min-width:0}
-.inp input{flex:1 1 0;width:0;min-width:0;height:100%;background:none;border:0;color:var(--on);font:500 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding:0 14px}
+.inp input{flex:1 1 0;width:0;min-width:0;height:100%;background:none;border:0;color:var(--on);font:500 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:0 14px}
 .inp input:focus{outline:none}
-.inp input::placeholder{color:#5d7a70}
+.inp input::placeholder{color:#8390a5}
 .inp .u{padding:0 14px 0 0;color:var(--dim);font-size:14px}
 .f.bad .inp{border-color:var(--lost)}
 .sec{font-size:12.5px;color:var(--dim);margin-top:2px}
@@ -72,10 +67,10 @@ main{padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
 /* supuestos */
 details.sup summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.sup summary::-webkit-details-marker{display:none}
-details.sup summary::after{content:"+";font:500 24px/1 Inter;color:var(--ok);transition:transform .2s}
+details.sup summary::after{content:"+";font:500 24px/1 Geist;color:var(--ok);transition:transform .2s}
 details.sup[open] summary::after{transform:rotate(45deg)}
 .sup .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.sup .grp h3{font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--onm)}
+.sup .grp h3{font:600 15px Geist,system-ui,sans-serif;letter-spacing:0;color:var(--on)}
 .sup .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sup .inp{height:42px}
 .sup .inp input{font-size:15px}
@@ -91,15 +86,15 @@ details.sup[open] summary::after{transform:rotate(45deg)}
 
 /* resultados */
 .loss .lbl{font-size:14.5px;color:var(--onm)}
-.big{font:800 clamp(48px,6.4vw,88px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.04em;color:var(--lost);margin-top:8px;font-variant-numeric:tabular-nums}
+.big{font:600 clamp(48px,6.4vw,88px)/1 Geist,system-ui,sans-serif;letter-spacing:-.04em;color:var(--lost);margin-top:8px;font-variant-numeric:tabular-nums}
 .big small{font-size:.4em;color:var(--onm);font-weight:700;letter-spacing:0;margin-left:.15em}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.two b{display:block;font:800 clamp(24px,2.4vw,32px) "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.two b{display:block;font:600 clamp(24px,2.4vw,32px) Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .two span{font-size:13.5px;color:var(--onm)}
 .bench{margin-top:16px;display:grid;gap:8px}
-.scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#1f7a5e 0 40%,#f2b632 40% 63%,#ff5b4a 63% 100%);opacity:.9}
-.scale .band{position:absolute;top:-4px;bottom:-4px;border:1px dashed #eef7f3aa;border-radius:6px}
-.scale .pin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--on);box-shadow:0 0 0 4px #06231c;transform:translate(-50%,-50%);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#18a574 0 40%,#eab54a 40% 63%,#e0563f 63% 100%);opacity:.9}
+.scale .band{position:absolute;top:-4px;bottom:-4px;border:1px dashed #66748c;border-radius:6px}
+.scale .pin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--on);box-shadow:0 0 0 3px #fff,0 2px 8px 3px rgba(13,27,51,.25);transform:translate(-50%,-50%);transition:left .4s cubic-bezier(.2,.8,.2,1)}
 .bench p{font-size:13.5px;color:var(--onm)}
 .bench .ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
 
@@ -109,37 +104,37 @@ details.sup[open] summary::after{transform:rotate(45deg)}
 .rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .rl .n{font-size:15px;font-weight:500}
 .rl .n small{display:block;font-size:12px;color:var(--dim);font-weight:400}
-.rl .v{font:800 22px "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rl .v.none{font:500 13.5px Inter,sans-serif;color:var(--dim)}
-.bar{height:8px;border-radius:99px;background:#0d3d30;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1f7a5e,#2cc38c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rl .v{font:600 22px Geist,system-ui,sans-serif;color:var(--rec);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rl .v.none{font:500 13.5px Geist,system-ui,sans-serif;color:var(--dim)}
+.bar{height:8px;border-radius:99px;background:#e6ecf5;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:#18a574;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .row .why{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.45}
-.tot{margin-top:14px;padding:16px;border-radius:14px;background:#2cc38c12;border:1px solid #2cc38c40;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tot{margin-top:14px;padding:16px;border-radius:14px;background:#e4f6ef;border:1px solid #bfe6d6;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .tot .t{font-size:14px;color:var(--onm)}
-.tot b{font:800 clamp(26px,2.8vw,34px) "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums}
+.tot b{font:600 clamp(26px,2.8vw,34px) Geist,system-ui,sans-serif;color:var(--rec);font-variant-numeric:tabular-nums}
 .tot b small{font-size:.45em;color:var(--onm);font-weight:600}
 .caveat{font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.5}
 
 /* propuesta y garantía */
 .plans{display:grid;gap:8px;margin-top:14px}
 .plan{display:grid;grid-template-columns:auto minmax(0,1fr) 130px;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,background .2s}
-.plan.on{border-color:#2cc38c88;background:#2cc38c0d}
+.plan.on{border-color:var(--ok);background:#f1f6ff}
 .plan input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
 .plan .pn{font-weight:600;font-size:15px}
 .plan .pn small{display:block;font-weight:400;font-size:12.5px;color:var(--dim)}
-.plan .pn .rec{color:var(--ok);font-weight:600}
+.plan .pn .rec{color:var(--rec);font-weight:600}
 .plan .inp{height:40px}
 .plan .inp input{font-size:15px;padding:0 8px 0 12px;text-align:right}
 .gar{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line);display:grid;gap:8px}
 .gar .gh{display:flex;align-items:center;gap:10px;font-weight:600}
 .gar .dot{width:12px;height:12px;border-radius:50%;flex:none}
-.gar.g{border-color:#2cc38c66;background:#2cc38c10}.gar.g .dot{background:var(--ok)}
-.gar.a{border-color:#f2b63266;background:#f2b63210}.gar.a .dot{background:var(--amb)}
-.gar.r{border-color:#ff5b4a66;background:#ff5b4a10}.gar.r .dot{background:var(--lost)}
+.gar.g{border-color:#bfe6d6;background:#e4f6ef}.gar.g .dot{background:#18a574}
+.gar.a{border-color:#ecd9a8;background:#fdf6e4}.gar.a .dot{background:#d99a1c}
+.gar.r{border-color:#f0c4bb;background:#fdeeea}.gar.r .dot{background:var(--lost)}
 .gar p{font-size:13.5px;color:var(--onm)}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
-.kv div{padding:10px;border-radius:10px;background:#06231c}
-.kv b{display:block;font:800 19px "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.kv div{padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.kv b{display:block;font:600 19px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .kv span{font-size:12px;color:var(--dim)}
 
 /* textos para enviar */
@@ -149,8 +144,8 @@ details.sup[open] summary::after{transform:rotate(45deg)}
 .tab[aria-selected="true"]{color:var(--on);border-color:var(--ok)}
 .ohead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ohead .lbl2{font-size:13.5px;color:var(--dim)}
-textarea{width:100%;min-height:380px;margin-top:14px;resize:vertical;border-radius:14px;border:1px solid var(--line2);background:var(--deep);color:var(--on);padding:16px;font:400 15px/1.6 Inter,sans-serif}
-textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px #2cc38c2e}
+textarea{width:100%;min-height:380px;margin-top:14px;resize:vertical;border-radius:14px;border:1px solid var(--line2);background:var(--deep);color:var(--on);padding:16px;font:400 15px/1.6 Geist,system-ui,sans-serif}
+textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px rgba(29,87,201,.16)}
 .oacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .oacts label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--onm);margin-right:auto}
 .oacts input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
@@ -159,36 +154,30 @@ textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px #2cc38c2
 .foot{font-size:12.5px;color:var(--dim);margin-top:28px;overflow-wrap:anywhere}
 
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
-@media(max-width:560px){.fields,.sup .fields{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:auto minmax(0,1fr);}.plan .inp{grid-column:2}.kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kv div:last-child{grid-column:1/-1}.two{gap:10px}}
+@media(max-width:560px){.bar0{top:10px;height:58px}.bar0 img{height:24px}.fields,.sup .fields{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:auto minmax(0,1fr);}.plan .inp{grid-column:2}.kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kv div:last-child{grid-column:1/-1}.two{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
- body{background:#fff;color:#0b1a15}
- .hero canvas,.navb,.sup,.histc,.out .tabs,.oacts,.hero p{display:none!important}
- .hero{background:#fff;border:0}.hero h1{color:#0b1a15;margin-top:8px}
- .card{background:#fff;border-color:#cfdcd7;break-inside:avoid}
+ body{background:#fff;color:#0d1b33}
+ .bar0,.navb,.sup,.histc,.out .tabs,.oacts,.hero p{display:none!important}
+ .hero{background:#fff}.hero .wrap{padding-top:0;padding-bottom:12px}.hero h1{background:none;color:#0d1b33}
+ .card{background:#fff;border-color:#d5dde9;break-inside:avoid}
  .grid{grid-template-columns:1fr 1fr}.sticky{position:static}
- .inp{background:#fff;border-color:#cfdcd7}.inp input{color:#0b1a15}
- textarea{background:#fff;color:#0b1a15;min-height:0;height:auto;border:0}
- .f label,.two span,.rl .n small,.row .why,.caveat,.bench p,.gar p,.kv span,.loss .lbl,.tot .t{color:#3c5149}
- .kv div{background:#f1f6f4}
+ .inp{background:#fff;border-color:#d5dde9}.inp input{color:#0d1b33}
+ textarea{background:#fff;color:#0d1b33;min-height:0;height:auto;border:0}
+ .f label,.two span,.rl .n small,.row .why,.caveat,.bench p,.gar p,.kv span,.loss .lbl,.tot .t{color:#4f5d75}
+ .kv div{background:#f8fafc}
 }
 </style>
 </head>
 <body>
-<header class="hero" id="hero"><canvas id="fx" aria-hidden="true"></canvas>
+<header class="bar0"><a href="/" aria-label="AXIONA Systems, ir a la web"><img src="/brand/horizontal/axiona-horizontal-azul-sobre-claro.svg" alt="AXIONA Systems" width="101" height="28"></a><span class="tag">Uso interno</span></header>
+<div class="hero" id="hero">
  <div class="wrap">
-  <nav>
-   <div class="logo"><i></i>AXIONA</div>
-   <div class="navb">
-    <span class="tag">Uso interno</span>
-    <button class="b sm ghost" type="button" id="print">Imprimir resumen</button>
-    <button class="b sm ghost" type="button" id="reset">Nuevo cálculo</button>
-   </div>
-  </nav>
-  <h1>Cálculo de las tres fugas <span>de una clínica.</span></h1>
+  <h1>Cálculo de las tres fugas de una clínica.</h1>
   <p>Metes los datos que te llegan del formulario del desglose y sale el cálculo, el plan que encaja, si se paga solo y el correo listo para enviar. No se indexa y no hay enlaces desde la web.</p>
+  <div class="navb"><button class="b sm ghost" type="button" id="print">Imprimir resumen</button><button class="b sm ghost" type="button" id="reset">Nuevo cálculo</button></div>
  </div>
-</header>
+</div>
 
 <main class="wrap">
  <div class="grid">
@@ -494,100 +483,6 @@ $('print').addEventListener('click',function(){var prev=mailTab;mailTab='notes';
 F.forEach(function(k){$(k).addEventListener('input',run)});
 hist();run();
 })();
-</script>
-<script>
-/* Topografía: curvas de nivel vivas (WebGL2), paleta AXIONA */
-{
-const FS=`#version 300 es
-precision highp float;
-uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;uniform float u_hover;uniform float u_dpr;uniform vec2 u_center;
-out vec4 o;
-uniform vec3 u_c1;uniform vec3 u_c2;uniform vec3 u_c3;uniform vec3 u_c4;
-#define CORAL u_c1
-#define GELO u_c2
-#define ANIL u_c3
-#define ABISMO u_c4
-float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float grain(vec2 p){uvec2 q=uvec2(ivec2(p)+4096);uint h=(q.x*1597334677u)^(q.y*3812015801u);h=(h^(h>>16u))*0x45d9f3bu;h^=h>>16u;return float(h)/4294967295.0;}
-const float N=28.0;
-float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.0-15.0)+10.0);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
-float terrain(vec2 q){float h=0.64*vnoise(q);h+=0.28*vnoise(mat2(0.8,0.6,-0.6,0.8)*q*1.85+vec2(3.1,7.7));h+=0.08*vnoise(mat2(0.6,-0.8,0.8,0.6)*q*3.3+vec2(9.4,1.3));return h;}
-float relief(vec2 p,float t,vec2 m){
- vec2 q=p*0.9;
- vec2 w=vec2(vnoise(q*0.45+vec2(t,3.1)),vnoise(q*0.45+vec2(7.4,-t)))-0.5;
- float h=terrain(q+0.22*w+vec2(t*0.5,-t*0.3));
- h+=0.12*(vnoise(q*0.6+vec2(11.0,5.0))-0.5)*sin(t*6.0+vnoise(q*0.35)*6.28);
- float asp=u_res.x/u_res.y;
- float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.55,-0.15,p.y);
- h=mix(0.42+0.3*(h-0.42),h,0.15+0.85*side);
- vec2 d=p-m;h+=0.34*u_hover*exp(-dot(d,d)*12.0);
- return h;}
-void main(){
- float asp=u_res.x/u_res.y;
- vec2 p=(gl_FragCoord.xy-0.5*u_res)/u_res.y;
- vec2 m=(u_mouse-0.5)*vec2(asp,1.0);
- float t=u_time*0.05;
- p*=asp<1.0?1.25:1.0;m*=asp<1.0?1.25:1.0;
- float h=relief(p,t,m);
- float e=0.004;
- vec2 g=vec2(relief(p+vec2(e,0.0),t,m)-h,relief(p+vec2(0.0,e),t,m)-h)/e;
- vec3 nrm=normalize(vec3(-g*0.12,1.0));
- float shade=dot(nrm,normalize(vec3(-0.6,0.7,0.55)));
- float f=h*N;float fw=max(fwidth(f),1e-4);float k=floor(f+0.5);float dpx=abs(f-k)/fw;
- bool master=mod(k,5.0)==0.0;
- float px=max(u_dpr,0.5);
- float hw=(master?1.25:0.55)*px;
- float core=1.0-smoothstep(hw-0.5,hw+0.7,dpx);
- float glow=exp(-dpx/((master?7.0:3.5)*px));
- float slope=smoothstep(0.1,0.32,length(g));core*=slope;glow*=slope;
- float a=clamp((h-0.25)/0.6,0.0,1.0);
- vec3 lc=mix(ANIL,GELO,smoothstep(0.1,0.55,a));lc=mix(lc,CORAL,smoothstep(0.5,0.82,a));
- float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.7,-0.1,p.y);
- float lit=0.25+0.75*side;
- float strength=(master?1.0:0.62)*lit;
- vec3 bg=ABISMO*(0.55+0.35*a);
- bg*=0.6+0.8*clamp(shade,0.0,1.0);
- bg+=mix(ANIL,CORAL,a)*0.035*side;
- vec3 col=bg;
- col+=lc*glow*(master?0.32:0.2)*lit;
- col=mix(col,mix(lc,vec3(1.0),master?0.25:0.1),core*strength);
- col*=smoothstep(2.0,0.4,length(p*vec2(0.55,0.9)));
- col+=(grain(gl_FragCoord.xy)-0.5)*0.025;
- o=vec4(col,1.0);}`;
-const VS=`#version 300 es
-void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0.0,1.0);}`;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hex=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
-/* cumbre esmeralda, ladera verde muy claro, valle verde medio, fondo verde muy oscuro */
-const PAL=['#2cc38c','#dcefe6','#1f7a5e','#06231c'];
-const topo=(cv,host)=>{
- const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
- if(!gl){host.classList.add('no-gl');return null}
- const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){host.classList.add('no-gl');return null}
- gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());
- const U=n=>gl.getUniformLocation(pr,n);
- ['u_c1','u_c2','u_c3','u_c4'].forEach((n,i)=>gl.uniform3fv(U(n),hex(PAL[i])));gl.uniform2f(U('u_center'),0,0);
- const uRes=U('u_res'),uT=U('u_time'),uM=U('u_mouse'),uH=U('u_hover'),uD=U('u_dpr');
- let scale=1;const size=()=>{scale=Math.min(devicePixelRatio||1,2)*.5;const w=Math.max(2,Math.round(host.clientWidth*scale)),h=Math.max(2,Math.round(host.clientHeight*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(uRes,w,h);gl.uniform1f(uD,scale)};
- const target={x:.7,y:.5,h:0},cur={x:.7,y:.5,h:0};
- const onMove=e=>{const r=host.getBoundingClientRect();target.x=(e.clientX-r.left)/r.width;target.y=1-(e.clientY-r.top)/r.height;target.h=1;if(still)frame(performance.now())};
- const onLeave=()=>{target.h=0;if(still)frame(performance.now())};
- host.addEventListener('pointermove',onMove,{passive:true});host.addEventListener('pointerleave',onLeave);
- let raf=0,vis=false,last=performance.now();const t0=performance.now();
- const frame=now=>{raf=0;const dt=Math.min(.1,(now-last)/1000)||1/60;last=now;const fps=1/dt;
-  const kp=1-Math.pow(.94,60/fps),kh=1-Math.pow(.96,60/fps);
-  if(still){cur.x=target.x;cur.y=target.y;cur.h=target.h}else{cur.x+=(target.x-cur.x)*kp;cur.y+=(target.y-cur.y)*kp;cur.h+=(target.h-cur.h)*kh}
-  size();gl.uniform1f(uT,still?18:(now-t0)/1000);gl.uniform2f(uM,cur.x,cur.y);gl.uniform1f(uH,cur.h);gl.drawArrays(gl.TRIANGLES,0,3);
-  if(vis&&!still)raf=requestAnimationFrame(frame)};
- const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}},{rootMargin:'100px'});io.observe(host);
- const ro=new ResizeObserver(()=>{if(!raf)raf=requestAnimationFrame(frame)});ro.observe(host);
- return{dispose(){cancelAnimationFrame(raf);io.disconnect();ro.disconnect();host.removeEventListener('pointermove',onMove);host.removeEventListener('pointerleave',onLeave);gl.getExtension('WEBGL_lose_context')?.loseContext()}};
-};
-topo(document.getElementById('fx'),document.getElementById('hero'));
-}
-
 </script>
 </body>
 </html>

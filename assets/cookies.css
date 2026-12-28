@@ -1,0 +1,71 @@
+/* Aviso de cookies. El HTML lo crea assets/cookie-consent.js */
+.ck-veil[hidden],.ck-toast[hidden]{display:none!important}
+.ck-veil{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
+.ck-veil::before{content:"";position:absolute;inset:0;background:rgba(12,27,54,.44);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:ck-fade .4s ease both}
+.ck-lock{overflow:hidden}
+/* en las páginas legales no tapa el texto: se puede leer antes de decidir */
+.ck-veil.libre{inset:auto auto 0 0;display:block;pointer-events:none}.ck-veil.libre::before{display:none}.ck-veil.libre .ck{pointer-events:auto}
+.ck{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:30px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(12,27,54,.55),0 0 0 1px rgba(13,27,51,.06);animation:ck-in .6s cubic-bezier(.16,1,.3,1) both}
+.libre .ck{width:min(430px,100vw - 32px)}
+.ck:focus{outline:none}
+.ck h2{margin:18px 0 0;max-width:none;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.ck p{margin:10px 0 0;max-width:none;font-size:16px;line-height:1.5;color:var(--mut)}
+.ck p a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ck-ico,.ck h2,.ck>p,.ck-btns{animation:ck-up .55s cubic-bezier(.16,1,.3,1) both}
+.ck h2{animation-delay:.1s}.ck>p{animation-delay:.16s}.ck-btns{animation-delay:.22s}
+/* galleta */
+.ck-ico{display:block;width:76px;height:76px;overflow:visible}
+.ck-ico g,.ck-ico circle,.ck-ico ellipse{transform-box:fill-box;transform-origin:center}
+.ck-gal{animation:ck-gira .9s .1s cubic-bezier(.2,1.3,.4,1) both,ck-flota 5s 1.2s ease-in-out infinite}
+.ck-chip{animation:ck-pop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.45s + var(--i)*.08s)}
+.ck-miga{animation:ck-miga .7s .8s cubic-bezier(.16,1,.3,1) both}
+/* botones: aceptar y rechazar, con el mismo peso visual */
+.ck-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.ck .btn-cookie{min-height:52px;padding:0 14px;border:1px solid var(--brand);border-radius:14px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.ck .btn-cookie-config{grid-column:1/-1;border-color:var(--line);background:#fff;color:var(--ink)}
+/* preferencias, se despliegan en la misma tarjeta */
+.ck-mas{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),opacity .3s,visibility 0s .45s}
+.ck.abierto .ck-mas{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),opacity .35s .08s,visibility 0s}
+.ck-mas>div{overflow:hidden;min-height:0}
+.ck-cat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;transition:background-color .25s,border-color .25s}
+.ck-mas .ck-cat:first-child{margin-top:20px}
+label.ck-cat{cursor:pointer}
+.ck-cat b{font-size:16px;font-weight:600;color:var(--ink)}
+.ck-cat small{grid-column:1;font-size:14px;line-height:1.4;color:var(--mut)}
+.ck-cat i{grid-column:2;grid-row:1/3;font-style:normal;font-size:13.5px;font-weight:600;color:var(--brand)}
+.ck-cat:has(input:checked){background:var(--tint);border-color:#b9cff5}
+.ck-cat input{-webkit-appearance:none;appearance:none;grid-column:2;grid-row:1/3;position:relative;width:48px;height:28px;margin:0;border-radius:99px;background:#7f8da5;cursor:pointer;transition:background-color .25s}
+.ck-cat input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:99px;background:#fff;box-shadow:0 2px 5px rgba(13,27,51,.3);transition:transform .35s cubic-bezier(.2,1.4,.4,1),width .2s}
+.ck-cat input:checked{background:var(--brand)}.ck-cat input:checked::after{transform:translateX(20px)}
+.ck-cat:active input:not(:checked)::after{width:26px}
+.ck-cat input:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.ck-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--mut);cursor:pointer}
+.ck-x[hidden]{display:none}.ck-x svg{width:18px;height:18px}
+.ck-x:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* salida y confirmación */
+.ck-veil.fuera{pointer-events:none}.ck-veil.fuera::before{animation:ck-fade .28s ease reverse both}
+.ck-veil.fuera .ck{animation:ck-out .28s cubic-bezier(.4,0,1,1) both}
+.ck-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:2000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);padding:13px 20px 13px 14px;border-radius:16px;background:var(--navy);color:#fff;font-size:15px;line-height:1.35;font-weight:500;box-shadow:0 24px 50px -20px rgba(12,27,54,.7);transform:translateX(-50%);animation:ck-toast .5s cubic-bezier(.16,1,.3,1) both}
+.ck-toast.fuera{animation:ck-toast-out .3s ease both}
+.ck-toast svg{flex:none;width:28px;height:28px}
+.ck-toast path{stroke-dasharray:20;animation:ck-traza .45s .25s ease-out both}
+@keyframes ck-fade{from{opacity:0}}
+@keyframes ck-in{from{opacity:0;transform:translateY(36px) scale(.96)}}
+@keyframes ck-out{to{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes ck-up{from{opacity:0;transform:translateY(14px)}}
+@keyframes ck-gira{from{opacity:0;transform:rotate(-120deg) scale(.3)}}
+@keyframes ck-flota{50%{transform:translateY(-3px) rotate(7deg)}}
+@keyframes ck-pop{from{opacity:0;transform:scale(0)}}
+@keyframes ck-miga{from{opacity:0;transform:translate(-14px,12px) scale(.2)}}
+@keyframes ck-toast{from{opacity:0;transform:translate(-50%,30px)}}
+@keyframes ck-toast-out{to{opacity:0;transform:translate(-50%,16px)}}
+@keyframes ck-traza{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@media(max-width:560px){
+ .ck-veil::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,27,54,.55)}
+ .ck-veil{place-items:end stretch;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+ .ck,.libre .ck{width:100%;padding:22px}.ck-veil.libre{right:0}
+ .ck h2{font-size:23px;margin-top:14px}.ck p{font-size:15.5px}.ck-ico{width:60px;height:60px}
+ .ck-btns{margin-top:18px}.ck .btn-cookie{font-size:15.5px;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){.ck-veil *,.ck-veil::before,.ck-toast,.ck-toast *{animation:none!important;transition:none!important}}
+@media print{.ck-veil,.ck-toast{display:none!important}}

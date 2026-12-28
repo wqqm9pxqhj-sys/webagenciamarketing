@@ -113,39 +113,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--brand);curs
 /* cierre */
 .end{background:radial-gradient(60% 90% at 50% 100%,#dbe6fb,transparent 70%),var(--hero)}.end .head{margin-bottom:0}.end .btns{justify-content:center;margin-top:32px}.end .mail{font-size:16px;margin-top:18px}
 .foot{background:var(--navy);color:#c3d0e6;font-size:15px;padding:44px 0}.foot .in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.foot img{height:30px;display:block}.foot nav{display:flex;gap:22px;flex-wrap:wrap}.foot a,.foot button{color:inherit;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer}.foot a:hover,.foot button:hover{color:#fff}.foot :focus-visible{outline-color:#8db8ff}
-/* ---------- aviso de cookies (el HTML lo crea assets/cookie-consent.js) ---------- */
-.cookie-banner[hidden],.cookie-modal-backdrop[hidden]{display:none}
-.cookie-banner .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.cookie-banner{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2000;max-width:500px;background:var(--bg);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 24px 60px -20px rgba(3,20,15,.6),0 0 0 1px var(--line)}
-.cookie-banner-inner{display:grid;gap:14px}
-.cookie-banner-text p{margin:0;max-width:none;font-size:14px;line-height:1.5;color:var(--mut)}
-.cookie-banner-text a,.cookie-modal>p a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.cookie-banner-actions,.cookie-modal-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn-cookie{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform 160ms ease-out}
-.btn-cookie:active{transform:scale(.97)}
-/* aceptar y rechazar, con el mismo peso visual */
-.btn-cookie-accept,.btn-cookie-reject{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn-cookie:focus-visible,.cookie-modal-close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.cookie-modal-backdrop{position:fixed;inset:0;z-index:2100;overscroll-behavior:contain;background:rgba(6,35,28,.65);display:flex;align-items:center;justify-content:center;padding:16px}
-.cookie-modal{position:relative;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:30px}
-.cookie-modal h2{font-size:24px;line-height:1.2;margin:0 0 12px;padding-right:30px;max-width:none}
-.cookie-modal>p{margin:0 0 12px;max-width:none;font-size:15px;color:var(--mut)}
-.cookie-category{border-top:1px solid var(--line);padding:18px 0}
-.cookie-category-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.cookie-category-head h3{margin:0;font-size:17px}
-.cookie-category p{margin:6px 0 0;max-width:none;font-size:14.5px;color:var(--mut)}
-.cookie-locked{font-size:13px;color:var(--mut)}
-.cookie-switch{position:relative;display:inline-block;width:44px;height:24px;flex:none}
-.cookie-switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.cookie-switch .track{position:absolute;inset:0;border-radius:999px;background:#8a9c95;transition:background-color 200ms ease;pointer-events:none}
-.cookie-switch .thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform 200ms ease-out;pointer-events:none}
-.cookie-switch input:checked~.track{background:var(--brand)}
-.cookie-switch input:checked~.thumb{transform:translateX(20px)}
-.cookie-switch input:focus-visible~.track{outline:2px solid var(--brand);outline-offset:2px}
-.cookie-modal-actions{border-top:1px solid var(--line);padding-top:22px}
-.cookie-modal-close{position:absolute;top:18px;right:18px;padding:8px;border:0;background:none;color:var(--mut);cursor:pointer}
-.cookie-modal-close svg{display:block;width:18px;height:18px}
-@media(max-width:900px){.cookie-banner{left:8px;right:8px;max-width:none;padding:14px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}.btn-cookie{flex:1 1 auto;padding:0 10px;font-size:14.5px}}
 @media(max-width:900px){
  .bar .links{display:none}.bar{top:10px;height:58px;padding-left:16px}.bar img{height:24px}
  .in{width:min(1200px,100% - 40px)}
@@ -158,6 +125,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--brand);curs
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/botones.css" />
+<link rel="stylesheet" href="/assets/cookies.css" />
 </head>
 <body>
 <header class="bar"><a href="#inicio" aria-label="AXIONA Systems, inicio"><img src="/brand/horizontal/axiona-horizontal-azul-sobre-claro.svg" alt="AXIONA Systems" width="101" height="28"></a><nav class="links" aria-label="Principal"><a href="#fugas">Cómo funciona</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav><a class="b b1" href="#cierre">Pide una llamada</a></header>

@@ -72,9 +72,14 @@
   }
 
   // ---------- UI ----------
-  var banner, modalBackdrop, modal, toggleAnaliticas, toggleMarketing;
-  var returnFocusEl = null;
-  var bannerWasOpen = false;
+  // Una sola tarjeta: el aviso, con las preferencias desplegables dentro.
+  // En las páginas legales no bloquea la lectura; en el resto sale centrada.
+  // Con ?cookies en la dirección se muestra siempre, para poder revisarla.
+  var LEGAL = /^\/(aviso-legal|politica-)/.test(location.pathname);
+  var FORCE = /[?&]cookies(=|&|$)/.test(location.search);
+  var quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var veil, card, closeBtn, mainBtn, inA, inM, toast;
+  var returnFocusEl = null, fromFooter = false, blocking = false, outTimer, toastTimer;
 
   function el(html) {
     var t = document.createElement('template');
@@ -83,181 +88,131 @@
   }
 
   function buildUI() {
-    banner = el(
-      '<div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-labelledby="cookieBannerTitle" hidden>' +
-        '<div class="cookie-banner-inner">' +
-          '<div class="cookie-banner-text">' +
-            '<h2 id="cookieBannerTitle" class="visually-hidden">Uso de cookies</h2>' +
-            '<p>Usamos cookies propias necesarias para el funcionamiento del sitio. Con tu permiso, también podríamos usar cookies analíticas y de marketing. Puedes aceptarlas, rechazarlas o elegir cuáles en <a href="/politica-cookies">nuestra política de cookies</a>.</p>' +
-          '</div>' +
-          '<div class="cookie-banner-actions">' +
+    veil = el(
+      '<div class="ck-veil" hidden>' +
+        '<div class="ck" role="dialog" aria-labelledby="ckTitle" aria-describedby="ckText" tabindex="-1">' +
+          '<button type="button" class="ck-x cookie-modal-close" data-action="close" aria-label="Cerrar sin cambiar nada" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+          '<svg class="ck-ico" viewBox="0 0 76 76" aria-hidden="true">' +
+            '<defs><linearGradient id="ckG" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a9c6ff"/><stop offset="1" stop-color="#5f90ee"/></linearGradient>' +
+            '<mask id="ckM"><rect width="76" height="76" fill="#fff"/><circle cx="62" cy="13" r="13" fill="#000"/><circle cx="69" cy="30" r="8" fill="#000"/></mask></defs>' +
+            '<g class="ck-gal"><g mask="url(#ckM)"><circle cx="36" cy="42" r="31" fill="#2f63c9"/><circle cx="36" cy="38" r="31" fill="url(#ckG)"/><path d="M11 32a26 26 0 0 1 21-19" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g>' +
+            '<circle class="ck-chip" style="--i:0" cx="27" cy="29" r="4.500" fill="#0d1b33"/><circle class="ck-chip" style="--i:1" cx="45" cy="36" r="5" fill="#1d57c9"/><circle class="ck-chip" style="--i:2" cx="22" cy="46" r="4" fill="#1d57c9"/><circle class="ck-chip" style="--i:3" cx="37" cy="54" r="4.500" fill="#0d1b33"/><circle class="ck-chip" style="--i:4" cx="55" cy="49" r="3.200" fill="#0d1b33"/></g>' +
+            '<circle class="ck-miga" cx="64" cy="14" r="3.500" fill="#7ca6f5"/><circle class="ck-miga" cx="72" cy="24" r="2.200" fill="#a9c6ff"/>' +
+          '</svg>' +
+          '<h2 id="ckTitle">Tú decides las cookies</h2>' +
+          '<p id="ckText">Hoy usamos una sola: la que recuerda lo que elijas aquí. Si más adelante medimos visitas o campañas, será solo con tu permiso. <a href="/politica-cookies">Política de cookies</a></p>' +
+          '<div class="ck-mas" id="ckMas"><div>' +
+            '<div class="ck-cat"><b>Necesarias</b><small>Guardan tu elección para no preguntarte en cada visita.</small><i>Siempre activas</i></div>' +
+            '<label class="ck-cat"><b>Analíticas</b><small>Medirían cómo se usa la web. Hoy no hay ninguna.</small><input type="checkbox" role="switch" data-cat="analiticas"></label>' +
+            '<label class="ck-cat"><b>Marketing</b><small>Medirían campañas o mostrarían publicidad. Hoy no hay ninguna.</small><input type="checkbox" role="switch" data-cat="marketing"></label>' +
+          '</div></div>' +
+          '<div class="ck-btns">' +
             '<button type="button" class="btn-cookie btn-cookie-reject" data-action="reject">Rechazar todas</button>' +
-            '<button type="button" class="btn-cookie btn-cookie-config" data-action="configure">Configurar</button>' +
             '<button type="button" class="btn-cookie btn-cookie-accept" data-action="accept">Aceptar todas</button>' +
+            '<button type="button" class="btn-cookie btn-cookie-config" data-action="configure" aria-expanded="false" aria-controls="ckMas">Configurar</button>' +
           '</div>' +
         '</div>' +
       '</div>'
     );
-
-    modalBackdrop = el(
-      '<div class="cookie-modal-backdrop" id="cookieModalBackdrop" hidden>' +
-        '<div class="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">' +
-          '<button type="button" class="cookie-modal-close" data-action="close-modal" aria-label="Cerrar preferencias de cookies">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
-          '</button>' +
-          '<h2 id="cookieModalTitle">Preferencias de cookies</h2>' +
-          '<p>Elige qué categorías de cookies aceptas. Las necesarias no se pueden desactivar porque el sitio no funcionaría sin ellas. Más detalle en <a href="/politica-cookies">la política de cookies</a>.</p>' +
-          '<div class="cookie-category">' +
-            '<div class="cookie-category-head">' +
-              '<h3>Necesarias</h3>' +
-              '<span class="cookie-locked">Siempre activas</span>' +
-            '</div>' +
-            '<p>Imprescindibles para que la web funcione: recuerdan tu elección de cookies y mantienen la seguridad del sitio. No se pueden desactivar.</p>' +
-          '</div>' +
-          '<div class="cookie-category">' +
-            '<div class="cookie-category-head">' +
-              '<h3><label for="cookieToggleAnaliticas">Analíticas</label></h3>' +
-              '<span class="cookie-switch"><input type="checkbox" id="cookieToggleAnaliticas" /><span class="track"></span><span class="thumb"></span></span>' +
-            '</div>' +
-            '<p>Nos ayudarían a entender cómo se usa la web para mejorarla. Ahora mismo el sitio no tiene ninguna cookie analítica activa; si activas esta categoría, se usará en cuanto instalemos alguna herramienta de medición.</p>' +
-          '</div>' +
-          '<div class="cookie-category">' +
-            '<div class="cookie-category-head">' +
-              '<h3><label for="cookieToggleMarketing">Marketing</label></h3>' +
-              '<span class="cookie-switch"><input type="checkbox" id="cookieToggleMarketing" /><span class="track"></span><span class="thumb"></span></span>' +
-            '</div>' +
-            '<p>Se usarían para mostrar publicidad relevante o medir campañas. Ahora mismo el sitio no tiene ninguna cookie de marketing activa.</p>' +
-          '</div>' +
-          '<div class="cookie-modal-actions">' +
-            '<button type="button" class="btn-cookie btn-cookie-reject" data-action="reject">Rechazar todas</button>' +
-            '<button type="button" class="btn-cookie btn-cookie-config" data-action="save">Guardar selección</button>' +
-            '<button type="button" class="btn-cookie btn-cookie-accept" data-action="accept">Aceptar todas</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>'
-    );
-
-    document.body.appendChild(banner);
-    document.body.appendChild(modalBackdrop);
-    modal = modalBackdrop.querySelector('.cookie-modal');
-    toggleAnaliticas = modalBackdrop.querySelector('#cookieToggleAnaliticas');
-    toggleMarketing = modalBackdrop.querySelector('#cookieToggleMarketing');
-
-    banner.addEventListener('click', onAction);
-    modalBackdrop.addEventListener('click', function (e) {
-      if (e.target === modalBackdrop) return; // backdrop click: no cerramos por accidente una decisión pendiente
-      onAction(e);
+    toast = el('<div class="ck-toast" role="status" hidden></div>');
+    // Al principio del documento, para que el teclado llegue antes al aviso.
+    document.body.insertBefore(veil, document.body.firstChild);
+    document.body.appendChild(toast);
+    card = veil.querySelector('.ck');
+    closeBtn = veil.querySelector('.ck-x');
+    mainBtn = veil.querySelector('.btn-cookie-config');
+    inA = veil.querySelector('[data-cat="analiticas"]');
+    inM = veil.querySelector('[data-cat="marketing"]');
+    veil.addEventListener('click', onAction);
+    veil.addEventListener('keydown', function (e) {
+      // Escape solo cierra si se abrió desde el pie: el aviso inicial pide una decisión.
+      if (e.key === 'Escape' && fromFooter) { e.preventDefault(); close(); }
     });
-    banner.addEventListener('keydown', function (e) { onKeydown(e, banner); });
-    modalBackdrop.addEventListener('keydown', function (e) { onKeydown(e, modal); });
+  }
+
+  function setExpanded(open) {
+    card.classList.toggle('abierto', open);
+    mainBtn.setAttribute('data-action', open ? 'save' : 'configure');
+    mainBtn.textContent = open ? 'Guardar selección' : 'Configurar';
+    if (open) mainBtn.removeAttribute('aria-expanded'); else mainBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  // Con el aviso centrado, el resto de la página queda inactivo hasta decidir.
+  function setBlocking(on) {
+    blocking = on;
+    document.documentElement.classList.toggle('ck-lock', on);
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i] !== veil && kids[i] !== toast) kids[i].inert = on;
+    }
+  }
+
+  function open(footer) {
+    var consent = readConsent();
+    clearTimeout(outTimer);
+    fromFooter = footer;
+    returnFocusEl = footer ? document.activeElement : null;
+    inA.checked = !!(consent && consent.analiticas);
+    inM.checked = !!(consent && consent.marketing);
+    setExpanded(footer);
+    closeBtn.hidden = !footer;
+    toast.hidden = true;
+    var free = LEGAL && !footer;
+    veil.classList.remove('fuera');
+    veil.classList.toggle('libre', free);
+    if (free) card.removeAttribute('aria-modal'); else card.setAttribute('aria-modal', 'true');
+    veil.hidden = false;
+    setBlocking(!free);
+    if (!free) card.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (blocking) setBlocking(false);
+    veil.classList.add('fuera');
+    outTimer = setTimeout(function () { veil.hidden = true; }, quiet ? 0 : 280);
+    if (returnFocusEl && document.body.contains(returnFocusEl)) returnFocusEl.focus({ preventScroll: true });
+    else if (veil.contains(document.activeElement)) document.activeElement.blur();
+  }
+
+  function confirmChoice(text) {
+    clearTimeout(toastTimer);
+    toast.classList.remove('fuera');
+    toast.hidden = false;
+    toast.innerHTML = '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#1d57c9"/><path d="m8.500 14.500 3.800 3.800 7.200-8" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+    toast.lastChild.textContent = text;
+    toastTimer = setTimeout(function () {
+      toast.classList.add('fuera');
+      toastTimer = setTimeout(function () { toast.hidden = true; }, quiet ? 0 : 300);
+    }, 4000);
+  }
+
+  function decide(a, m, text) {
+    var consent = writeConsent({ analiticas: a, marketing: m });
+    close();
+    activateScripts(consent);
+    confirmChoice(text + ' Puedes cambiarlo en el pie de la página.');
   }
 
   function onAction(e) {
     var btn = e.target.closest('[data-action]');
-    if (!btn) return;
+    if (!btn || veil.classList.contains('fuera')) return;
     var action = btn.getAttribute('data-action');
-    if (action === 'accept') {
-      finish(writeConsent({ analiticas: true, marketing: true }));
-    } else if (action === 'reject') {
-      finish(writeConsent({ analiticas: false, marketing: false }));
-    } else if (action === 'configure') {
-      openModal(true);
-    } else if (action === 'save') {
-      finish(writeConsent({ analiticas: toggleAnaliticas.checked, marketing: toggleMarketing.checked }));
-    } else if (action === 'close-modal') {
-      closeModal();
-    }
-  }
-
-  function onKeydown(e, container) {
-    if (e.key === 'Tab') {
-      trapFocus(container, e);
-    } else if (e.key === 'Escape') {
-      if (container === modal) {
-        e.preventDefault();
-        closeModal();
-      }
-      // El aviso principal no se cierra con Escape sin una decisión explícita.
-    }
-  }
-
-  function trapFocus(container, e) {
-    var focusables = container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
-    if (!focusables.length) return;
-    var first = focusables[0];
-    var last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  function openBanner() {
-    banner.hidden = false;
-    bannerWasOpen = true;
-    var firstBtn = banner.querySelector('[data-action]');
-    if (firstBtn) firstBtn.focus();
-  }
-
-  function closeBanner() {
-    banner.hidden = true;
-  }
-
-  function openModal(fromBanner) {
-    var consent = readConsent();
-    toggleAnaliticas.checked = consent ? !!consent.analiticas : false;
-    toggleMarketing.checked = consent ? !!consent.marketing : false;
-    returnFocusEl = document.activeElement;
-    bannerWasOpen = !banner.hidden;
-    if (fromBanner) banner.hidden = true;
-    modalBackdrop.hidden = false;
-    modal.querySelector('.cookie-modal-close').focus();
-  }
-
-  function closeModal() {
-    modalBackdrop.hidden = true;
-    var consent = readConsent();
-    if (!consent && bannerWasOpen) {
-      // Seguía sin haber una decisión: volvemos a mostrar el aviso principal.
-      banner.hidden = false;
-      var configBtn = banner.querySelector('[data-action="configure"]');
-      if (configBtn) configBtn.focus();
-    } else if (returnFocusEl && document.body.contains(returnFocusEl)) {
-      returnFocusEl.focus();
-    }
-  }
-
-  function finish(consent) {
-    closeBanner();
-    modalBackdrop.hidden = true;
-    activateScripts(consent);
-    if (returnFocusEl && document.body.contains(returnFocusEl) && returnFocusEl !== document.body) {
-      returnFocusEl.focus();
-    }
-  }
-
-  function wireSettingsLinks() {
-    var links = document.querySelectorAll('[data-cookie-settings]');
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener('click', function (e) {
-        e.preventDefault();
-        openModal(false);
-      });
-    }
+    if (action === 'accept') decide(true, true, 'Cookies aceptadas.');
+    else if (action === 'reject') decide(false, false, 'Cookies rechazadas.');
+    else if (action === 'save') decide(inA.checked, inM.checked, 'Selección guardada.');
+    else if (action === 'configure') { setExpanded(true); inA.focus({ preventScroll: true }); }
+    else if (action === 'close') close();
   }
 
   function init() {
     buildUI();
-    wireSettingsLinks();
-    var consent = readConsent();
-    if (consent) {
-      activateScripts(consent);
-    } else {
-      openBanner();
+    var links = document.querySelectorAll('[data-cookie-settings]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) { e.preventDefault(); open(true); });
     }
+    var consent = readConsent();
+    if (consent) activateScripts(consent);
+    if (!consent || FORCE) setTimeout(function () { if (veil.hidden) open(false); }, 600);
   }
 
   if (document.readyState === 'loading') {

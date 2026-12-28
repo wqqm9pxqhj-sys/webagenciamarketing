@@ -9,8 +9,8 @@ a.b1:not(:has(.ico))::after,button.b1::after{content:"";flex:none;width:17px;hei
  .b1:hover{background:#1749ac;box-shadow:0 18px 32px -12px rgba(29,87,201,.8)}
  .b1:hover::after{transform:translateX(4px)}
  .b2:hover,.b.ghost:hover{border-color:var(--brand,var(--ok));color:var(--brand,var(--ok));box-shadow:0 12px 24px -16px rgba(13,27,51,.4)}
- .btn-cookie-accept:hover,.btn-cookie-reject:hover{background:#1c3157;border-color:#1c3157;box-shadow:0 12px 22px -12px rgba(13,27,51,.7)}
- .btn-cookie-config:hover{border-color:var(--brand);color:var(--brand)}
+ .ck .btn-cookie-accept:hover,.ck .btn-cookie-reject:hover{background:#1749ac;border-color:#1749ac;box-shadow:0 16px 26px -14px rgba(29,87,201,.8)}
+ .ck .btn-cookie-config:hover{border-color:var(--brand);color:var(--brand)}
  .rows button:hover{background:#fff;border-color:var(--line)}
 }
 .b:active,.btn-cookie:active{transform:scale(.97);transition-duration:.08s}

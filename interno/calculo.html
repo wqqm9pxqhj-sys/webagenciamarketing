@@ -222,7 +222,7 @@ textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px rgba(29,
       </div></div>
      <div class="grp"><h3>Fuga 2 · Rescate de Facturación</h3>
       <div class="fields">
-       <div class="f"><label for="s-ina">Base que lleva más de un año sin venir</label><div class="inp"><input id="s-ina" inputmode="decimal"><span class="u">%</span></div></div>
+       <div class="f"><label for="s-ina">Base que lleva más de seis meses sin venir</label><div class="inp"><input id="s-ina" inputmode="decimal"><span class="u">%</span></div></div>
        <div class="f"><label for="s-tan">Inactivos a los que se escribe cada mes</label><div class="inp"><input id="s-tan" inputmode="decimal"><span class="u">%</span></div></div>
        <div class="f"><label for="s-max">Máximo de mensajes al mes</label><div class="inp"><input id="s-max" inputmode="numeric"><span class="u">pacientes</span></div></div>
        <div class="f"><label for="s-conv">De los contactados, vuelven a cita</label><div class="inp"><input id="s-conv" inputmode="decimal"><span class="u">%</span></div></div>
@@ -392,7 +392,7 @@ function run(){
   $('b'+(i+1)).style.width=(val?Math.max(2,val/mx*100):0)+'%';
   var inc=r.recs.slice(0,i+1);$('pr'+i).textContent=inc.some(function(x){return x===null})?'—':eur(inc.reduce(function(a,b){return a+b},0))});
  $('w1').textContent=r.ok?'Bajan las ausencias de '+pct(v.tasa)+' a '+pct(Math.min(v.tasa,sup.obj))+' al confirmar por WhatsApp ('+nf.format(Math.round(r.evit))+' citas al mes) y se llenan el '+pct(sup.rel)+' de los huecos que quedan ('+nf.format(Math.round(r.llen))+' citas).':'';
- $('w2').textContent=r.rec2!==null?'Unos '+nf.format(Math.round(r.ina))+' pacientes llevan más de un año sin venir ('+pct(sup.ina)+' de la base). Se escribe a '+nf.format(r.cont)+' al mes y vuelve el '+pct(sup.conv)+': unas '+nf1.format(r.vuelven)+' citas al mes.':(r.ok?'Falta el número de pacientes en la base de datos.':'');
+ $('w2').textContent=r.rec2!==null?'Unos '+nf.format(Math.round(r.ina))+' pacientes llevan más de seis meses sin venir ('+pct(sup.ina)+' de la base). Se escribe a '+nf.format(r.cont)+' al mes y vuelve el '+pct(sup.conv)+': unas '+nf1.format(r.vuelven)+' citas al mes.':(r.ok?'Falta el número de pacientes en la base de datos.':'');
  $('w3').textContent=r.rec3!==null?'De '+nf.format(v.consultas)+' consultas al mes, el '+pct(sup.sin)+' no recibe respuesta a tiempo y de esas acaba en cita el '+pct(sup.recu)+': unas '+nf1.format(r.citas3)+' citas al mes.':(r.ok?'Falta el número de consultas al mes.':'');
  setNum($('t-mes'),r.tot,eur);$('t-ano').textContent=r.tot===null?'—':eur(r.tot*12);
 
@@ -425,7 +425,7 @@ function mail(r){
  L.push(hola(v),'');
  L.push((full?'Aquí tienes el cálculo de las tres fugas de ':'Aquí tienes el cálculo de ')+dela(v)+' con los datos que me pasaste.','');
  L.push('Citas que no se presentan. Con '+nf.format(v.citas)+' citas al mes y un '+pct(v.tasa)+' que no se presenta, son '+nf.format(Math.round(r.lost))+' sillas vacías y '+eur(r.mes)+' al mes. '+(v.tasa<SECTOR.lo?'Estás por debajo de lo habitual en clínicas privadas, que va del 12 al 19 %.':v.tasa<=SECTOR.hi?'Es lo habitual en clínicas privadas, que va del 12 al 19 %.':'Es más de lo habitual en clínicas privadas, que va del 12 al 19 %.')+' Confirmando cada cita por WhatsApp y ofreciendo los huecos a tu lista de espera, podrías recuperar unos '+eur(r.rec1)+' al mes.','');
- if(r.rec2!==null)L.push('Pacientes que dejaron de venir. De tus '+nf.format(v.pacientes)+' pacientes, calculo que unos '+nf.format(Math.round(r.ina))+' llevan más de un año sin volver. Escribiendo a '+nf.format(r.cont)+' al mes para su revisión, podrían volver unos '+nf.format(Math.round(r.vuelven))+' cada mes: unos '+eur(r.rec2)+'.','');
+ if(r.rec2!==null)L.push('Pacientes que dejaron de venir. De tus '+nf.format(v.pacientes)+' pacientes, calculo que unos '+nf.format(Math.round(r.ina))+' llevan más de seis meses sin volver. Escribiendo a '+nf.format(r.cont)+' al mes para su revisión, podrían volver unos '+nf.format(Math.round(r.vuelven))+' cada mes: unos '+eur(r.rec2)+'.','');
  if(r.rec3!==null)L.push('Consultas que nadie contesta a tiempo. De las '+nf.format(v.consultas)+' consultas que te llegan al mes, si un '+pct(sup.sin)+' no recibe respuesta a tiempo y un '+pct(sup.recu)+' de esas acabara en cita, son unos '+eur(r.rec3)+' al mes.','');
  if(full){L.push('En total, podrías llegar a recuperar unos '+eur(r.tot)+' al mes, '+eur(r.tot*12)+' al año. Es una estimación con supuestos generales, no con tu agenda.','')}
  else{

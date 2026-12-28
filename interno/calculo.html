@@ -1,331 +1,593 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cálculo de las tres fugas | Interno</title>
-<meta name="robots" content="noindex, nofollow" />
-<link rel="icon" href="/brand/favicon/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
-<meta name="theme-color" content="#e9f0fa" />
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/sitio.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora interna AXIONA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06231c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* internal tool, on the site's styles: the data on the left, the result on navy (as the public calculator), the email below */
-.tool-tag{font-size:13.5px;font-weight:500;color:var(--muted);padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
-.tool{padding:clamp(40px,5vw,72px) 0}
-.tool-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
-.tool-inputs{display:grid;gap:18px;align-content:start}
-.tool-field{display:grid;gap:6px}
-.tool-field label{font-size:14.5px;font-weight:500}
-.tool-field .req{color:var(--brand)}
-.tool-field input{width:100%;height:50px;border-radius:12px;border:1px solid #c5cedc;background:#fff;padding:0 14px;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);transition:border-color 200ms ease}
-.tool-field input::placeholder{color:#8c98ad}
-.tool-field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,87,201,.18)}
-.tool-fieldset{border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:6px 0 0;min-width:0;display:grid;gap:16px}
-.tool-fieldset legend{padding:0 10px 0 0;font-size:14.5px;font-weight:500;color:var(--muted)}
-.tool-result{border-radius:22px;padding:clamp(22px,3vw,40px);background:var(--navy);display:grid;gap:26px;align-content:start;min-width:0}
-.tool-label{font-size:15px;color:var(--tint)}
-.figure{font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.figure .unit{font-size:.42em;font-weight:500;letter-spacing:0;color:var(--tint);margin-left:.14em}
-.tool-big{font-size:clamp(52px,6vw,92px);margin-top:8px}
-.tool-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:22px;border-top:1px solid var(--rule)}
-.tool-sub .v{display:block;font-size:clamp(26px,2.4vw,34px)}
-.tool-sub .k{display:block;font-size:14px;color:var(--tint);margin-top:8px}
-.tool-rec{padding-top:22px;border-top:1px solid var(--rule)}
-.rec{border-bottom:1px solid var(--rule)}
-.rec:last-child{border-bottom:none}
-.rec-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0}
-.rec-name{font-size:15.5px}
-/* green keeps its one meaning here too: what can be recovered */
-.rec-value{font-size:21px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--gain-bright)}
-.rec-value.empty{font-size:14px;font-weight:400;letter-spacing:0;color:var(--tint)}
-.rec-assumption{font-size:13.5px;color:var(--tint);margin:-4px 0 14px;max-width:52ch}
-.tool-total{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:8px;color:var(--gain-bright)}
-.tool-total small{font-size:.58em;font-weight:500;color:var(--tint);letter-spacing:0}
-.tool-email{background:var(--grey);padding:clamp(40px,5vw,72px) 0 clamp(64px,8vw,112px)}
-.email-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.email-head h2{font-size:clamp(22px,2vw,26px);letter-spacing:-.03em;line-height:1.15}
-#emailOutput{width:100%;min-height:400px;resize:vertical;border-radius:14px;border:1px solid #c5cedc;background:#fff;padding:18px;font:inherit;font-size:15.5px;line-height:1.6;color:var(--ink)}
-#emailOutput:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,87,201,.18)}
-#copyStatus{font-size:14.5px;color:var(--gain);margin-top:10px;min-height:1.4em}
-@media (max-width:960px){.tool-grid{grid-template-columns:minmax(0,1fr)}}
+/* Herramienta interna con el aspecto de la web nueva: verde muy oscuro, esmeralda para lo recuperable, coral para lo perdido */
+:root{color-scheme:dark;--bg:#061a14;--deep:#06231c;--card:#0a2c23;--card2:#0d3429;--line:#1d4a3c;--line2:#2a5a4b;--on:#eef7f3;--onm:#a9c7bc;--dim:#7e9c91;--ok:#2cc38c;--okd:#1f7a5e;--lost:#ff5b4a;--amb:#f2b632;--r:18px}
+:root[data-theme="light"]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--on);font:400 16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Hanken Grotesk",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 max(16px,4vw)}
+.num{font-variant-numeric:tabular-nums}
+
+/* cabecera con la topografía */
+.hero{position:relative;background:var(--deep);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
+.hero.no-gl{background:radial-gradient(120% 140% at 85% 0%,#0f4a39,#06231c 60%)}
+.hero .wrap{position:relative;z-index:1;padding-top:18px;padding-bottom:clamp(30px,5vw,56px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Hanken Grotesk",sans-serif;letter-spacing:.02em}
+.logo i{width:18px;height:18px;border-radius:5px;background:var(--ok);box-shadow:inset 0 0 0 4px #0c3a2d}
+.tag{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);padding:6px 12px;border-radius:99px;border:1px solid #2cc38c55;background:#06231ccc}
+.navb{display:flex;gap:8px;flex-wrap:wrap}
+.hero h1{font-size:clamp(34px,5.2vw,64px);margin-top:clamp(28px,5vw,56px);max-width:15ch}
+.hero h1 span{color:var(--onm)}
+.hero p{color:var(--onm);max-width:58ch;margin-top:14px;font-size:clamp(15px,1.4vw,17px)}
+
+/* botones animados como en la web */
+.b{--h:44px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 18px;border-radius:99px;font:600 14.5px Inter,sans-serif;cursor:pointer;border:1px solid var(--line2);background:#06231c;color:var(--on);text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;white-space:nowrap}
+.b:hover{border-color:var(--ok);transform:translateY(-1px)}
+.b:active{transform:translateY(0) scale(.98)}
+.b:focus-visible,input:focus-visible,summary:focus-visible,.tab:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.b1{background:var(--ok);border-color:var(--ok);color:#03130e;padding-right:6px}
+.b1 .ico{width:32px;height:32px;border-radius:50%;background:#03130e;color:var(--ok);display:grid;place-items:center;overflow:hidden;position:relative}
+.b1 .ico svg{width:15px;height:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.b1:hover .ico svg{transform:translateX(3px)}
+.b.sm{--h:38px;font-size:13.5px;padding:0 14px}
+.b.ghost{background:transparent}
+
+/* rejilla principal */
+main{padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.col{display:grid;gap:clamp(14px,2vw,20px);min-width:0}
+.sticky{position:sticky;top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,26px);min-width:0}
+.card h2{font-size:clamp(19px,1.8vw,22px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 .k{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.card .hint{font-size:13.5px;color:var(--dim);margin-top:6px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.fields .full{grid-column:1/-1}
+.f{display:grid;gap:6px;min-width:0}
+.f label{font-size:13.5px;font-weight:500;color:var(--onm)}
+.f label b{color:var(--ok);font-weight:600}
+.inp{display:flex;align-items:center;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--deep);transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--ok);box-shadow:0 0 0 3px #2cc38c2e}
+.inp{min-width:0}
+.inp input{flex:1 1 0;width:0;min-width:0;height:100%;background:none;border:0;color:var(--on);font:500 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding:0 14px}
+.inp input:focus{outline:none}
+.inp input::placeholder{color:#5d7a70}
+.inp .u{padding:0 14px 0 0;color:var(--dim);font-size:14px}
+.f.bad .inp{border-color:var(--lost)}
+.sec{font-size:12.5px;color:var(--dim);margin-top:2px}
+
+/* supuestos */
+details.sup summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.sup summary::-webkit-details-marker{display:none}
+details.sup summary::after{content:"+";font:500 24px/1 Inter;color:var(--ok);transition:transform .2s}
+details.sup[open] summary::after{transform:rotate(45deg)}
+.sup .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.sup .grp h3{font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--onm)}
+.sup .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sup .inp{height:42px}
+.sup .inp input{font-size:15px}
+.sup .warn{margin-top:14px;font-size:13px;color:var(--amb);line-height:1.5}
+.sup .acts{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* historial */
+.hist{display:grid;gap:8px;margin-top:12px}
+.hist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.hist button:hover{border-color:var(--ok)}
+.hist button span:last-child{color:var(--dim);white-space:nowrap}
+.hist .empty{font-size:13.5px;color:var(--dim)}
+
+/* resultados */
+.loss .lbl{font-size:14.5px;color:var(--onm)}
+.big{font:800 clamp(48px,6.4vw,88px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.04em;color:var(--lost);margin-top:8px;font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--onm);font-weight:700;letter-spacing:0;margin-left:.15em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.two b{display:block;font:800 clamp(24px,2.4vw,32px) "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.two span{font-size:13.5px;color:var(--onm)}
+.bench{margin-top:16px;display:grid;gap:8px}
+.scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#1f7a5e 0 40%,#f2b632 40% 63%,#ff5b4a 63% 100%);opacity:.9}
+.scale .band{position:absolute;top:-4px;bottom:-4px;border:1px dashed #eef7f3aa;border-radius:6px}
+.scale .pin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--on);box-shadow:0 0 0 4px #06231c;transform:translate(-50%,-50%);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.bench p{font-size:13.5px;color:var(--onm)}
+.bench .ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
+
+.rows{display:grid;gap:4px;margin-top:10px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rl .n{font-size:15px;font-weight:500}
+.rl .n small{display:block;font-size:12px;color:var(--dim);font-weight:400}
+.rl .v{font:800 22px "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rl .v.none{font:500 13.5px Inter,sans-serif;color:var(--dim)}
+.bar{height:8px;border-radius:99px;background:#0d3d30;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1f7a5e,#2cc38c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.row .why{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.45}
+.tot{margin-top:14px;padding:16px;border-radius:14px;background:#2cc38c12;border:1px solid #2cc38c40;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tot .t{font-size:14px;color:var(--onm)}
+.tot b{font:800 clamp(26px,2.8vw,34px) "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums}
+.tot b small{font-size:.45em;color:var(--onm);font-weight:600}
+.caveat{font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.5}
+
+/* propuesta y garantía */
+.plans{display:grid;gap:8px;margin-top:14px}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr) 130px;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,background .2s}
+.plan.on{border-color:#2cc38c88;background:#2cc38c0d}
+.plan input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.plan .pn{font-weight:600;font-size:15px}
+.plan .pn small{display:block;font-weight:400;font-size:12.5px;color:var(--dim)}
+.plan .pn .rec{color:var(--ok);font-weight:600}
+.plan .inp{height:40px}
+.plan .inp input{font-size:15px;padding:0 8px 0 12px;text-align:right}
+.gar{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line);display:grid;gap:8px}
+.gar .gh{display:flex;align-items:center;gap:10px;font-weight:600}
+.gar .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.gar.g{border-color:#2cc38c66;background:#2cc38c10}.gar.g .dot{background:var(--ok)}
+.gar.a{border-color:#f2b63266;background:#f2b63210}.gar.a .dot{background:var(--amb)}
+.gar.r{border-color:#ff5b4a66;background:#ff5b4a10}.gar.r .dot{background:var(--lost)}
+.gar p{font-size:13.5px;color:var(--onm)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.kv div{padding:10px;border-radius:10px;background:#06231c}
+.kv b{display:block;font:800 19px "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.kv span{font-size:12px;color:var(--dim)}
+
+/* textos para enviar */
+.out{margin-top:clamp(18px,3vw,36px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;border-bottom:1px solid var(--line)}
+.tab{all:unset;cursor:pointer;padding:10px 14px;font-size:14.5px;font-weight:500;color:var(--onm);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--on);border-color:var(--ok)}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ohead .lbl2{font-size:13.5px;color:var(--dim)}
+textarea{width:100%;min-height:380px;margin-top:14px;resize:vertical;border-radius:14px;border:1px solid var(--line2);background:var(--deep);color:var(--on);padding:16px;font:400 15px/1.6 Inter,sans-serif}
+textarea:focus{outline:none;border-color:var(--ok);box-shadow:0 0 0 3px #2cc38c2e}
+.oacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.oacts label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--onm);margin-right:auto}
+.oacts input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+.oacts label.off{opacity:.45}
+#st{font-size:13.5px;color:var(--ok);min-height:1.4em;margin-top:8px}
+.foot{font-size:12.5px;color:var(--dim);margin-top:28px;overflow-wrap:anywhere}
+
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:560px){.fields,.sup .fields{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:auto minmax(0,1fr);}.plan .inp{grid-column:2}.kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kv div:last-child{grid-column:1/-1}.two{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ body{background:#fff;color:#0b1a15}
+ .hero canvas,.navb,.sup,.histc,.out .tabs,.oacts,.hero p{display:none!important}
+ .hero{background:#fff;border:0}.hero h1{color:#0b1a15;margin-top:8px}
+ .card{background:#fff;border-color:#cfdcd7;break-inside:avoid}
+ .grid{grid-template-columns:1fr 1fr}.sticky{position:static}
+ .inp{background:#fff;border-color:#cfdcd7}.inp input{color:#0b1a15}
+ textarea{background:#fff;color:#0b1a15;min-height:0;height:auto;border:0}
+ .f label,.two span,.rl .n small,.row .why,.caveat,.bench p,.gar p,.kv span,.loss .lbl,.tot .t{color:#3c5149}
+ .kv div{background:#f1f6f4}
+}
 </style>
 </head>
 <body>
-<a href="#main" class="skip-link">Saltar al contenido</a>
-<header class="nav is-solid">
-  <a href="/" class="logo" aria-label="AXIONA Systems, inicio">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="39" width="64" height="6" fill="#1d57c9"/><path d="M32,4 L60,58 L4,58 Z M32,27 L47,51 L17,51 Z" fill="#0d1b33" fill-rule="evenodd"/></svg>
-    <span translate="no">AXIONA <small>SYSTEMS</small></span>
-  </a>
-  <span class="tool-tag">Uso interno</span>
+<header class="hero" id="hero"><canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <nav>
+   <div class="logo"><i></i>AXIONA</div>
+   <div class="navb">
+    <span class="tag">Uso interno</span>
+    <button class="b sm ghost" type="button" id="print">Imprimir resumen</button>
+    <button class="b sm ghost" type="button" id="reset">Nuevo cálculo</button>
+   </div>
+  </nav>
+  <h1>Cálculo de las tres fugas <span>de una clínica.</span></h1>
+  <p>Metes los datos que te llegan del formulario del desglose y sale el cálculo, el plan que encaja, si se paga solo y el correo listo para enviar. No se indexa y no hay enlaces desde la web.</p>
+ </div>
 </header>
-<main id="main">
-  <header class="band-legal-head">
-    <div class="wrap">
-      <p class="kicker">Herramienta interna</p>
-      <h1>Cálculo de las tres fugas</h1>
-      <p class="lede">Solo para uso interno. No se indexa y no hay enlaces desde la web. Mete los datos del contacto y sale el email con el cálculo completo.</p>
-    </div>
-  </header>
 
-  <section class="tool" aria-label="Datos y resultado">
-    <div class="wrap tool-grid">
-      <div class="tool-inputs">
-        <div class="tool-field"><label for="f-nombre">Nombre</label><input type="text" id="f-nombre" placeholder="Para personalizar el email" autocomplete="off" /></div>
-        <div class="tool-field"><label for="f-citas">Citas al mes <span class="req">*</span></label><input type="text" inputmode="numeric" id="f-citas" placeholder="200" autocomplete="off" /></div>
-        <div class="tool-field"><label for="f-tasa">Tasa de ausencias (%) <span class="req">*</span></label><input type="text" inputmode="numeric" id="f-tasa" placeholder="15" autocomplete="off" /></div>
-        <div class="tool-field"><label for="f-ticket">Ticket medio (€) <span class="req">*</span></label><input type="text" inputmode="decimal" id="f-ticket" placeholder="85" autocomplete="off" /></div>
-        <fieldset class="tool-fieldset">
-          <legend>Opcional, activa las fugas 2 y 3</legend>
-          <div class="tool-field"><label for="f-pacientes">Pacientes en base de datos</label><input type="text" inputmode="numeric" id="f-pacientes" placeholder="900" autocomplete="off" /></div>
-          <div class="tool-field"><label for="f-consultas">Consultas al mes</label><input type="text" inputmode="numeric" id="f-consultas" placeholder="40" autocomplete="off" /></div>
-        </fieldset>
-      </div>
-
-      <div class="tool-result on-brand" id="resultPanel">
-        <div>
-          <p class="tool-label">Fuga de citas que no se presentan, al mes</p>
-          <p class="tool-big figure" id="out-fuga1-mes">—</p>
-        </div>
-        <div class="tool-sub">
-          <div><span class="v figure" id="out-fuga1-anual">—</span><span class="k">al año</span></div>
-          <div><span class="v figure" id="out-citas-perdidas">—</span><span class="k">citas perdidas al mes</span></div>
-        </div>
-        <div class="tool-rec">
-          <p class="tool-label">Recuperable por fuga</p>
-          <div class="rec"><div class="rec-line"><span class="rec-name">1 · Citas que no se presentan</span><span class="rec-value" id="out-rec1">—</span></div></div>
-          <div class="rec"><div class="rec-line"><span class="rec-name">2 · Pacientes dormidos</span><span class="rec-value empty" id="out-rec2">sin datos</span></div>
-            <p class="rec-assumption" id="rec2-assumption" hidden>Supuesto: <span id="a-inactivos">—</span> pacientes inactivos (60 % de la base), contactando hasta <span id="a-contactados">—</span> al mes, conversión del 8 %.</p></div>
-          <div class="rec"><div class="rec-line"><span class="rec-name">3 · Consultas sin respuesta</span><span class="rec-value empty" id="out-rec3">sin datos</span></div>
-            <p class="rec-assumption" id="rec3-assumption" hidden>Supuesto: el 60 % de las consultas no recibe respuesta a tiempo y el 25 % de esas es recuperable.</p></div>
-        </div>
-        <div class="tool-rec">
-          <p class="tool-label">Total recuperable</p>
-          <p class="tool-total"><span id="out-total-mes">—</span> <small>al mes</small> · <span id="out-total-anual">—</span> <small>al año</small></p>
-        </div>
-      </div>
+<main class="wrap">
+ <div class="grid">
+  <div class="col">
+   <section class="card" aria-labelledby="h-cli">
+    <h2 id="h-cli">Clínica</h2>
+    <div class="fields">
+     <div class="f"><label for="nombre">Nombre del contacto</label><div class="inp"><input id="nombre" autocomplete="off" placeholder="Laura"></div></div>
+     <div class="f"><label for="clinica">Nombre de la clínica</label><div class="inp"><input id="clinica" autocomplete="off" placeholder="Clínica Dental Taulat"></div></div>
     </div>
-  </section>
+   </section>
 
-  <section class="tool-email" aria-labelledby="email-variant-label">
-    <div class="wrap">
-      <div class="email-head">
-        <h2 id="email-variant-label">Email generado, variante B (faltan datos)</h2>
-        <button type="button" class="btn btn-plain" id="copyBtn">Copiar email</button>
-      </div>
-      <textarea id="emailOutput" readonly spellcheck="false" aria-labelledby="email-variant-label"></textarea>
-      <p id="copyStatus" role="status" aria-live="polite"></p>
+   <section class="card" aria-labelledby="h-f1">
+    <h2 id="h-f1"><span class="k">Fuga 1</span>Citas que no se presentan</h2>
+    <p class="hint">Obligatorio. Son los tres datos de la calculadora pública.</p>
+    <div class="fields">
+     <div class="f full"><label for="citas">Citas al mes <b>*</b></label><div class="inp"><input id="citas" inputmode="numeric" autocomplete="off" placeholder="300"><span class="u">citas</span></div></div>
+     <div class="f"><label for="tasa">Citas que no se presentan <b>*</b></label><div class="inp"><input id="tasa" inputmode="decimal" autocomplete="off" placeholder="12"><span class="u">%</span></div><span class="sec">Sector: del 12 al 19 %</span></div>
+     <div class="f"><label for="ticket">Precio medio de una cita <b>*</b></label><div class="inp"><input id="ticket" inputmode="decimal" autocomplete="off" placeholder="85"><span class="u">€</span></div></div>
     </div>
-  </section>
+   </section>
+
+   <section class="card" aria-labelledby="h-f23">
+    <h2 id="h-f23"><span class="k">Fugas 2 y 3</span>Los dos datos del desglose</h2>
+    <p class="hint">Opcional. Si falta alguno, el correo pide los datos que faltan.</p>
+    <div class="fields">
+     <div class="f"><label for="pacientes">Pacientes en la base de datos</label><div class="inp"><input id="pacientes" inputmode="numeric" autocomplete="off" placeholder="900"><span class="u">pacientes</span></div></div>
+     <div class="f"><label for="consultas">Consultas al mes por web, Instagram o Google</label><div class="inp"><input id="consultas" inputmode="numeric" autocomplete="off" placeholder="40"><span class="u">al mes</span></div></div>
+    </div>
+   </section>
+
+   <section class="card">
+    <details class="sup" id="sup">
+     <summary><h2><span class="k">Ajustable</span>Supuestos del cálculo</h2></summary>
+     <p class="warn">Son supuestos de AXIONA, no datos del sector. Cámbialos con lo que veas en la auditoría. Se guardan en este navegador.</p>
+     <div class="grp"><h3>Fuga 1 · Silla Llena</h3>
+      <div class="fields">
+       <div class="f"><label for="s-obj">Ausencias tras confirmar por WhatsApp</label><div class="inp"><input id="s-obj" inputmode="decimal"><span class="u">%</span></div></div>
+       <div class="f"><label for="s-rel">Huecos que se llenan con la lista de espera</label><div class="inp"><input id="s-rel" inputmode="decimal"><span class="u">%</span></div></div>
+      </div></div>
+     <div class="grp"><h3>Fuga 2 · Rescate de Facturación</h3>
+      <div class="fields">
+       <div class="f"><label for="s-ina">Base que lleva más de un año sin venir</label><div class="inp"><input id="s-ina" inputmode="decimal"><span class="u">%</span></div></div>
+       <div class="f"><label for="s-tan">Inactivos a los que se escribe cada mes</label><div class="inp"><input id="s-tan" inputmode="decimal"><span class="u">%</span></div></div>
+       <div class="f"><label for="s-max">Máximo de mensajes al mes</label><div class="inp"><input id="s-max" inputmode="numeric"><span class="u">pacientes</span></div></div>
+       <div class="f"><label for="s-conv">De los contactados, vuelven a cita</label><div class="inp"><input id="s-conv" inputmode="decimal"><span class="u">%</span></div></div>
+      </div></div>
+     <div class="grp"><h3>Fuga 3 · Piloto Automático</h3>
+      <div class="fields">
+       <div class="f"><label for="s-sin">Consultas sin respuesta a tiempo</label><div class="inp"><input id="s-sin" inputmode="decimal"><span class="u">%</span></div></div>
+       <div class="f"><label for="s-recu">De esas, acaban en cita</label><div class="inp"><input id="s-recu" inputmode="decimal"><span class="u">%</span></div></div>
+      </div></div>
+     <div class="acts"><button class="b sm ghost" type="button" id="supreset">Volver a los valores de partida</button></div>
+    </details>
+   </section>
+
+   <section class="card histc" aria-labelledby="h-hist">
+    <div class="ohead"><h2 id="h-hist">Últimos cálculos</h2><button class="b sm" type="button" id="save">Guardar este cálculo</button></div>
+    <div class="hist" id="hist"></div>
+   </section>
+  </div>
+
+  <div class="col sticky">
+   <section class="card loss" aria-live="polite">
+    <p class="lbl">Pierde en citas que no se presentan, al mes</p>
+    <div class="big" id="o-mes">—</div>
+    <div class="two">
+     <div><b id="o-ano">—</b><span>al año</span></div>
+     <div><b id="o-citas">—</b><span>sillas vacías al mes</span></div>
+    </div>
+    <div class="bench">
+     <div class="scale" aria-hidden="true"><span class="band" style="left:40%;width:23%"></span><span class="pin" id="pin" style="left:0%"></span></div>
+     <div class="ax" aria-hidden="true"><span>0 %</span><span>12 %</span><span>19 %</span><span>30 %</span></div>
+     <p id="o-bench">Mete los tres datos de la fuga 1.</p>
+    </div>
+   </section>
+
+   <section class="card" aria-labelledby="h-rec">
+    <h2 id="h-rec">Lo que se podría recuperar, por fuga</h2>
+    <div class="rows">
+     <div class="row"><div class="rl"><span class="n">Silla Llena<small>Citas que no se presentan</small></span><span class="v" id="r1">—</span></div><div class="bar"><i id="b1"></i></div><p class="why" id="w1"></p></div>
+     <div class="row"><div class="rl"><span class="n">Rescate de Facturación<small>Pacientes que dejaron de venir</small></span><span class="v none" id="r2">sin datos</span></div><div class="bar"><i id="b2"></i></div><p class="why" id="w2"></p></div>
+     <div class="row"><div class="rl"><span class="n">Piloto Automático<small>Consultas fuera de horario</small></span><span class="v none" id="r3">sin datos</span></div><div class="bar"><i id="b3"></i></div><p class="why" id="w3"></p></div>
+    </div>
+    <div class="tot"><span class="t">Total que se podría recuperar</span><b><span id="t-mes">—</span> <small>al mes</small></b></div>
+    <p class="caveat"><span id="t-ano">—</span> al año. Estimación con los supuestos de la izquierda, no con su agenda. Sirve para ordenar la llamada, no para prometer.</p>
+   </section>
+
+   <section class="card" aria-labelledby="h-pro">
+    <h2 id="h-pro">Propuesta y rentabilidad</h2>
+    <p class="hint">Marca lo que le vas a proponer y ajusta la cuota. Se marca sola la fuga que más pesa hasta que toques algo.</p>
+    <div class="plans">
+     <label class="plan" data-i="0"><input type="checkbox" id="p0"><span class="pn">Silla Llena<small>Recupera <span class="rec" id="pr0">—</span> al mes</small></span><span class="inp"><input id="c0" inputmode="numeric" aria-label="Cuota de Silla Llena"><span class="u">€</span></span></label>
+     <label class="plan" data-i="1"><input type="checkbox" id="p1"><span class="pn">Rescate de Facturación<small>Recupera <span class="rec" id="pr1">—</span> al mes</small></span><span class="inp"><input id="c1" inputmode="numeric" aria-label="Cuota de Rescate de Facturación"><span class="u">€</span></span></label>
+     <label class="plan" data-i="2"><input type="checkbox" id="p2"><span class="pn">Piloto Automático<small>Recupera <span class="rec" id="pr2">—</span> al mes</small></span><span class="inp"><input id="c2" inputmode="numeric" aria-label="Cuota de Piloto Automático"><span class="u">€</span></span></label>
+    </div>
+    <div class="gar" id="gar">
+     <div class="gh"><span class="dot"></span><span id="g-t">Marca al menos un plan.</span></div>
+     <p id="g-p"></p>
+     <div class="kv">
+      <div><b id="k-cuota">—</b><span>cuota al mes</span></div>
+      <div><b id="k-x">—</b><span>veces la cuota</span></div>
+      <div><b id="k-max">—</b><span>le queda al mes</span></div>
+     </div>
+    </div>
+    <p class="caveat">Garantía de entrega: si en 30 días no está funcionando, se devuelve la instalación. La instalación va aparte, de 990 € a 1.990 € según el plan. Precios sin IVA.</p>
+   </section>
+  </div>
+ </div>
+
+ <section class="card out" aria-labelledby="h-out">
+  <div class="ohead"><h2 id="h-out">Lo que le envías</h2><span class="lbl2" id="variant"></span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" aria-selected="true" data-t="mail">Correo</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="wa">WhatsApp</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="notes">Notas para la llamada</button>
+  </div>
+  <textarea id="txt" spellcheck="false" aria-labelledby="h-out"></textarea>
+  <div class="oacts">
+   <span style="margin-right:auto"></span>
+   <button class="b sm" type="button" id="copy">Copiar</button>
+   <a class="b b1" id="mailto" href="#">Abrir en el correo<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <p id="st" role="status"></p>
+  <p class="foot">Puedes abrir esta página con los datos ya puestos: añade a la dirección ?nombre=Laura&clinica=…&citas=300&ausencias=12&ticket=85&pacientes=900&consultas=40</p>
+ </section>
 </main>
 
 <script>
-(function () {
-  var TASA_OBJETIVO = 0.06;
-  var TASA_RELLENO = 0.45;
-  var PCT_INACTIVOS = 0.60;
-  var TANDA_MAX = 120;
-  var PCT_TANDA = 0.25;
-  var CONV_DORMIDOS = 0.08;
-  var PCT_SIN_RESP = 0.60;
-  var PCT_RECUPERABLE = 0.25;
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-  // es-ES leaves 4-digit numbers ungrouped (2550); de-DE uses the same separators and always groups (2.550)
-  var numFmt = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
-  var eurFmt = { format: function (v) { return numFmt.format(v) + ' €'; } };
-  var BOOKING_LINK = 'https://axionasystems.es/#contacto';
-  var SIGNATURE = 'Hugo Corbalán\nAXIONA Systems\nceo@axionasystems.es';
+/* supuestos de partida (los de la calculadora interna anterior) */
+var DEF={obj:6,rel:45,ina:60,tan:25,max:120,conv:8,sin:60,recu:25};
+var SUP_IDS={obj:'s-obj',rel:'s-rel',ina:'s-ina',tan:'s-tan',max:'s-max',conv:'s-conv',sin:'s-sin',recu:'s-recu'};
+var PLANS=[{n:'Silla Llena',d:690},{n:'Rescate de Facturación',d:1190},{n:'Piloto Automático',d:1990}];
+var SECTOR={lo:12,hi:19};
+var SIGN='Hugo Corbalán\nAXIONA Systems\nceo@axionasystems.es';
 
-  var f = {
-    nombre: document.getElementById('f-nombre'),
-    citas: document.getElementById('f-citas'),
-    tasa: document.getElementById('f-tasa'),
-    ticket: document.getElementById('f-ticket'),
-    pacientes: document.getElementById('f-pacientes'),
-    consultas: document.getElementById('f-consultas')
-  };
+var nf=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
+var nf1=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+var eur=function(v){return nf.format(Math.round(v))+' €'};
+var pct=function(v){return nf1.format(v)+' %'};
 
-  var out = {
-    fuga1Mes: document.getElementById('out-fuga1-mes'),
-    fuga1Anual: document.getElementById('out-fuga1-anual'),
-    citasPerdidas: document.getElementById('out-citas-perdidas'),
-    rec1: document.getElementById('out-rec1'),
-    rec2: document.getElementById('out-rec2'),
-    rec3: document.getElementById('out-rec3'),
-    rec2Assumption: document.getElementById('rec2-assumption'),
-    rec3Assumption: document.getElementById('rec3-assumption'),
-    aInactivos: document.getElementById('a-inactivos'),
-    aContactados: document.getElementById('a-contactados'),
-    totalMes: document.getElementById('out-total-mes'),
-    totalAnual: document.getElementById('out-total-anual'),
-    emailOutput: document.getElementById('emailOutput'),
-    variantLabel: document.getElementById('email-variant-label')
-  };
+function parse(raw){
+ if(raw==null)return null;var s=String(raw).trim().replace(/\s|€|%/g,'');if(!s)return null;
+ if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ s=s.replace(',','.');var n=parseFloat(s);return isFinite(n)&&n>=0?n:null}
 
-  function parseNum(raw) {
-    if (raw === '' || raw === null || raw === undefined) return null;
-    var n = parseFloat(String(raw).replace(',', '.'));
-    if (isNaN(n) || !isFinite(n) || n < 0) return null;
-    return n;
-  }
+var F=['nombre','clinica','citas','tasa','ticket','pacientes','consultas'];
+var sup=Object.assign({},DEF,store.get('axiona-sup')||{});
+Object.keys(SUP_IDS).forEach(function(k){var el=$(SUP_IDS[k]);el.value=nf1.format(sup[k]);el.addEventListener('input',function(){var v=parse(el.value);el.closest('.f').classList.toggle('bad',v===null);if(v!==null){sup[k]=v;store.set('axiona-sup',sup);run()}})});
+$('supreset').addEventListener('click',function(){sup=Object.assign({},DEF);store.set('axiona-sup',sup);Object.keys(SUP_IDS).forEach(function(k){$(SUP_IDS[k]).value=nf1.format(sup[k]);$(SUP_IDS[k]).closest('.f').classList.remove('bad')});run()});
 
-  function em(id) { return document.getElementById(id); }
-  function figure(el, amount, unit) {
-    el.innerHTML = '<span class="amount">' + amount + '</span>' + (unit ? '<span class="unit">' + unit + '</span>' : '');
-  }
+/* prefill desde la dirección */
+(function(){var q=new URLSearchParams(location.search);var map={nombre:'nombre',clinica:'clinica',citas:'citas',ausencias:'tasa',tasa:'tasa',ticket:'ticket',precio:'ticket',pacientes:'pacientes',consultas:'consultas'};
+ q.forEach(function(v,k){if(map[k])$(map[k]).value=v})})();
 
-  function calculate() {
-    var C = parseNum(f.citas.value);
-    var Tpct = parseNum(f.tasa.value);
-    var P = parseNum(f.ticket.value);
-    var B = parseNum(f.pacientes.value);
-    var L = parseNum(f.consultas.value);
+/* plan y cuotas */
+var touched=false,mailTab='mail';
+PLANS.forEach(function(p,i){$('c'+i).value=nf.format(p.d);
+ $('p'+i).addEventListener('change',function(){touched=true;run()});
+ $('c'+i).addEventListener('input',function(){touched=true;run()})});
 
-    var requiredReady = C !== null && Tpct !== null && P !== null;
+/* cifras animadas */
+var anims=new WeakMap();
+function setNum(el,val,fmt){
+ if(val===null){el.textContent='—';el.dataset.v='';return}
+ var from=parseFloat(el.dataset.v);el.dataset.v=val;
+ if(still||!isFinite(from)||from===val){el.innerHTML=fmt(val);return}
+ cancelAnimationFrame(anims.get(el));var t0=performance.now(),D=420;
+ var step=function(now){var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);el.innerHTML=fmt(from+(val-from)*e);if(t<1)anims.set(el,requestAnimationFrame(step))};
+ anims.set(el,requestAnimationFrame(step))}
+var bigFmt=function(v){return nf.format(Math.round(v))+'<small>€</small>'};
 
-    if (!requiredReady) {
-      out.fuga1Mes.textContent = '—';
-      out.fuga1Anual.textContent = '—';
-      out.citasPerdidas.textContent = '—';
-      out.rec1.textContent = '—';
-      out.totalMes.textContent = '—';
-      out.totalAnual.textContent = '—';
-      setRec(out.rec2, null, out.rec2Assumption);
-      setRec(out.rec3, null, out.rec3Assumption);
-      out.emailOutput.value = 'Completa citas al mes, tasa de ausencias y ticket medio para generar el email.';
-      out.variantLabel.textContent = 'Email generado';
-      return;
-    }
+var R={};
+function calc(){
+ var v={};F.forEach(function(k){v[k]=k==='nombre'||k==='clinica'?$(k).value.trim():parse($(k).value)});
+ ['citas','tasa','ticket','pacientes','consultas'].forEach(function(k){var raw=$(k).value.trim();$(k).closest('.f').classList.toggle('bad',raw!==''&&v[k]===null)});
+ var ok=v.citas!==null&&v.tasa!==null&&v.ticket!==null&&v.tasa<=100;
+ var r={v:v,ok:ok};
+ if(ok){
+  var T=v.tasa/100,C=v.citas,P=v.ticket,obj=sup.obj/100,rel=sup.rel/100;
+  r.lost=C*T;r.mes=r.lost*P;r.ano=r.mes*12;
+  r.evit=C*Math.max(0,T-obj);r.rest=C*Math.min(T,obj);r.llen=r.rest*rel;
+  r.rec1=(r.evit+r.llen)*P;
+ }
+ r.rec2=null;r.rec3=null;
+ if(ok&&v.pacientes!==null){r.ina=v.pacientes*sup.ina/100;r.cont=Math.min(sup.max,Math.round(r.ina*sup.tan/100));r.vuelven=r.cont*sup.conv/100;r.rec2=r.vuelven*v.ticket}
+ if(ok&&v.consultas!==null){r.sinr=v.consultas*sup.sin/100;r.citas3=r.sinr*sup.recu/100;r.rec3=r.citas3*v.ticket}
+ r.recs=[ok?r.rec1:null,r.rec2,r.rec3];
+ r.tot=ok?r.recs.reduce(function(a,b){return a+(b||0)},0):null;
+ return r}
 
-    var T = Tpct / 100;
+function run(){
+ R=calc();var r=R,v=r.v;
+ setNum($('o-mes'),r.ok?r.mes:null,bigFmt);
+ setNum($('o-ano'),r.ok?r.ano:null,function(x){return eur(x)});
+ setNum($('o-citas'),r.ok?r.lost:null,function(x){return nf.format(Math.round(x))});
+ if(r.ok){var t=v.tasa;$('pin').style.left=Math.min(100,t/30*100)+'%';
+  $('o-bench').textContent='En clínicas privadas no se presentan entre el 12 y el 19 % de las citas (estudios citados por Servimedia, 2025). '+(t<SECTOR.lo?'Está por debajo de lo habitual: conviene comprobar que cuenta también las cancelaciones de última hora.':t<=SECTOR.hi?'Está en lo habitual del sector.':'Está por encima de lo habitual.')}
+ else{$('pin').style.left='0%';$('o-bench').textContent='Mete los tres datos de la fuga 1.'}
 
-    var fuga1Mes = C * T * P;
-    var fuga1Anual = fuga1Mes * 12;
-    var citasPerdidas = C * T;
-    var rec1 = (C * Math.max(0, T - TASA_OBJETIVO) * P) + (C * Math.min(T, TASA_OBJETIVO) * TASA_RELLENO * P);
+ var mx=Math.max.apply(null,r.recs.map(function(x){return x||0}))||1;
+ [0,1,2].forEach(function(i){var el=$('r'+(i+1)),val=r.recs[i];
+  if(val===null){el.textContent=r.ok?'sin datos':'—';el.classList.add('none');el.dataset.v=''}else{el.classList.remove('none');setNum(el,val,eur)}
+  $('b'+(i+1)).style.width=(val?Math.max(2,val/mx*100):0)+'%';
+  $('pr'+i).textContent=val===null?'—':eur(val)});
+ $('w1').textContent=r.ok?'Bajan las ausencias de '+pct(v.tasa)+' a '+pct(Math.min(v.tasa,sup.obj))+' al confirmar por WhatsApp ('+nf.format(Math.round(r.evit))+' citas al mes) y se llenan el '+pct(sup.rel)+' de los huecos que quedan ('+nf.format(Math.round(r.llen))+' citas).':'';
+ $('w2').textContent=r.rec2!==null?'Unos '+nf.format(Math.round(r.ina))+' pacientes llevan más de un año sin venir ('+pct(sup.ina)+' de la base). Se escribe a '+nf.format(r.cont)+' al mes y vuelve el '+pct(sup.conv)+': unas '+nf1.format(r.vuelven)+' citas al mes.':(r.ok?'Falta el número de pacientes en la base de datos.':'');
+ $('w3').textContent=r.rec3!==null?'De '+nf.format(v.consultas)+' consultas al mes, el '+pct(sup.sin)+' no recibe respuesta a tiempo y de esas acaba en cita el '+pct(sup.recu)+': unas '+nf1.format(r.citas3)+' citas al mes.':(r.ok?'Falta el número de consultas al mes.':'');
+ setNum($('t-mes'),r.tot,eur);$('t-ano').textContent=r.tot===null?'—':eur(r.tot*12);
 
-    var rec2 = null, inactivos = null, contactados = null;
-    if (B !== null) {
-      inactivos = B * PCT_INACTIVOS;
-      contactados = Math.min(TANDA_MAX, Math.round(inactivos * PCT_TANDA));
-      rec2 = contactados * CONV_DORMIDOS * P;
-    }
+ /* plan: se marca solo el de la fuga que más pesa hasta que se toque */
+ if(!touched){var best=-1,bv=-1;r.recs.forEach(function(x,i){if(x!==null&&x>bv){bv=x;best=i}});[0,1,2].forEach(function(i){$('p'+i).checked=i===best})}
+ var cuota=0,recSel=0,n=0;
+ [0,1,2].forEach(function(i){var on=$('p'+i).checked;document.querySelector('.plan[data-i="'+i+'"]').classList.toggle('on',on);
+  if(on){n++;cuota+=parse($('c'+i).value)||0;recSel+=r.recs[i]||0}});
+ r.cuota=cuota;r.recSel=recSel;r.sel=[0,1,2].filter(function(i){return $('p'+i).checked});
+ var g=$('gar'),x=cuota>0?recSel/cuota:null;r.x=x;r.cmax=recSel/2;
+ g.className='gar';
+ if(!r.ok||n===0){$('g-t').textContent=r.ok?'Marca al menos un plan.':'Faltan los datos de la fuga 1.';$('g-p').textContent='';$('k-cuota').textContent=n?eur(cuota):'—';$('k-x').textContent='—';$('k-max').textContent='—';r.gst=null}
+ else{
+  var miss=r.sel.some(function(i){return r.recs[i]===null});
+  $('k-cuota').textContent=eur(cuota);$('k-x').textContent='×'+nf1.format(x);$('k-max').textContent=(recSel-cuota<0?'−':'')+eur(Math.abs(recSel-cuota));
+  if(miss){g.classList.add('a');r.gst='a';$('g-t').textContent='Falta un dato para calcularlo.';$('g-p').textContent='Uno de los planes marcados no tiene su dato. Pídeselo antes de hablar de cifras.'}
+  else if(x>=2){g.classList.add('g');r.gst='g';$('g-t').textContent='Se paga solo con margen.';$('g-p').textContent='Con estos supuestos recupera '+nf1.format(x)+' veces lo que cuesta al mes.'}
+  else if(x>=1){g.classList.add('a');r.gst='a';$('g-t').textContent='Cubre la cuota, con poco margen.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Revisa los supuestos en la auditoría o súmale otra fuga.'}
+  else{g.classList.add('r');r.gst='r';$('g-t').textContent='No cubre la cuota.';$('g-p').textContent='Recupera '+nf1.format(x)+' veces la cuota. Con estos números no le compensa: ajusta la cuota o propón otra fuga.'}
+ }
+ render()}
 
-    var rec3 = null;
-    if (L !== null) {
-      rec3 = L * PCT_SIN_RESP * PCT_RECUPERABLE * P;
-    }
+/* textos */
+function hola(v){return v.nombre?'Hola '+v.nombre+',':'Hola,'}
+function dela(v){return v.clinica?v.clinica:'tu clínica'}
+function mail(r){
+ var v=r.v;if(!r.ok)return{s:'',b:'Completa citas al mes, porcentaje que no se presenta y precio medio para generar el correo.'};
+ var full=r.rec2!==null&&r.rec3!==null,L=[];
+ L.push(hola(v),'');
+ L.push((full?'Aquí tienes el cálculo de las tres fugas de ':'Aquí tienes el cálculo de ')+dela(v)+' con los datos que me pasaste.','');
+ L.push('Citas que no se presentan. Con '+nf.format(v.citas)+' citas al mes y un '+pct(v.tasa)+' que no se presenta, son '+nf.format(Math.round(r.lost))+' sillas vacías y '+eur(r.mes)+' al mes. '+(v.tasa<SECTOR.lo?'Estás por debajo de lo habitual en clínicas privadas, que va del 12 al 19 %.':v.tasa<=SECTOR.hi?'Es lo habitual en clínicas privadas, que va del 12 al 19 %.':'Es más de lo habitual en clínicas privadas, que va del 12 al 19 %.')+' Confirmando cada cita por WhatsApp y ofreciendo los huecos a tu lista de espera, podrías recuperar unos '+eur(r.rec1)+' al mes.','');
+ if(r.rec2!==null)L.push('Pacientes que dejaron de venir. De tus '+nf.format(v.pacientes)+' pacientes, calculo que unos '+nf.format(Math.round(r.ina))+' llevan más de un año sin volver. Escribiendo a '+nf.format(r.cont)+' al mes para su revisión, podrían volver unos '+nf.format(Math.round(r.vuelven))+' cada mes: unos '+eur(r.rec2)+'.','');
+ if(r.rec3!==null)L.push('Consultas que nadie contesta a tiempo. De las '+nf.format(v.consultas)+' consultas que te llegan al mes, si un '+pct(sup.sin)+' no recibe respuesta a tiempo y un '+pct(sup.recu)+' de esas acabara en cita, son unos '+eur(r.rec3)+' al mes.','');
+ if(full){L.push('En total, podrías llegar a recuperar unos '+eur(r.tot)+' al mes, '+eur(r.tot*12)+' al año. Es una estimación con supuestos generales, no con tu agenda.','')}
+ else{
+  var miss=[];if(r.rec2===null)miss.push('· Cuántos pacientes tienes, aproximadamente, en tu base de datos');if(r.rec3===null)miss.push('· Cuántas consultas te llegan al mes por web, Instagram o Google');
+  L.push('Esa es una de las tres fugas. Para calcularte '+(miss.length===2?'las otras dos':'la que falta')+' necesito '+(miss.length===2?'dos datos':'un dato')+' más:','');
+  L.push(miss.join('\n'),'');
+  L.push('Respóndeme con '+(miss.length===2?'esos dos números':'ese número')+' y te mando el cálculo completo.','')}
+ L.push('Si quieres la cifra con tu agenda real, la vemos en una llamada de treinta minutos. Respóndeme con dos horas que te vayan bien esta semana y te llamo. La cifra es tuya aunque no trabajemos juntos.','');
+ L.push(SIGN);
+ return{s:full?'El cálculo de tus tres fugas':'Tu cálculo, y lo que falta',b:L.join('\n')}}
+function wa(r){
+ var v=r.v;if(!r.ok)return'Completa los datos de la fuga 1.';
+ var full=r.rec2!==null&&r.rec3!==null;
+ var s=(v.nombre?'Hola '+v.nombre+', ':'Hola, ')+'te he hecho el cálculo de '+dela(v)+'. En citas que no se presentan se pierden unos '+eur(r.mes)+' al mes.';
+ if(full)s+=' Con las tres fugas, podrías llegar a recuperar unos '+eur(r.tot)+' al mes.\nTe lo enseño con tu agenda en una llamada de 30 minutos. ¿Qué hora te va bien esta semana?';
+ else s+='\nPara calcularte las otras fugas me faltan '+(r.rec2===null&&r.rec3===null?'dos datos: cuántos pacientes tienes en tu base y cuántas consultas te llegan al mes por web, Instagram o Google.':r.rec2===null?'cuántos pacientes tienes en tu base de datos.':'cuántas consultas te llegan al mes por web, Instagram o Google.');
+ return s}
+function notes(r){
+ var v=r.v;if(!r.ok)return'Completa los datos de la fuga 1.';
+ var L=['NOTAS PARA LA LLAMADA · '+(v.clinica||'Clínica sin nombre')+(v.nombre?' · '+v.nombre:''),'Fecha: '+new Date().toLocaleDateString('es-ES'),'',
+ 'DIAGNÓSTICO',
+ '· Citas al mes: '+nf.format(v.citas)+' · no se presentan: '+pct(v.tasa)+' · precio medio: '+eur(v.ticket),
+ '· Pierde '+eur(r.mes)+' al mes ('+eur(r.ano)+' al año) · '+nf.format(Math.round(r.lost))+' sillas vacías al mes',
+ '· Sector: 12–19 % (Servimedia 2025). '+(v.tasa<SECTOR.lo?'Por debajo: preguntar si cuenta cancelaciones de última hora.':v.tasa<=SECTOR.hi?'En lo habitual.':'Por encima de lo habitual.'),'',
+ 'LO QUE SE PODRÍA RECUPERAR (supuestos AXIONA, confirmar en la auditoría)',
+ '· Silla Llena: '+eur(r.rec1)+' al mes',
+ '· Rescate de Facturación: '+(r.rec2===null?'falta el dato de pacientes':eur(r.rec2)+' al mes'),
+ '· Piloto Automático: '+(r.rec3===null?'falta el dato de consultas':eur(r.rec3)+' al mes'),
+ '· Total: '+eur(r.tot)+' al mes',''];
+ if(r.sel&&r.sel.length){L.push('PROPUESTA','· '+r.sel.map(function(i){return PLANS[i].n}).join(' + ')+' · cuota '+eur(r.cuota)+' al mes · instalación aparte (990–1.990 €)','· Recupera ×'+(r.x?nf1.format(r.x):'—')+' la cuota · le queda '+eur(r.recSel-r.cuota)+' al mes · '+(r.gst==='g'?'se paga solo con margen':r.gst==='a'?'cubre la cuota con poco margen o falta un dato':r.gst==='r'?'no cubre la cuota':'—'),'· Garantía: si en 30 días no funciona, se devuelve la instalación','')}
+ L.push('PREGUNTAS PARA LA AUDITORÍA','· ¿Tenéis lista de espera? ¿Cuántas personas y cómo se lleva?','· ¿Con cuánta antelación suelen cancelar?','· ¿Qué parte de los pacientes usa WhatsApp?','· ¿Qué programa de agenda usáis? (comprobar que se puede conectar)','· ¿Quién aprobaría los mensajes en 48 horas?','· ¿Cuántas consultas llegan fuera de horario y quién las contesta?');
+ return L.join('\n')}
+function render(){
+ var r=R,t;
+ if(mailTab==='mail'){var m=mail(r);t=(m.s?'Asunto: '+m.s+'\n\n':'')+m.b;$('variant').textContent=r.ok?(r.rec2!==null&&r.rec3!==null?'Cálculo completo':'Faltan datos: el correo los pide'):'';
+  $('mailto').href=r.ok?'mailto:?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b):'#';$('mailto').style.display=''}
+ else if(mailTab==='wa'){t=wa(r);$('variant').textContent='2 a 4 líneas';$('mailto').style.display='none'}
+ else{t=notes(r);$('variant').textContent='Solo para ti';$('mailto').style.display='none'}
+ $('txt').value=t}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){mailTab=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});render()})});
+$('mailto').addEventListener('click',function(e){if(!R.ok)e.preventDefault()});
+$('copy').addEventListener('click',function(){var t=$('txt').value,done=function(ok){$('st').textContent=ok?'Copiado.':'No se pudo copiar. Selecciona el texto a mano.';setTimeout(function(){$('st').textContent=''},2500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else{$('txt').select();try{done(document.execCommand('copy'))}catch(e){done(false)}}});
 
-    var recTotalMes = rec1 + (rec2 || 0) + (rec3 || 0);
-    var recTotalAnual = recTotalMes * 12;
+/* historial en este navegador */
+function hist(){var h=store.get('axiona-hist')||[],box=$('hist');box.innerHTML='';
+ if(!h.length){box.innerHTML='<p class="empty">Aún no has guardado ninguno.</p>';return}
+ h.forEach(function(it){var b=document.createElement('button');b.type='button';
+  var a=document.createElement('span');a.textContent=(it.v.clinica||'Sin nombre')+(it.tot?' · '+eur(it.tot)+' al mes':'');
+  var d=document.createElement('span');d.textContent=new Date(it.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  b.append(a,d);b.addEventListener('click',function(){F.forEach(function(k){$(k).value=it.v[k]==null?'':it.v[k]});touched=false;run();scrollTo({top:0,behavior:still?'auto':'smooth'})});box.append(b)})}
+$('save').addEventListener('click',function(){if(!R.ok){$('st').textContent='Faltan los datos de la fuga 1.';return}
+ var v={};F.forEach(function(k){v[k]=$(k).value.trim()});var h=(store.get('axiona-hist')||[]).filter(function(x){return(x.v.clinica||'')!==(v.clinica||'')||!v.clinica});
+ h.unshift({t:Date.now(),v:v,tot:R.tot});store.set('axiona-hist',h.slice(0,8));hist()});
+$('reset').addEventListener('click',function(){F.forEach(function(k){$(k).value=''});touched=false;PLANS.forEach(function(p,i){$('c'+i).value=nf.format(p.d)});run();$('nombre').focus()});
+$('print').addEventListener('click',function(){var prev=mailTab;mailTab='notes';render();print();mailTab=prev;render()});
 
-    figure(out.fuga1Mes, numFmt.format(Math.round(fuga1Mes)), '€');
-    figure(out.fuga1Anual, numFmt.format(Math.round(fuga1Anual)), '€');
-    figure(out.citasPerdidas, numFmt.format(Math.round(citasPerdidas)));
-    out.rec1.textContent = eurFmt.format(Math.round(rec1));
-    out.totalMes.textContent = eurFmt.format(Math.round(recTotalMes));
-    out.totalAnual.textContent = eurFmt.format(Math.round(recTotalAnual));
-
-    setRec(out.rec2, rec2, out.rec2Assumption);
-    setRec(out.rec3, rec3, out.rec3Assumption);
-    if (rec2 !== null) {
-      out.aInactivos.textContent = numFmt.format(Math.round(inactivos));
-      out.aContactados.textContent = numFmt.format(contactados);
-    }
-
-    buildEmail({
-      nombre: f.nombre.value.trim(),
-      C: C, Tpct: Tpct, P: P, B: B, L: L,
-      fuga1Mes: fuga1Mes, rec1: rec1,
-      inactivos: inactivos, contactados: contactados, rec2: rec2,
-      rec3: rec3,
-      recTotalMes: recTotalMes, recTotalAnual: recTotalAnual
-    });
-  }
-
-  function setRec(el, value, assumptionEl) {
-    if (value === null) {
-      el.textContent = 'sin datos';
-      el.classList.add('empty');
-      if (assumptionEl) assumptionEl.hidden = true;
-    } else {
-      el.textContent = eurFmt.format(Math.round(value));
-      el.classList.remove('empty');
-      if (assumptionEl) assumptionEl.hidden = false;
-    }
-  }
-
-  function greeting(nombre) {
-    return nombre ? 'Hola ' + nombre + ',' : 'Hola,';
-  }
-
-  function buildEmail(d) {
-    var hasBoth = d.B !== null && d.L !== null;
-    var text;
-
-    if (hasBoth) {
-      out.variantLabel.textContent = 'Email generado, variante A (cálculo completo)';
-      text =
-        'Asunto: Tus tres fugas suman ' + eurFmt.format(Math.round(d.recTotalMes)) + ' al mes\n\n' +
-        greeting(d.nombre) + ' aquí tienes el cálculo completo.\n\n' +
-        'Lo que ya viste: con ' + numFmt.format(d.C) + ' citas al mes y un ' + numFmt.format(d.Tpct) + '% de ausencias, pierdes ' +
-        eurFmt.format(Math.round(d.fuga1Mes)) + ' al mes. De ahí son recuperables unos ' + eurFmt.format(Math.round(d.rec1)) + '.\n\n' +
-        'Lo que la calculadora no medía:\n\n' +
-        'Con ' + numFmt.format(d.B) + ' pacientes en tu base, en torno a ' + numFmt.format(Math.round(d.inactivos)) +
-        ' llevan más de un año sin volver. Contactando unos ' + numFmt.format(d.contactados) +
-        ' al mes de forma escalonada, la reactivación suele mover unos ' + eurFmt.format(Math.round(d.rec2)) + ' mensuales.\n\n' +
-        'Y de las ' + numFmt.format(d.L) + ' consultas que recibes al mes, la mayoría llega fuera de horario y no recibe respuesta rápida. Recuperar solo una parte son unos ' +
-        eurFmt.format(Math.round(d.rec3)) + ' al mes.\n\n' +
-        'Total recuperable: ' + eurFmt.format(Math.round(d.recTotalMes)) + ' al mes. ' + eurFmt.format(Math.round(d.recTotalAnual)) + ' al año.\n\n' +
-        'Son estimaciones con supuestos del sector, no con tu agenda real. En una llamada de treinta minutos lo calculamos con tus datos, y esa cifra es tuya trabajes conmigo o no.\n\n' +
-        BOOKING_LINK + '\n\n' +
-        SIGNATURE;
-    } else {
-      out.variantLabel.textContent = 'Email generado, variante B (faltan datos)';
-      text =
-        'Asunto: Tu cálculo, y lo que falta\n\n' +
-        greeting(d.nombre) + ' tu cifra ya la tienes: ' + eurFmt.format(Math.round(d.fuga1Mes)) +
-        ' al mes en citas que no se presentan, de los que unos ' + eurFmt.format(Math.round(d.rec1)) + ' son recuperables.\n\n' +
-        'Pero esa es una sola de las tres fugas, y en clínicas de tu volumen no suele ser la mayor.\n\n' +
-        'Para calcularte las otras dos necesito dos datos que no me diste:\n\n' +
-        '· Cuántos pacientes tienes aproximadamente en tu base de datos\n' +
-        '· Cuántas consultas recibes al mes por web, Instagram o Google\n\n' +
-        'Respóndeme con esos dos números y te mando el cálculo de las tres. Tardo cinco minutos.\n\n' +
-        SIGNATURE;
-    }
-
-    out.emailOutput.value = text;
-  }
-
-  Object.keys(f).forEach(function (key) {
-    f[key].addEventListener('input', calculate);
-  });
-
-  calculate();
-
-  var copyBtn = document.getElementById('copyBtn');
-  var copyStatus = document.getElementById('copyStatus');
-  copyBtn.addEventListener('click', function () {
-    var text = out.emailOutput.value;
-    function done(ok) {
-      copyStatus.textContent = ok ? 'Copiado al portapapeles.' : 'No se pudo copiar. Selecciona el texto manualmente.';
-      setTimeout(function () { copyStatus.textContent = ''; }, 2500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else {
-      out.emailOutput.select();
-      try {
-        document.execCommand('copy');
-        done(true);
-      } catch (e) {
-        done(false);
-      }
-    }
-  });
+F.forEach(function(k){$(k).addEventListener('input',run)});
+hist();run();
 })();
+</script>
+<script>
+/* Topografía: curvas de nivel vivas (WebGL2), paleta AXIONA */
+{
+const FS=`#version 300 es
+precision highp float;
+uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;uniform float u_hover;uniform float u_dpr;uniform vec2 u_center;
+out vec4 o;
+uniform vec3 u_c1;uniform vec3 u_c2;uniform vec3 u_c3;uniform vec3 u_c4;
+#define CORAL u_c1
+#define GELO u_c2
+#define ANIL u_c3
+#define ABISMO u_c4
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float grain(vec2 p){uvec2 q=uvec2(ivec2(p)+4096);uint h=(q.x*1597334677u)^(q.y*3812015801u);h=(h^(h>>16u))*0x45d9f3bu;h^=h>>16u;return float(h)/4294967295.0;}
+const float N=28.0;
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.0-15.0)+10.0);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+float terrain(vec2 q){float h=0.64*vnoise(q);h+=0.28*vnoise(mat2(0.8,0.6,-0.6,0.8)*q*1.85+vec2(3.1,7.7));h+=0.08*vnoise(mat2(0.6,-0.8,0.8,0.6)*q*3.3+vec2(9.4,1.3));return h;}
+float relief(vec2 p,float t,vec2 m){
+ vec2 q=p*0.9;
+ vec2 w=vec2(vnoise(q*0.45+vec2(t,3.1)),vnoise(q*0.45+vec2(7.4,-t)))-0.5;
+ float h=terrain(q+0.22*w+vec2(t*0.5,-t*0.3));
+ h+=0.12*(vnoise(q*0.6+vec2(11.0,5.0))-0.5)*sin(t*6.0+vnoise(q*0.35)*6.28);
+ float asp=u_res.x/u_res.y;
+ float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.55,-0.15,p.y);
+ h=mix(0.42+0.3*(h-0.42),h,0.15+0.85*side);
+ vec2 d=p-m;h+=0.34*u_hover*exp(-dot(d,d)*12.0);
+ return h;}
+void main(){
+ float asp=u_res.x/u_res.y;
+ vec2 p=(gl_FragCoord.xy-0.5*u_res)/u_res.y;
+ vec2 m=(u_mouse-0.5)*vec2(asp,1.0);
+ float t=u_time*0.05;
+ p*=asp<1.0?1.25:1.0;m*=asp<1.0?1.25:1.0;
+ float h=relief(p,t,m);
+ float e=0.004;
+ vec2 g=vec2(relief(p+vec2(e,0.0),t,m)-h,relief(p+vec2(0.0,e),t,m)-h)/e;
+ vec3 nrm=normalize(vec3(-g*0.12,1.0));
+ float shade=dot(nrm,normalize(vec3(-0.6,0.7,0.55)));
+ float f=h*N;float fw=max(fwidth(f),1e-4);float k=floor(f+0.5);float dpx=abs(f-k)/fw;
+ bool master=mod(k,5.0)==0.0;
+ float px=max(u_dpr,0.5);
+ float hw=(master?1.25:0.55)*px;
+ float core=1.0-smoothstep(hw-0.5,hw+0.7,dpx);
+ float glow=exp(-dpx/((master?7.0:3.5)*px));
+ float slope=smoothstep(0.1,0.32,length(g));core*=slope;glow*=slope;
+ float a=clamp((h-0.25)/0.6,0.0,1.0);
+ vec3 lc=mix(ANIL,GELO,smoothstep(0.1,0.55,a));lc=mix(lc,CORAL,smoothstep(0.5,0.82,a));
+ float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.7,-0.1,p.y);
+ float lit=0.25+0.75*side;
+ float strength=(master?1.0:0.62)*lit;
+ vec3 bg=ABISMO*(0.55+0.35*a);
+ bg*=0.6+0.8*clamp(shade,0.0,1.0);
+ bg+=mix(ANIL,CORAL,a)*0.035*side;
+ vec3 col=bg;
+ col+=lc*glow*(master?0.32:0.2)*lit;
+ col=mix(col,mix(lc,vec3(1.0),master?0.25:0.1),core*strength);
+ col*=smoothstep(2.0,0.4,length(p*vec2(0.55,0.9)));
+ col+=(grain(gl_FragCoord.xy)-0.5)*0.025;
+ o=vec4(col,1.0);}`;
+const VS=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0.0,1.0);}`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hex=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+/* cumbre esmeralda, ladera verde muy claro, valle verde medio, fondo verde muy oscuro */
+const PAL=['#2cc38c','#dcefe6','#1f7a5e','#06231c'];
+const topo=(cv,host)=>{
+ const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+ if(!gl){host.classList.add('no-gl');return null}
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){host.classList.add('no-gl');return null}
+ gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());
+ const U=n=>gl.getUniformLocation(pr,n);
+ ['u_c1','u_c2','u_c3','u_c4'].forEach((n,i)=>gl.uniform3fv(U(n),hex(PAL[i])));gl.uniform2f(U('u_center'),0,0);
+ const uRes=U('u_res'),uT=U('u_time'),uM=U('u_mouse'),uH=U('u_hover'),uD=U('u_dpr');
+ let scale=1;const size=()=>{scale=Math.min(devicePixelRatio||1,2)*.5;const w=Math.max(2,Math.round(host.clientWidth*scale)),h=Math.max(2,Math.round(host.clientHeight*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(uRes,w,h);gl.uniform1f(uD,scale)};
+ const target={x:.7,y:.5,h:0},cur={x:.7,y:.5,h:0};
+ const onMove=e=>{const r=host.getBoundingClientRect();target.x=(e.clientX-r.left)/r.width;target.y=1-(e.clientY-r.top)/r.height;target.h=1;if(still)frame(performance.now())};
+ const onLeave=()=>{target.h=0;if(still)frame(performance.now())};
+ host.addEventListener('pointermove',onMove,{passive:true});host.addEventListener('pointerleave',onLeave);
+ let raf=0,vis=false,last=performance.now();const t0=performance.now();
+ const frame=now=>{raf=0;const dt=Math.min(.1,(now-last)/1000)||1/60;last=now;const fps=1/dt;
+  const kp=1-Math.pow(.94,60/fps),kh=1-Math.pow(.96,60/fps);
+  if(still){cur.x=target.x;cur.y=target.y;cur.h=target.h}else{cur.x+=(target.x-cur.x)*kp;cur.y+=(target.y-cur.y)*kp;cur.h+=(target.h-cur.h)*kh}
+  size();gl.uniform1f(uT,still?18:(now-t0)/1000);gl.uniform2f(uM,cur.x,cur.y);gl.uniform1f(uH,cur.h);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(vis&&!still)raf=requestAnimationFrame(frame)};
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}},{rootMargin:'100px'});io.observe(host);
+ const ro=new ResizeObserver(()=>{if(!raf)raf=requestAnimationFrame(frame)});ro.observe(host);
+ return{dispose(){cancelAnimationFrame(raf);io.disconnect();ro.disconnect();host.removeEventListener('pointermove',onMove);host.removeEventListener('pointerleave',onLeave);gl.getExtension('WEBGL_lose_context')?.loseContext()}};
+};
+topo(document.getElementById('fx'),document.getElementById('hero'));
+}
+
 </script>
 </body>
 </html>

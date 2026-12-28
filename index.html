@@ -22,15 +22,7 @@
 <link rel="icon" href="/brand/favicon/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#e9f0fa" />
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" as="image" href="/assets/img/hilo-hero-m.webp" media="(max-width: 900px)" fetchpriority="high" />
-<link rel="preload" as="image" href="/assets/img/hilo-hero-d.webp" media="(min-width: 901px)" fetchpriority="high" />
-<link rel="stylesheet" href="/assets/sitio.css" />
-<script>
-// the scroll story needs JS and motion; without them every section stands on its own
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('story-on');
-</script>
+<meta name="theme-color" content="#06231c" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,532 +39,940 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   "founder": { "@type": "Person", "name": "Hugo Corbalán Romera" }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: landing para el dueño de una clínica, sobria y segura
+   IDEA la agenda de la clínica: la página es su semana de citas
+   PICTURE tablero de agenda grande: una cita se cancela, sale un WhatsApp y el hueco se llena
+   COLOUR verde clínico muy oscuro de fondo, blanco, coral para lo perdido, menta para lo recuperado
+   TYPE Hanken Grotesk 800 + Inter
+   LAYOUT titular arriba con botones a la derecha, tablero a todo el ancho debajo; en móvil apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130f);--ink:light-dark(#0b1a15,#e9f2ee);--mut:light-dark(#4d5f58,#9fb3ab);--line:light-dark(#dbe5e1,#1d2f28);--soft:light-dark(#f1f6f4,#0d1d18);--deep:#06231c;--deep2:#0b3328;--on:#eef7f3;--onm:#a9c7bc;--lost:#ff5b4a;--ok:#2cc38c;--okd:light-dark(#0b8a5c,#2cc38c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hanken Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--deep);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:clamp(36px,6vw,80px)}
+.logo{font:800 18px "Hanken Grotesk",sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--ok);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:2px;background:var(--deep)}
+.links{display:flex;gap:22px;font-size:15px;color:var(--onm);flex-wrap:wrap}
+.links a{text-decoration:none}.links a:hover{color:var(--on)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.top h1{font-size:clamp(40px,6.4vw,84px);font-weight:800}
+.top h1 span{color:var(--onm)}
+.lead{font-size:18px;color:var(--onm);max-width:34em;margin-bottom:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s}
+.b:hover{transform:translateY(-1px)}.b:active{transform:translateY(1px)}
+.b1{background:var(--ok);color:var(--deep)}
+.b2{border-color:#2f5a4c;color:var(--on)}
+.board{background:var(--deep2);border:1px solid #1d4a3c;border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.cal{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:6px;font-size:13px}
+.cal .h{color:var(--onm);font-weight:600;padding:2px 4px}
+.cal .t{color:var(--onm);font-variant-numeric:tabular-nums;padding-top:10px}
+.c{border-radius:9px;min-height:50px;padding:7px 9px;background:#123f33;color:#d8ebe4;line-height:1.25;transition:background .4s,color .4s,box-shadow .4s}
+.c b{display:block;font-weight:600;color:var(--on);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c.e{background:transparent;border:1px dashed #2a5547}
+.c.x{background:color-mix(in srgb,var(--lost) 22%,#123f33);box-shadow:inset 0 0 0 1.5px var(--lost)}
+.c.x b{text-decoration:line-through;color:#ffc9c2}
+.c.f{background:var(--ok);color:var(--deep)}.c.f b{color:var(--deep)}
+.side{background:#0a2a21;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.side .st{color:var(--onm);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;opacity:.25;transition:opacity .4s,transform .4s;transform:translateY(4px)}
+.msg.on{opacity:1;transform:none}
+.sys{background:#123f33;color:var(--onm);font-size:13px;align-self:center;text-align:center}
+.out{background:#dcf8c6;color:#0b1a15;align-self:flex-end}
+.inn{background:#fff;color:#0b1a15;align-self:flex-start}
+.tot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #1d4a3c;padding-top:10px}
+.tot strong{font:800 30px "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--onm);margin-top:14px}
+.sec h2{font-size:clamp(30px,4vw,52px);max-width:16em}
+.sub{color:var(--mut);font-size:17px;max-width:38em;margin-top:14px}
+.fugas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;position:relative}
+.rail{position:absolute;left:0;right:0;top:27px;height:3px;background:var(--line);border-radius:3px}
+.rail i{position:absolute;inset:0;width:var(--p,0%);background:var(--okd);border-radius:3px}
+.fg{position:relative;padding-top:64px}
+.dot{position:absolute;top:14px;left:0;width:29px;height:29px;border-radius:50%;background:var(--bg);border:3px solid var(--okd)}
+.fg h3{font-size:24px;margin-bottom:10px}
+.fg p{color:var(--mut)}
+.sys-n{display:inline-block;margin-top:14px;font-weight:600;color:var(--okd)}
+.ill{height:120px;margin-bottom:18px;border-radius:14px;background:var(--soft);position:relative;overflow:hidden}
+.ill svg{position:absolute;inset:0;width:100%;height:100%}
+.weeks{background:var(--soft)}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.wk div{padding:18px 18px 0 0}
+.wk small{display:block;color:var(--mut);font-size:14px;font-weight:600}
+.wk h3{font-size:22px;margin:6px 0 8px}
+.wk p{color:var(--mut);font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.inputs{display:grid;gap:18px;margin-top:28px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.rg{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--okd);height:44px}
+output{min-width:5.5em;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{background:var(--deep);color:var(--on);border-radius:18px;padding:26px}
+.res .big{font:800 clamp(48px,7vw,84px)/1 "Hanken Grotesk",sans-serif;color:var(--lost);font-variant-numeric:tabular-nums;margin:6px 0 4px;white-space:nowrap}
+.res p{color:var(--onm)}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:20px 0 10px}
+.grid i{aspect-ratio:1;border-radius:2px;background:#1a4d3e}
+.grid i.l{background:var(--lost)}
+.how{font-size:14px;color:var(--onm);border-top:1px solid #1d4a3c;padding-top:12px;margin-top:12px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.pl{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pl.mid{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.pl.mid p{color:var(--onm)}
+.pl h3{font-size:24px}
+.pl p{color:var(--mut)}
+.pr{font:800 44px "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.pr small{font:500 15px Inter,sans-serif;color:inherit;opacity:.7}
+.pl .b{margin-top:auto;align-self:flex-start}
+.pl:not(.mid) .b1{background:var(--deep);color:var(--on)}
+.fine{color:var(--mut);font-size:14px;margin-top:16px}
+.close{background:var(--deep);color:var(--on)}
+.close .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.close h2{font-size:clamp(34px,5vw,64px)}
+.close p{color:var(--onm);font-size:17px;margin-bottom:20px}
+.mail{font-size:14px;color:var(--onm);margin-top:12px}
+footer{border-top:1px solid #1d4a3c;margin-top:56px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--onm)}
+footer nav{padding:0;gap:18px;display:flex}
+.tag{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#fff;color:#0b1a15;font-size:13px;padding:8px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);gap:20px}.board{grid-template-columns:minmax(0,1fr)}.calc,.close .in{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.cal{grid-template-columns:44px repeat(3,minmax(0,1fr))}.cal .d4,.cal .d5{display:none}.fugas,.plans{grid-template-columns:minmax(0,1fr)}.rail{display:none}.wk{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(15,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* v2: secciones de abajo */
+.hero{background-image:radial-gradient(1200px 500px at 85% 0%,#0d4a39 0%,transparent 60%),radial-gradient(800px 400px at 0% 100%,#0a3a2d 0%,transparent 60%)}
+.mq{background:var(--deep);overflow:hidden;padding-block:26px}
+.mq .rib{background:var(--ok);color:var(--deep);transform:rotate(-2.2deg);margin-inline:-40px;padding-block:14px;overflow:hidden;white-space:nowrap}
+.mq .tr{display:inline-flex;gap:0;animation:mq 38s linear infinite;font:800 clamp(22px,3vw,38px) "Hanken Grotesk",sans-serif;letter-spacing:-.01em}
+.mq .tr span{padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.mq .tr span::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--deep);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+.man{padding-block:clamp(70px,10vw,150px)}
+.man p.big{font:700 clamp(28px,4.2vw,58px)/1.12 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;max-width:22em}
+.man p.big span{color:color-mix(in srgb,var(--ink) 28%,var(--bg));transition:color .25s}
+.man p.big span.on{color:var(--ink)}
+.man .sig{display:flex;align-items:center;gap:14px;margin-top:36px;color:var(--mut)}
+.man .sig i{width:48px;height:48px;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--ok);font:800 17px "Hanken Grotesk",sans-serif;font-style:normal}
+.stk{padding-bottom:clamp(40px,6vw,90px)}
+.stk h2{font-size:clamp(34px,5vw,68px);max-width:13em;margin-bottom:clamp(28px,4vw,56px)}
+.card{position:sticky;top:calc(24px + var(--o,0px));border-radius:28px;min-height:min(78svh,620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden;margin-bottom:28px;box-shadow:0 -1px 0 rgba(0,0,0,.04)}
+.card .tx{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;gap:18px}
+.card .n{font:600 15px Inter,sans-serif;opacity:.75}
+.card h3{font-size:clamp(32px,4.4vw,60px)}
+.card p{font-size:18px;max-width:28em;opacity:.85}
+.card .fig{position:relative;min-height:300px}
+.card .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card .pill{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;font-weight:600;border-radius:999px;padding:10px 18px}
+.c1{--o:0px;background:#ffe4dc;color:#2a0f0a}.c1 .pill{background:#2a0f0a;color:#ffe4dc}
+.c2{--o:16px;background:#dff5ea;color:#06231c}.c2 .pill{background:#06231c;color:#dff5ea}
+.c3{--o:32px;background:#0e1838;color:#eef1ff}.c3 .pill{background:var(--ok);color:#06231c}
+.route{background:var(--soft)}
+.route h2{font-size:clamp(34px,5vw,68px)}
+.rt{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.rt .ln{position:absolute;left:0;right:0;top:34px;height:8px;border-radius:8px;background:var(--line)}
+.rt .ln i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--okd);border-radius:8px}
+.rt .tok{position:absolute;top:22px;left:calc(var(--p,0%) - 16px);width:32px;height:32px;border-radius:50%;background:var(--okd);box-shadow:0 0 0 6px color-mix(in srgb,var(--okd) 25%,transparent)}
+.st2{position:relative;padding-top:88px}
+.st2 .stn{position:absolute;top:14px;left:0;width:48px;height:48px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);display:grid;place-items:center;font:800 16px "Hanken Grotesk",sans-serif}
+.st2 h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:8px}
+.st2 p{color:var(--mut)}
+.st2 small{display:block;color:var(--okd);font-weight:600;margin-bottom:6px}
+.ck{background:var(--deep);color:var(--on)}
+.ck h2{font-size:clamp(34px,5vw,64px);max-width:12em}
+.ck .sub{color:var(--onm)}
+.ck .calc{margin-top:8px}
+.ck label{color:var(--on)}
+.ck input[type=range]{accent-color:var(--ok)}
+.ck .res{background:#0b3328;border:1px solid #1d4a3c}
+.chairs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:22px 0 12px}
+.chairs i{aspect-ratio:1/1.15;border-radius:5px 5px 2px 2px;background:#1a5544;position:relative;transition:background .3s}
+.chairs i::after{content:"";position:absolute;left:18%;right:18%;bottom:18%;height:22%;border-radius:2px;background:#0b3328;opacity:.55}
+.chairs i.l{background:var(--lost)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--onm);flex-wrap:wrap}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--lost);margin-right:6px;vertical-align:-1px}
+.legend b.g{background:#1a5544}
+.pz h2{font-size:clamp(34px,5vw,64px);max-width:13em}
+.pz .plans{align-items:stretch}
+.pz .pl{padding:30px;border-radius:24px;background:var(--bg)}
+.pz .pl.mid{background:var(--deep);transform:translateY(-14px);box-shadow:0 30px 60px -30px rgba(6,35,28,.6)}
+.pz ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.pz li{display:flex;gap:10px}
+.pz li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--okd) 22%,transparent);box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--okd) 0%,transparent)}
+.pz .pl.mid li::before{background:var(--ok)}
+.gar{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(50px,7vw,90px);padding:clamp(24px,4vw,48px);border-radius:28px;background:#ffe4dc;color:#2a0f0a}
+.seal{width:clamp(150px,18vw,210px);aspect-ratio:1}
+.seal svg{width:100%;height:100%}
+.seal .ring{transform-origin:50% 50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gar h3{font-size:clamp(28px,3.6vw,46px);margin-bottom:12px}
+.gar p{font-size:17px;max-width:34em;opacity:.85}
+.faq h2{font-size:clamp(34px,5vw,64px)}
+.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+details{border-top:1px solid var(--line);padding-block:18px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font:700 clamp(18px,1.8vw,22px)/1.3 "Hanken Grotesk",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 26px/1 Inter,sans-serif;color:var(--okd);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px;max-width:40em}
+.end{background:var(--deep);color:var(--on);overflow:hidden;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.end .giant{font:800 clamp(64px,13vw,200px)/.9 "Hanken Grotesk",sans-serif;letter-spacing:-.045em}
+.end .giant span{display:block;color:transparent;-webkit-text-stroke:2px var(--ok)}
+.end .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:40px}
+.end .row p{color:var(--onm);font-size:18px;max-width:30em}
+.end .b1{min-height:58px;font-size:17px;padding:0 30px}
+@media(max-width:900px){.card{grid-template-columns:minmax(0,1fr);min-height:0}.card .fig{min-height:240px;order:-1}.rt{grid-template-columns:repeat(2,minmax(0,1fr))}.rt .ln,.rt .tok{display:none}.fq,.end .row{grid-template-columns:minmax(0,1fr)}.pz .pl.mid{transform:none}}
+@media(max-width:600px){.rt{grid-template-columns:minmax(0,1fr)}.gar{grid-template-columns:minmax(0,1fr);justify-items:start}.chairs{grid-template-columns:repeat(15,minmax(0,1fr))}.card{position:relative;top:auto}}
+@media(prefers-reduced-motion:reduce){.mq .tr,.seal .ring{animation:none}}
+/* v3: fondos */
+.hero,.ck,.end{position:relative;isolation:isolate;overflow:hidden}
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero::after,.ck::after,.end::after,.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{background:radial-gradient(900px 520px at 80% 10%,#0f6b50 0%,transparent 60%),radial-gradient(700px 500px at 10% 90%,#0b4a38 0%,transparent 60%),#04170f}
+.ck{background:radial-gradient(800px 500px at 90% 30%,#0f6b50,transparent 60%),#04170f}
+.end{background:radial-gradient(900px 600px at 50% 120%,#13805e,transparent 60%),#04170f}
+.board{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(160,255,215,.22);box-shadow:0 40px 120px -40px rgba(44,195,140,.45),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.c{background:rgba(18,63,51,.72)}
+.side{background:rgba(4,23,15,.55)}
+.top h1{text-shadow:0 0 60px rgba(44,195,140,.25)}
+.b1{box-shadow:0 0 0 1px rgba(44,195,140,.4),0 10px 40px -8px rgba(44,195,140,.7)}
+.ck .res{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(160,255,215,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.res .big{text-shadow:0 0 40px rgba(255,91,74,.45)}
+.mq{background:#04170f}
+.mq .rib{background:linear-gradient(90deg,#2cc38c,#7fdcb6 50%,#2cc38c);box-shadow:0 0 60px rgba(44,195,140,.5)}
+.glow{position:relative;isolation:isolate;overflow:clip}
+.glow::before{content:"";position:absolute;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(40% 35% at 85% 15%,color-mix(in srgb,var(--okd) 22%,transparent),transparent 70%),radial-gradient(35% 30% at 8% 80%,color-mix(in srgb,#ff8a6b 18%,transparent),transparent 70%),radial-gradient(30% 25% at 50% 50%,color-mix(in srgb,#7fd4ff 10%,transparent),transparent 70%)}
+.grain::after{opacity:.05;mix-blend-mode:multiply}
+.dots{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.4px);background-size:22px 22px}
+.card{box-shadow:0 30px 80px -40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.5)}
+.c1{background:radial-gradient(120% 90% at 0% 0%,#fff3ef,#ffd9cd 55%,#ffc4b4)}
+.c2{background:radial-gradient(120% 90% at 0% 0%,#f2fff9,#d4f4e4 55%,#b9ead3)}
+.c3{background:radial-gradient(120% 90% at 0% 0%,#26357a,#121d48 55%,#0a1230);border-color:rgba(160,180,255,.25)}
+.pz .pl{background:linear-gradient(170deg,var(--bg),color-mix(in srgb,var(--bg) 90%,var(--okd)));box-shadow:0 20px 50px -30px rgba(6,35,28,.35)}
+.pz .pl.mid{background:radial-gradient(120% 80% at 100% 0%,#13805e,#06231c 60%);border-color:rgba(44,195,140,.35)}
+.gar{background:radial-gradient(100% 140% at 0% 0%,#fff3ef,#ffd2c6 60%,#ffbba8);box-shadow:0 30px 80px -40px rgba(229,67,47,.45)}
+.end .giant span{-webkit-text-stroke:2px var(--ok);filter:drop-shadow(0 0 24px rgba(44,195,140,.45))}
+@media(max-width:700px){.board,.ck .res{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,51,40,.85)}.mq .rib{box-shadow:none}}
+/* v4: fugas con pantalla fija */
+.fx2-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(30px,5vw,70px)}
+.fx2-head h2{font-size:clamp(34px,5vw,68px)}
+.fx2-head .sub{margin:0}
+.fx2-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.stage{position:sticky;top:max(80px,calc(50svh - 270px));height:540px}
+.stage-in{position:relative;height:100%}
+.stage-nav{position:absolute;left:24px;bottom:-26px;display:flex;gap:8px}
+.stage-nav i{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background .3s,width .3s}
+.stage-nav i.on{background:var(--okd);width:56px}
+.scr{position:absolute;inset:0;border-radius:26px;background:#06231c;color:#e9f4ef;border:1px solid #17463a;box-shadow:0 50px 100px -50px rgba(6,35,28,.8),inset 0 1px 0 rgba(255,255,255,.08);padding:22px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .5s,transform .5s;overflow:hidden;font-size:14px}
+.scr.on{opacity:1;transform:none}
+.pv .scr{position:relative;inset:auto;opacity:1;transform:none;min-height:400px;margin-top:22px}
+.scr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #17463a;color:#a9c7bc;font-size:13px}
+.scr-h b{color:#fff;font:700 17px "Hanken Grotesk",sans-serif}
+.live{display:inline-flex;align-items:center;gap:6px}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(44,195,140,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(44,195,140,0)}100%{box-shadow:0 0 0 0 rgba(44,195,140,0)}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;background:#0b2f25;transition:background .4s,box-shadow .4s}
+.row .tm{color:#a9c7bc;font-variant-numeric:tabular-nums}
+.row .nm b{display:block;color:#fff;font-weight:600}.row .nm span{color:#a9c7bc;font-size:13px}
+.row.hot{box-shadow:inset 0 0 0 1.5px var(--lost);background:#2a1f1b}
+.row.won{box-shadow:inset 0 0 0 1.5px var(--ok);background:#0d3d30}
+.st{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#17463a;color:#cfe5dc;transition:background .3s,color .3s}
+.st.ok{background:var(--ok);color:#06231c}.st.bad{background:var(--lost);color:#fff}.st.wait{background:#f5d36b;color:#2a2200}
+.toast{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#0f6b50,#0b4a38);border:1px solid #1f7a5e;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.toast.on{opacity:1;transform:none}
+.toast strong{font:800 26px "Hanken Grotesk",sans-serif;color:var(--ok);font-variant-numeric:tabular-nums}
+.phone{margin:0 auto;width:min(300px,100%);flex:1;border-radius:30px;background:#eef1f4;color:#0b1a15;padding:16px 14px;display:flex;flex-direction:column;gap:9px;border:6px solid #021009}
+.phone .ph{text-align:center;font-size:12px;font-weight:600;color:#4d5f58;margin-bottom:6px}
+.bub{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.bub.on{opacity:1;transform:none}
+.bub.bin{background:#fff;align-self:flex-start}.bub.bout{background:#dcf8c6;align-self:flex-end}
+.typing{align-self:flex-end;background:#dcf8c6;border-radius:14px;padding:10px 12px;display:none;gap:4px}
+.typing.on{display:flex}.typing i{width:6px;height:6px;border-radius:50%;background:#5b8a73;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.booked{align-self:center;margin-top:auto;background:#06231c;color:var(--ok);font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .4s}
+.booked.on{opacity:1}
+.steps{display:flex;flex-direction:column}
+.step{min-height:80svh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:40px;opacity:.28;transition:opacity .5s}
+.step.on{opacity:1}
+.step .sk{font-weight:600;color:var(--okd);font-size:15px}
+.step h3{font-size:clamp(34px,4.2vw,58px)}
+.step p{font-size:18px;color:var(--mut);max-width:30em}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.from{font:700 20px "Hanken Grotesk",sans-serif}
+.pv{display:none}
+.note2{font-size:13px;color:var(--mut);margin-top:40px}
+@media(max-width:900px){.fx2-head,.fx2-grid{grid-template-columns:minmax(0,1fr)}.stage{display:none}.pv{display:block}.step{min-height:0;opacity:1;padding-block:28px;border-top:1px solid var(--line)}}
+/* botones animados */
+.b{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s}
+.b1{padding:0 8px 0 24px;gap:14px}
+.b1 .lbl{position:relative;display:inline-block}
+.b1 .ico{position:relative;width:34px;height:34px;border-radius:50%;background:#06231c;color:var(--ok);display:grid;place-items:center;overflow:hidden;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pl:not(.mid) .b1 .ico{background:var(--ok);color:#06231c}
+.b1 .ico svg{position:absolute;width:16px;height:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.b1 .ico svg+svg{transform:translateX(-26px)}
+.b1:hover .ico svg:first-child{transform:translateX(26px)}
+.b1:hover .ico svg+svg{transform:none}
+.b1:hover .ico{transform:rotate(-45deg)}
+.b1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.b1:hover::before{transform:translateX(120%)}
+.b1:active{transform:scale(.97)}
+.b1 .lbl::after{content:attr(data-alt);position:absolute;left:0;top:100%;white-space:nowrap}
+.b1.sent .lbl{transform:translateY(-100%)}
+.b1 .lbl{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.b1 .lblw{height:1.4em;overflow:hidden;display:inline-block}
+.pulse{animation:pulse 3.2s infinite}
+@keyframes pulse{0%,60%,100%{box-shadow:0 0 0 0 rgba(44,195,140,.55)}80%{box-shadow:0 0 0 14px rgba(44,195,140,0)}}
+.b2{gap:10px}
+.b2::after{content:"";position:absolute;left:22px;right:22px;bottom:10px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.b2:hover::after{transform:scaleX(1)}
+.b2 .dn{display:inline-block;transition:transform .3s}
+.b2:hover .dn{animation:bob .9s infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.b2:hover{background:rgba(255,255,255,.06)}
+/* fondos más nítidos */
+.board{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,35,28,.92);border:1px solid #1f5a49;box-shadow:0 40px 100px -50px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.c{background:#0f3a2f}
+.side{background:#041a13}
+.ck .res{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,35,28,.94);border:1px solid #1f5a49}
+.top h1{text-shadow:none}
+.res .big{text-shadow:none}
+.end .giant span{filter:none}
+.glow::before{display:none}
+.mq .rib{background:var(--ok);box-shadow:none}
+.hero::after,.ck::after,.end::after{opacity:.05}
+@media(prefers-reduced-motion:reduce){.pulse,.live::before,.typing i{animation:none}.scr,.step{transition:none}}
+/* v6: sillón 3D con scroll */
+.s3{position:relative;height:320svh;background:radial-gradient(70% 60% at 65% 55%,#0d3a2e 0%,#04170f 70%);color:var(--on)}
+.s3-st{position:sticky;top:0;height:100svh;overflow:hidden}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s3-ui{position:absolute;inset:0;max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));pointer-events:none}
+.s3-caps{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(440px,40%)}
+.cap{position:absolute;left:0;top:0;transform:translateY(calc(-50% + 18px));opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cap.on{opacity:1;transform:translateY(-50%)}
+.ck2{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#a9c7bc;margin-bottom:14px}
+.ck2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c3c,#ff5b4a);box-shadow:0 0 12px var(--c3c,#ff5b4a)}
+.cap h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:14px}
+.cap p{color:#a9c7bc;font-size:18px;max-width:24em}
+.s3-chips{position:absolute;right:max(5vw,16px);top:22%;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.chip3{background:#dcf8c6;color:#06231c;font-weight:600;font-size:14px;padding:9px 14px;border-radius:14px 14px 4px 14px;opacity:0;transform:translateX(20px);transition:opacity .4s var(--d),transform .5s cubic-bezier(.2,.8,.2,1) var(--d)}
+.s3.k1 .chip3,.s3.k2 .chip3{opacity:1;transform:none}
+.s3.k2 .chip3{opacity:.35}
+.s3-win{position:absolute;right:max(5vw,16px);bottom:16%;background:#06231c;border:1px solid #1f7a5e;border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.s3-win b{font:800 44px "Hanken Grotesk",sans-serif;color:var(--ok);line-height:1}
+.s3-win span{color:#a9c7bc;font-size:14px;margin-top:4px}
+.s3.k2 .s3-win{opacity:1;transform:none}
+.s3-bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(28px + env(safe-area-inset-bottom,0px));height:3px;border-radius:3px;background:#17463a}
+.s3-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--c3c,#ff5b4a);border-radius:3px}
+.s3.k0{--c3c:#ff5b4a}.s3.k1{--c3c:#f5d36b}.s3.k2{--c3c:#2cc38c}
+@media(max-width:800px){.s3-caps{top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:none;width:auto;right:max(5vw,16px)}.cap{top:auto;bottom:0;transform:translateY(18px)}.cap.on{transform:none}.cap h2{font-size:clamp(28px,8vw,40px)}.cap p{font-size:16px}.s3-chips{top:max(16px,env(safe-area-inset-top,0px));gap:6px}.s3-st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,#04170f 45%);pointer-events:none}.s3-ui{z-index:1}.chip3{font-size:12px;padding:6px 10px}.s3-win{bottom:auto;top:max(16px,env(safe-area-inset-top,0px));left:max(5vw,16px);right:auto;padding:10px 14px}.s3-win b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.s3{height:auto}.s3-st{position:relative;height:auto;min-height:100svh}}
+@media(prefers-reduced-motion:reduce){.s3-caps{position:relative;top:auto;transform:none;padding-top:55svh;width:auto}.cap{position:relative;opacity:1;transform:none;margin-bottom:28px}.s3-bar{display:none}}
+/* v7: topografía */
+.hero::after,.end::after{display:none}
+.hero,.end{background:#06231c}
+
+/* v9: textos nuevos */
+.pre{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin-bottom:14px}
+.bench{font-size:14px;color:var(--onm);margin-top:10px}
+.rec{margin-top:14px;padding:14px 16px;border:1px solid #1d4a3c;border-radius:14px;background:rgba(44,195,140,.06)}
+.rec p{color:var(--on);font-size:16px}.rec b{color:var(--ok)}.rec .small{font-size:12.5px;color:var(--onm);margin-top:6px;line-height:1.45}
+.short{margin-top:clamp(50px,7vw,90px)}
+.short h3{font:800 clamp(26px,3.2vw,40px)/1.1 "Hanken Grotesk",sans-serif;color:var(--on);margin-bottom:10px}
+.short .sub{color:var(--onm)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.tf{padding:18px;border-radius:16px;border:1px solid #1d4a3c;background:rgba(255,255,255,.02)}
+.tf b{display:block;color:var(--on);font-size:17px;margin:10px 0 6px}.tf p{color:var(--onm);font-size:15px}
+.tg{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid #ff5b4a66;color:#ffb3a8}
+.tg.on{border-color:#2cc38c66;color:var(--ok)}
+.desg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding:clamp(18px,3vw,30px);border-radius:22px;background:#0a2c23;border:1px solid #1d4a3c}
+.desg .dh{grid-column:1/-1}.desg h4{font:800 22px "Hanken Grotesk",sans-serif;color:var(--on);margin-bottom:6px}.desg .dh p{color:var(--onm);font-size:15px}
+.desg label{display:grid;gap:6px;font-size:13px;color:var(--onm)}
+.desg input[type=number],.desg input[type=email]{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid #2a5a4b;background:#06231c;color:var(--on)}
+.desg .chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px}
+.desg button{justify-self:start;border:0;cursor:pointer}.pvw{grid-column:1/-1;font-size:13px;color:var(--ok)}
+.cond{margin-top:14px;font-size:14px}.cond summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cond ul{margin:10px 0 0 18px;display:grid;gap:6px;font-size:13.5px;line-height:1.45;opacity:.85}
+.top .pre{grid-column:1/-1;margin-bottom:-18px}
+.pz .cond li{display:list-item}.pz .cond li::before{display:none}.cond ul{list-style:disc}
+.cond summary{display:inline-flex;gap:8px;align-items:center}.cond summary::after{font-size:18px;color:inherit}
+@media(max-width:800px){.cond li{font-size:13px}}
+@media(max-width:800px){.three,.desg{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<a href="#main" class="skip-link">Saltar al contenido</a>
 
-<header class="nav" id="nav">
-  <a href="/" class="logo" aria-label="AXIONA Systems, inicio">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="39" width="64" height="6" fill="#1d57c9"/><path d="M32,4 L60,58 L4,58 Z M32,27 L47,51 L17,51 Z" fill="#0d1b33" fill-rule="evenodd"/></svg>
-    <span translate="no">AXIONA <small>SYSTEMS</small></span>
-  </a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="#como-funciona">Cómo funciona</a>
-    <a href="#calculadora">Calculadora</a>
-    <a href="#precios">Precios</a>
-    <a href="#preguntas">Preguntas</a>
-  </nav>
-  <a class="btn btn-small" href="mailto:ceo@axionasystems.es" data-call>
-    <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada
-  </a>
-  <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobilePanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-  </button>
+<header class="band hero"><canvas class="fx" id="fx-hero" aria-hidden="true"></canvas>
+ <div class="in">
+  <nav><div class="logo"><i></i>AXIONA</div><div class="links"><a href="#fugas">Cómo funciona</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div><a class="b b2" href="#cierre">Pide una llamada</a></nav>
+  <div class="top">
+   <p class="pre">Para clínicas dentales de Barcelona</p>
+   <h1>Cada silla vacía es margen <span>que no vuelve.</span></h1>
+   <div><p class="lead">Confirmamos cada cita por WhatsApp y, si alguien cancela, ofrecemos el hueco a tu lista de espera. Tu recepción no llama a nadie para llenarlo.</p>
+   <div class="btns"><a class="b b1" href="#cierre">Pide una llamada</a><a class="b b2" href="#calculadora">Calcula cuánto pierdes</a></div></div>
+  </div>
+  <div class="board" aria-label="Agenda de ejemplo: una cita cancelada se vuelve a llenar">
+   <div class="cal" id="cal"></div>
+   <div class="side">
+    <div class="st"><span>WhatsApp de la clínica</span><span id="clock">martes 09:12</span></div>
+    <div class="msg sys" data-s="1">Laura cancela su cita de mañana a las 10:30</div>
+    <div class="msg sys" data-s="2">Se ofrece la hora a 3 pacientes de la lista de espera</div>
+    <div class="msg out" data-s="3">Hola Marta. Se ha liberado un hueco mañana a las 10:30 con la doctora. ¿Te va bien?</div>
+    <div class="msg inn" data-s="4">uy sí, perfecto</div>
+    <div class="msg out" data-s="5">Hecho. Te esperamos mañana a las 10:30.</div>
+    <div class="tot"><span>Hueco ocupado</span><strong id="sum">0 €</strong></div>
+   </div>
+  </div>
+  <p class="note">Agenda y conversación de ejemplo. Los mensajes llevan el tono de tu clínica y los apruebas tú.</p>
+ </div>
 </header>
-<nav class="mobile-panel" id="mobilePanel" aria-label="Menú móvil">
-  <a href="#como-funciona">Cómo funciona</a>
-  <a href="#calculadora">Calculadora</a>
-  <a href="#precios">Precios</a>
-  <a href="#preguntas">Preguntas</a>
-  <a class="btn" href="mailto:ceo@axionasystems.es" data-call>
-    <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada
-  </a>
-</nav>
 
-<!-- fixed layers of the scroll story: the ground colour and the 3D agenda -->
-<div class="stage" aria-hidden="true">
-  <div class="stage-ground" id="stageGround"></div>
-  <canvas class="stage-canvas" id="stageCanvas"></canvas>
-</div>
+<div class="mq" aria-hidden="true"><div class="rib"><div class="tr" id="mqt"></div></div></div>
 
-<main id="main">
-
-  <div class="story" id="story">
-
-    <!-- 1 · HERO -->
-    <section class="act act-hero" id="top" data-act data-ground="#e9f0fa" style="--tall:125" aria-labelledby="hero-title">
-      <div class="act-pin">
-        <div class="act-text">
-          <p class="kicker">Para clínicas dentales de Barcelona</p>
-          <h1 id="hero-title">Cada silla vacía <span class="dim">es margen que no vuelve.</span></h1>
-          <p class="lede">Confirmamos cada cita por WhatsApp y llenamos los huecos con tu lista de espera. Tu recepción no hace ni una llamada.</p>
-          <div class="ctas">
-            <a class="btn" href="mailto:ceo@axionasystems.es" data-call>
-              <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada
-            </a>
-            <a class="link" href="#calculadora">Calcula cuánto pierdes</a>
-          </div>
-        </div>
-        <div class="act-slot" data-slot>
-          <picture>
-            <source media="(prefers-reduced-motion: reduce) and (max-width: 900px)" srcset="/assets/img/hilo-hero-lleno-m.webp" width="920" height="804" />
-            <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/hilo-hero-lleno-d.webp" width="1400" height="950" />
-            <source media="(max-width: 900px)" srcset="/assets/img/hilo-hero-m.webp" width="920" height="804" />
-            <img src="/assets/img/hilo-hero-d.webp" width="1400" height="950" alt="" fetchpriority="high" decoding="async" id="heroPoster" />
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 · DEMO -->
-    <section class="act act-demo" id="demo" data-act data-ground="#ffffff" style="--tall:180" aria-labelledby="demo-title">
-      <div class="act-pin">
-        <div class="act-text">
-          <h2 id="demo-title">Alguien cancela. <span class="dim">El hueco se ofrece solo.</span></h2>
-          <ol class="chat" aria-label="Conversación de ejemplo por WhatsApp">
-            <li class="chat-note" data-at="0.06">Laura cancela su cita de mañana a las 10:30.</li>
-            <li class="chat-note" data-at="0.3">El sistema ofrece la hora a 3 pacientes de la lista de espera.</li>
-            <li class="chat-msg chat-out" data-at="0.36">Hola Marta. Se ha liberado un hueco mañana a las 10:30 con la doctora. ¿Te va bien?</li>
-            <li class="chat-msg chat-in" data-at="0.5">uy sí, perfecto</li>
-            <li class="chat-msg chat-out" data-at="0.66">Hecho. Te esperamos mañana a las 10:30.</li>
-            <li class="chat-result" data-at="0.76"><span>Hueco ocupado</span><b>+85&nbsp;€</b></li>
-          </ol>
-          <p class="fine">Conversación de ejemplo. Los mensajes llevan el tono de tu clínica y los apruebas tú.</p>
-        </div>
-        <div class="act-slot" data-slot>
-          <picture>
-            <source media="(max-width: 900px)" srcset="/assets/img/hilo-demo-m.webp" width="920" height="552" />
-            <img src="/assets/img/hilo-demo-d.webp" width="1400" height="1278" alt="" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 · LAS TRES FUGAS -->
-    <section class="act act-leaks" id="sistemas" data-act data-ground="#f1f5fb" style="--tall:180" aria-labelledby="leaks-title">
-      <div class="act-pin">
-        <div class="act-text">
-          <h2 id="leaks-title">Los pacientes ya los tienes. <span class="dim">Se pierden en los huecos.</span></h2>
-          <div class="leaks" id="leaks">
-            <div class="leak is-open" data-at="0">
-              <h3><button type="button" class="leak-trigger" id="leak-btn-1" aria-expanded="true" aria-controls="leak-panel-1"><span class="leak-n">1</span>Citas que no se presentan</button></h3>
-              <div class="leak-panel" id="leak-panel-1" role="region" aria-labelledby="leak-btn-1"><p>El paciente recibe un WhatsApp 72 y 24 horas antes y confirma, cambia o cancela respondiendo. Si cancela, la hora se ofrece a tu lista de espera hasta que alguien la coge. <span class="leak-system" translate="no">Sistema Silla Llena.</span></p></div>
-            </div>
-            <div class="leak is-open" data-at="0.5">
-              <h3><button type="button" class="leak-trigger" id="leak-btn-2" aria-expanded="true" aria-controls="leak-panel-2"><span class="leak-n">2</span>Pacientes que dejaron de venir</button></h3>
-              <div class="leak-panel" id="leak-panel-2" role="region" aria-labelledby="leak-btn-2"><p>Escribimos a quien lleva más de seis meses sin pasar por la clínica. Cada mensaje lo apruebas tú antes de que salga. <span class="leak-system" translate="no">Sistema Rescate de Facturación.</span></p></div>
-            </div>
-            <div class="leak is-open" data-at="0.74">
-              <h3><button type="button" class="leak-trigger" id="leak-btn-3" aria-expanded="true" aria-controls="leak-panel-3"><span class="leak-n">3</span>Consultas fuera de horario</button></h3>
-              <div class="leak-panel" id="leak-panel-3" role="region" aria-labelledby="leak-btn-3"><p>Quien pregunta por un implante un sábado a las diez de la noche recibe respuesta y una propuesta de cita. No espera al lunes. <span class="leak-system" translate="no">Sistema Piloto Automático.</span></p></div>
-            </div>
-          </div>
-        </div>
-        <div class="act-slot" data-slot>
-          <picture>
-            <source media="(max-width: 900px)" srcset="/assets/img/hilo-fugas-m.webp" width="920" height="614" />
-            <img src="/assets/img/hilo-fugas-d.webp" width="1400" height="1000" alt="" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 · CÓMO FUNCIONA -->
-    <section class="act act-weeks" id="como-funciona" data-act data-ground="#ffffff" style="--tall:190" aria-labelledby="weeks-title">
-      <div class="act-pin">
-        <div class="act-text">
-          <h2 id="weeks-title">Cuatro semanas. <span class="dim">Tu software no cambia.</span></h2>
-          <ol class="steps" id="steps">
-            <li class="step is-on" data-at="0"><button type="button" class="step-trigger"><span class="step-when">Semana 1</span><span class="step-name">Auditoría</span></button><p class="step-text">Miramos tu agenda y medimos dónde se pierde dinero.</p></li>
-            <li class="step is-on" data-at="0.25"><button type="button" class="step-trigger"><span class="step-when">Semana 2</span><span class="step-name">Conexión</span></button><p class="step-text">Nos conectamos a Gesden o Clinicsoft sin parar la consulta.</p></li>
-            <li class="step is-on" data-at="0.5"><button type="button" class="step-trigger"><span class="step-when">Semana 3</span><span class="step-name">Prueba</span></button><p class="step-text">El sistema trabaja en paralelo y tú apruebas cada mensaje.</p></li>
-            <li class="step is-on" data-at="0.75"><button type="button" class="step-trigger"><span class="step-when">Semana 4</span><span class="step-name">Funciona solo</span></button><p class="step-text">Cada lunes te llega cuánto dinero ha vuelto y de dónde.</p></li>
-          </ol>
-          <p class="trust">Funciona con <b translate="no">Gesden</b>, <b translate="no">Clinicsoft</b> y <b translate="no">WhatsApp Business</b>. Los datos se alojan en la UE. <a href="#faq-datos">Qué datos usamos</a></p>
-        </div>
-        <div class="act-slot" data-slot>
-          <picture>
-            <source media="(max-width: 900px)" srcset="/assets/img/hilo-semanas-m.webp" width="920" height="726" />
-            <img src="/assets/img/hilo-semanas-d.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5 · CALCULADORA -->
-    <section class="act act-calc on-brand" id="calculadora" data-act data-free data-ground="#143a7a" aria-labelledby="calc-title">
-      <div class="calc-layout">
-        <div class="act-slot calc-slot" data-slot>
-          <picture>
-            <source media="(max-width: 900px)" srcset="/assets/img/hilo-calc-m.webp" width="920" height="622" />
-            <img src="/assets/img/hilo-calc-d.webp" width="1400" height="972" alt="" loading="lazy" decoding="async" />
-          </picture>
-          <div class="grid2d" id="calcGrid" hidden></div>
-          <p class="calc-live" aria-hidden="true"><b id="calc-live-figure">30.600&nbsp;€</b> al año</p>
-        </div>
-        <div class="act-text calc-main">
-          <h2 id="calc-title">Cuánto pierde tu clínica <span class="dim">en citas que no se presentan.</span></h2>
-          <p class="calc-example" id="calc-example-note">Valores de ejemplo de una clínica de dos sillones. Cámbialos por los tuyos.</p>
-
-          <div class="calc-fields">
-            <div class="calc-field" role="group" aria-labelledby="lbl-citas">
-              <span class="calc-label" id="lbl-citas">Citas al mes</span>
-              <div class="calc-controls">
-                <input type="range" id="slider-citas" min="20" max="1000" step="10" value="200" aria-labelledby="lbl-citas" />
-                <div class="calc-num"><input type="text" inputmode="numeric" id="input-citas" value="200" autocomplete="off" aria-labelledby="lbl-citas" /></div>
-              </div>
-            </div>
-            <div class="calc-field" role="group" aria-labelledby="lbl-tasa">
-              <span class="calc-label" id="lbl-tasa">Ausencias y cancelaciones de última hora</span>
-              <div class="calc-controls">
-                <input type="range" id="slider-tasa" min="1" max="40" step="1" value="15" aria-labelledby="lbl-tasa" />
-                <div class="calc-num has-unit"><input type="text" inputmode="numeric" id="input-tasa" value="15" autocomplete="off" aria-labelledby="lbl-tasa" /><span class="unit">%</span></div>
-              </div>
-            </div>
-            <div class="calc-field" role="group" aria-labelledby="lbl-ticket">
-              <span class="calc-label" id="lbl-ticket">Ticket medio</span>
-              <div class="calc-controls">
-                <input type="range" id="slider-ticket" min="30" max="500" step="5" value="85" aria-labelledby="lbl-ticket" />
-                <div class="calc-num has-unit"><input type="text" inputmode="decimal" id="input-ticket" value="85" autocomplete="off" aria-labelledby="lbl-ticket" /><span class="unit">€</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-result" id="calc-result-panel">
-            <p class="calc-result-label">Se te escapan al año</p>
-            <p class="calc-figure"><span id="out-fuga-anual">30.600</span><span class="unit">€</span></p>
-            <p class="calc-sub"><span><b id="out-fuga-mes">2.550&nbsp;€</b> al mes</span><span><b id="out-citas-perdidas">30</b> citas perdidas al mes</span></p>
-            <div class="calc-mode" role="group" aria-label="Qué enseña la agenda">
-              <button type="button" data-mode="pierde" aria-pressed="true">Lo que pierdes</button>
-              <button type="button" data-mode="recupera" aria-pressed="false">Lo que se recupera</button>
-            </div>
-            <p class="calc-recover">Se pueden recuperar <b id="out-rec-mes">1.989&nbsp;€</b> al mes, <b id="out-rec-anual">23.868&nbsp;€</b> al año.</p>
-            <p class="calc-recover-low" id="calc-recover-low" hidden>Con estos números la fuga es pequeña. Un sistema como el nuestro solo tendría sentido con un alcance reducido. Cuéntamelo en la llamada y lo ajustamos.</p>
-            <p class="fine" id="calc-unit">Cada cuadro es una cita. En rojo, las que no se presentan; en verde, las que se recuperan.</p>
-          </div>
-          <div id="calc-sr-announce" class="visually-hidden" role="status" aria-live="polite"></div>
-        </div>
-      </div>
-
-      <!-- after the result: where the clinic stands, and why this figure is not the whole picture -->
-      <div class="calc-after">
-        <div class="calc-sector">
-          <h3>Cómo estás frente al sector</h3>
-          <div class="sector-bar" role="img" id="sector-bar" aria-label="Tu tasa de ausencias frente al rango habitual del sector, entre el 12 % y el 18 %">
-            <div class="sector-range" id="sector-range"></div>
-            <div class="sector-marker" id="sector-marker"></div>
-          </div>
-          <div class="sector-scale"><span>0 %</span><span>Lo habitual: del 12 al 18 %</span><span>40 %</span></div>
-          <p id="sector-text">Estás dentro del rango habitual del sector, entre el 12 % y el 18 %. Es lo normal, pero se puede bajar.</p>
-        </div>
-        <details class="more">
-          <summary>Cómo se calcula</summary>
-          <div class="more-body">
-            <ul class="terms">
-              <li><b>Citas al mes.</b> Las que gestiona tu clínica en un mes normal.</li>
-              <li><b>Ausencias y cancelaciones de última hora.</b> Las citas que no se presentan o se cancelan tan tarde que el hueco se queda vacío.</li>
-              <li><b>Ticket medio.</b> Lo que factura de media una cita normal en tu clínica.</li>
-            </ul>
-            <p>La fuga es tus citas al mes por tu tasa de ausencias por tu ticket medio. La recuperación junta dos efectos: bajar la tasa de ausencias hasta el 6 % confirmando cada cita, y rellenar en torno al 45 % de los huecos que aún se cancelen con la lista de espera. El rango del 12 % al 18 % es el habitual en clínicas dentales. Son estimaciones con medias del sector. Tu cifra real depende de tu agenda, de los tratamientos que haces y de tu base de pacientes.</p>
-          </div>
-        </details>
-      </div>
-
-      <div class="calc-rest" id="informe">
-        <div class="calc-rest-why">
-          <h3 class="calc-rest-title">Esta cifra se queda corta.</h3>
-          <p>La calculadora mide una de las tres fugas por las que una clínica pierde facturación. Las otras dos no salen en ningún número de arriba.</p>
-          <ul class="measured">
-            <li class="is-measured"><span class="measured-tag">Medida</span><b>Citas que no se presentan</b><span>El paciente confirmó, está en la agenda y no aparece. Es la única fuga que calcula esta página.</span></li>
-            <li><span class="measured-tag">Sin medir</span><b>Pacientes que dejaron de venir</b><span>Pasaron por tu clínica, salieron contentos y llevan más de un año sin volver porque nadie les ha escrito.</span></li>
-            <li><span class="measured-tag">Sin medir</span><b>Consultas que nadie contesta a tiempo</b><span>Alguien pregunta por un implante un sábado por la noche, le contestan el lunes y para entonces ya ha reservado en otra clínica.</span></li>
-          </ul>
-        </div>
-        <div class="calc-rest-form">
-          <h3>Te calculo las tres fugas, no solo esta</h3>
-          <p>Con dos datos más calculo también los pacientes que dejaron de venir y las consultas sin respuesta, y te digo qué parte del total se puede recuperar en tu caso. No te llamo ni te hago seguimiento si no me lo pides.</p>
-          <form id="calc-email-form" class="form form-on-brand" novalidate>
-            <input type="hidden" name="_subject" value="Nuevo informe pedido desde la calculadora de AXIONA" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <input type="hidden" name="citas_al_mes" id="hid-citas" />
-            <input type="hidden" name="tasa_ausencias" id="hid-tasa" />
-            <input type="hidden" name="ticket_medio" id="hid-ticket" />
-            <input type="hidden" name="fuga_mensual" id="hid-fuga-mes" />
-            <input type="hidden" name="fuga_anual" id="hid-fuga-anual" />
-            <input type="hidden" name="recuperable_mensual" id="hid-rec-mes" />
-            <input type="hidden" name="recuperable_anual" id="hid-rec-anual" />
-            <div class="field">
-              <label for="calc-pacientes">Pacientes en tu base de datos <span class="optional">(opcional)</span></label>
-              <input type="text" inputmode="numeric" id="calc-pacientes" name="pacientes_base" placeholder="900…" autocomplete="off" aria-describedby="hint-pacientes" />
-              <span class="hint" id="hint-pacientes">Aproximado. Todos los que han pasado por la clínica desde que abriste.</span>
-            </div>
-            <div class="field">
-              <label for="calc-consultas">Consultas al mes por web, Instagram o Google <span class="optional">(opcional)</span></label>
-              <input type="text" inputmode="numeric" id="calc-consultas" name="consultas_mes" placeholder="40…" autocomplete="off" aria-describedby="hint-consultas" />
-              <span class="hint" id="hint-consultas">Aproximado. Gente que pregunta sin ser paciente todavía.</span>
-            </div>
-            <div class="field full">
-              <label for="calc-email">Email</label>
-              <input type="email" spellcheck="false" id="calc-email" name="email" required placeholder="nombre@tuclinica.com" autocomplete="email" />
-            </div>
-            <label class="consent full">
-              <input type="checkbox" id="calc-consent" name="consentimiento" required />
-              <span>Acepto recibir el informe y comunicaciones de AXIONA Systems. Puedo darme de baja cuando quiera. <a href="/politica-privacidad">Política de privacidad</a>.</span>
-            </label>
-            <div class="form-foot full">
-              <button type="submit" class="btn btn-light btn-plain" id="calc-submit-btn">Enviar el desglose</button>
-              <p class="form-msg" id="calc-form-status" role="status" aria-live="polite"></p>
-            </div>
-            <p class="form-legal full">No comparto tu correo con nadie. Puedes darte de baja en cualquier envío con un clic.</p>
-          </form>
-          <p class="form-done" id="calc-form-success" role="status" hidden>Enviado. Te llegará a tu bandeja en cuanto lo prepare. Si no lo ves, mira en promociones o spam.</p>
-          <p class="calc-rest-or">Si prefieres verlo conmigo, <a href="mailto:ceo@axionasystems.es" data-call>pide una llamada</a> y lo calculamos con tu agenda delante.</p>
-        </div>
-      </div>
-    </section>
-
+<section class="s3" id="silla">
+ <div class="s3-st">
+  <canvas id="c3" aria-hidden="true"></canvas>
+  <div class="s3-ui">
+   <div class="s3-caps">
+    <div class="cap on" data-s="0"><span class="ck2">Jueves · 10:30</span><h2>Laura cancela su limpieza.</h2><p>Si nadie ofrece esa hora, el sillón se queda vacío y el doctor espera.</p></div>
+    <div class="cap" data-s="1"><span class="ck2">Jueves · 10:31</span><h2>El hueco se ofrece solo.</h2><p>Un WhatsApp a tres pacientes de tu lista de espera. Recepción no llama a nadie.</p></div>
+    <div class="cap" data-s="2"><span class="ck2">Jueves · 10:39</span><h2>Marta lo coge.</h2><p>La cita vuelve a la agenda con su nombre. Son 85 € que se habrían perdido.</p></div>
+   </div>
+   <div class="s3-chips" aria-hidden="true">
+    <span class="chip3" style="--d:0s">WhatsApp a Marta S.</span>
+    <span class="chip3" style="--d:.15s">WhatsApp a Pere B.</span>
+    <span class="chip3" style="--d:.3s">WhatsApp a Laia M.</span>
+   </div>
+   <div class="s3-win" aria-hidden="true"><b>+85 €</b><span>Hueco de las 10:30 recuperado</span></div>
+   <div class="s3-bar" aria-hidden="true"><i></i></div>
   </div>
+ </div>
+</section>
 
-  <!-- 6 · PRECIOS Y GARANTÍA -->
-  <section class="band band-prices" id="precios" aria-labelledby="precios-title">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 id="precios-title">Lo que cuesta. <span class="dim">La cifra exacta, después de ver tu agenda.</span></h2>
-        <p>Hay un sistema para cada fuga. Empiezas por la que más te cuesta y añades las otras cuando veas la cifra.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3 translate="no">Silla Llena</h3>
-          <p class="plan-for">Para las citas que no se presentan.</p>
-          <p class="price"><span class="price-from">Desde</span><span class="price-amount">690</span><span class="price-unit">€ al mes</span></p>
-          <a class="btn" href="mailto:ceo@axionasystems.es" data-call><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada</a>
-          <details class="more">
-            <summary>Qué incluye</summary>
-            <ul class="more-body">
-              <li>Recordatorios por WhatsApp a 72 y 24 horas</li>
-              <li>Lista de espera automática para los huecos que se liberan</li>
-              <li>Instalación: 990 €, una sola vez</li>
-            </ul>
-          </details>
-        </article>
-        <article class="plan">
-          <h3 translate="no">Rescate de Facturación</h3>
-          <p class="plan-for">Para las cancelaciones y los pacientes que no vuelven.</p>
-          <p class="price"><span class="price-from">Desde</span><span class="price-amount">1.190</span><span class="price-unit">€ al mes</span></p>
-          <a class="btn" href="mailto:ceo@axionasystems.es" data-call><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada</a>
-          <details class="more">
-            <summary>Qué incluye</summary>
-            <ul class="more-body">
-              <li>Las cancelaciones se convierten en citas para otros pacientes</li>
-              <li>Mensajes a pacientes con más de seis meses sin venir</li>
-              <li>Instalación: 1.490 €, una sola vez</li>
-            </ul>
-          </details>
-        </article>
-        <article class="plan">
-          <h3 translate="no">Piloto Automático</h3>
-          <p class="plan-for">Para que la agenda funcione sin tu equipo.</p>
-          <p class="price"><span class="price-from">Desde</span><span class="price-amount">1.990</span><span class="price-unit">€ al mes</span></p>
-          <a class="btn" href="mailto:ceo@axionasystems.es" data-call><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada</a>
-          <details class="more">
-            <summary>Qué incluye</summary>
-            <ul class="more-body">
-              <li>Agenda gestionada de principio a fin</li>
-              <li>Respuesta a consultas a cualquier hora</li>
-              <li>Informe semanal con lo que ha vuelto en euros</li>
-              <li>Instalación: 1.990 €, una sola vez</li>
-            </ul>
-          </details>
-        </article>
-      </div>
-      <div class="plans-foot">
-        <p>El precio depende del volumen de tu clínica. La instalación va aparte, de 990 € a 1.990 € según el plan. Precios sin IVA.</p>
-        <details class="more">
-          <summary>Instalación y permanencia</summary>
-          <div class="more-body">
-            <p>La instalación incluye la conexión con tu software, la limpieza de tu base de datos, la configuración y las pruebas supervisadas. En la llamada vemos tus números y te digo la cifra exacta.</p>
-            <p>Hay una permanencia mínima de tres meses, que es lo que tarda el sistema en estar en marcha y medido. Después cancelas cuando quieras avisando con quince días.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
+<section class="band man glow grain">
+ <div class="in">
+  <p class="big" id="manifesto">Nadie monta una clínica para perseguir a la gente por teléfono. No hay departamentos: hablas siempre conmigo. Mi equipo y yo hacemos la auditoría, instalamos el sistema y cada lunes te escribo con lo que ha vuelto en euros, también cuando la semana ha ido mal. Si algo falla, sabes a quién llamar.</p>
+  <div class="sig"><i>HC</i><span>Hugo Corbalán, fundador de AXIONA Systems</span></div>
+ </div>
+</section>
 
-  <section class="band band-guarantee" aria-labelledby="garantia-title">
-    <div class="wrap">
-      <p class="kicker">Garantía de 30 días</p>
-      <h2 id="garantia-title">Si no recupera el doble de tu cuota, dejas de pagar.</h2>
-      <details class="more">
-        <summary>Condiciones de la garantía</summary>
-        <div class="more-body">
-          <p>Si en los primeros 30 días de funcionamiento autónomo el sistema no genera al menos el doble de tu cuota mensual, dejamos de facturarte hasta que lo haga. Aplica siempre que tengamos acceso a la agenda y a la base de pacientes en los plazos acordados.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 7 · QUIÉN ESTÁ DETRÁS -->
-  <section class="band band-about" id="nosotros" aria-labelledby="nosotros-title">
-    <div class="wrap about">
-      <h2 id="nosotros-title">Nadie monta una clínica para perseguir a la gente por teléfono.</h2>
-      <div class="about-body">
-        <p class="about-lede">No hay departamentos y hablas siempre con la misma persona. Mi equipo y yo hacemos la auditoría, instalamos el sistema y te escribimos el lunes con los resultados, buenos o malos. Si algo falla, sabes a quién llamar.</p>
-        <p class="about-sign">Hugo Corbalán, fundador de AXIONA Systems</p>
-        <details class="more">
-          <summary>Por qué existe AXIONA</summary>
-          <div class="more-body">
-            <p>Al sector dental le llevan años contando lo mismo: que el problema es que no te conoce suficiente gente.</p>
-            <p>El dinero se va por los huecos. El paciente que no aparece un martes y nadie llama a nadie para ocupar esa hora. Los cientos de nombres de tu base de datos a los que nadie ha escrito en más de un año. La consulta de Instagram que llega un sábado y se contesta el lunes.</p>
-            <p>AXIONA instala lo que tapa esas fugas. No cambiamos tu software ni le pedimos nada nuevo a tu equipo. Funciona por debajo y cada semana te dice cuánto dinero ha vuelto y de dónde.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 · PREGUNTAS -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type":"Question","name":"Esto ya lo hace mi software de gestión, ¿no?","acceptedAnswer":{"@type":"Answer","text":"Tu software avisa. Este sistema gestiona. Cuando un paciente cancela el martes por la mañana la cita del jueves, ¿tu software busca a alguien para ocupar ese hueco? Ahí está todo el valor."}},
-      {"@type":"Question","name":"Mis pacientes son mayores, muchos no usan WhatsApp.","acceptedAnswer":{"@type":"Answer","text":"Por eso, si el WhatsApp no se entrega, el sistema manda un SMS. En la auditoría medimos qué parte de tu base tiene WhatsApp activo, y casi siempre es más de lo que se cree. Si hay un grupo al que no se puede llegar, se excluye y el sistema trabaja con el resto."}},
-      {"@type":"Question","name":"¿No sonará a robot? No quiero molestar a mis pacientes.","acceptedAnswer":{"@type":"Answer","text":"Los mensajes se escriben con el tono de tu clínica y los apruebas tú, palabra por palabra, antes de que salga ninguno. Luego hay una fase de prueba en la que validas cada mensaje real antes de enviarlo. Y vigilamos las bajas, así que si algo molesta lo vemos en días."}},
-      {"@type":"Question","name":"¿Qué pasa con los datos de mis pacientes?","acceptedAnswer":{"@type":"Answer","text":"Firmamos un contrato de encargado de tratamiento y usamos solo los datos mínimos: nombre, teléfono, cita y tipo de tratamiento. No accedemos a historiales clínicos ni a imágenes. Los datos se alojan en la UE y siguen siendo tuyos: puedes exportarlos o pedir que se borren cuando quieras."}},
-      {"@type":"Question","name":"Por ese dinero contrato a alguien media jornada.","acceptedAnswer":{"@type":"Answer","text":"Haz la cuenta completa con el salario bruto, las cotizaciones, las vacaciones, las bajas, la formación y la rotación. Y luego compara lo que hace cada uno. Esa persona trabaja unas horas concretas de lunes a viernes. El sistema trabaja todos los días a cualquier hora y no se olvida de nadie."}},
-      {"@type":"Question","name":"Ya probé algo parecido y no funcionó.","acceptedAnswer":{"@type":"Answer","text":"Cuéntame qué probaste y qué falló. Casi siempre era un recordatorio automático sin gestión de huecos, sin segmentar y sin nadie detrás ajustándolo cuando dejaba de funcionar. Que lo hayas intentado quiere decir que ya conoces el problema."}},
-      {"@type":"Question","name":"¿Por qué el precio no es fijo?","acceptedAnswer":{"@type":"Answer","text":"Porque lo que recupera tampoco lo es. Una clínica de 400 citas al mes tiene más huecos que llenar que una de 200 con el mismo sistema. Cobramos en proporción a lo que recuperas, y así una clínica pequeña no paga lo mismo que una grande."}},
-      {"@type":"Question","name":"He visto chatbots por 50 € al mes. ¿Por qué esto cuesta más?","acceptedAnswer":{"@type":"Answer","text":"Un chatbot responde preguntas en tu web. Nosotros nos conectamos a tu agenda, confirmamos cada cita, llenamos los huecos con tu lista de espera, escribimos a los pacientes que llevan meses sin venir y cada semana te decimos en euros lo que ha vuelto. Lo instalamos y lo mantenemos nosotros. Si lo que buscas es un chatbot, hay opciones más baratas y tienen sentido."}}
-    ]
-  }
-  </script>
-  <section class="band band-faq" id="preguntas" aria-labelledby="preguntas-title">
-    <div class="wrap faq">
-      <h2 id="preguntas-title">Lo que me preguntan antes de empezar</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"><span>Esto ya lo hace mi software de gestión, ¿no?</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><div class="faq-panel-inner"><p>Tu software avisa. Este sistema gestiona. Cuando un paciente cancela el martes por la mañana la cita del jueves, ¿tu software busca a alguien para ocupar ese hueco? Ahí está todo el valor.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span>Mis pacientes son mayores, muchos no usan WhatsApp.</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><div class="faq-panel-inner"><p>Por eso, si el WhatsApp no se entrega, el sistema manda un SMS. En la auditoría medimos qué parte de tu base tiene WhatsApp activo, y casi siempre es más de lo que se cree. Si hay un grupo al que no se puede llegar, se excluye y el sistema trabaja con el resto.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"><span>¿No sonará a robot? No quiero molestar a mis pacientes.</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-panel-inner"><p>Los mensajes se escriben con el tono de tu clínica y los apruebas tú, palabra por palabra, antes de que salga ninguno. Luego hay una fase de prueba en la que validas cada mensaje real antes de enviarlo. Y vigilamos las bajas, así que si algo molesta lo vemos en días.</p></div></div>
-        </div>
-        <div class="faq-item" id="faq-datos">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"><span>¿Qué pasa con los datos de mis pacientes?</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4"><div class="faq-panel-inner"><p>Firmamos un contrato de encargado de tratamiento y usamos solo los datos mínimos: nombre, teléfono, cita y tipo de tratamiento. No accedemos a historiales clínicos ni a imágenes. Los datos se alojan en la UE y siguen siendo tuyos: puedes exportarlos o pedir que se borren cuando quieras.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5"><span>Por ese dinero contrato a alguien media jornada.</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-panel-inner"><p>Haz la cuenta completa con el salario bruto, las cotizaciones, las vacaciones, las bajas, la formación y la rotación. Y luego compara lo que hace cada uno. Esa persona trabaja unas horas concretas de lunes a viernes. El sistema trabaja todos los días a cualquier hora y no se olvida de nadie.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6"><span>Ya probé algo parecido y no funcionó.</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-panel-inner"><p>Cuéntame qué probaste y qué falló. Casi siempre era un recordatorio automático sin gestión de huecos, sin segmentar y sin nadie detrás ajustándolo cuando dejaba de funcionar. Que lo hayas intentado quiere decir que ya conoces el problema.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-7" aria-expanded="false" aria-controls="faq-panel-7"><span>¿Por qué el precio no es fijo?</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7"><div class="faq-panel-inner"><p>Porque lo que recupera tampoco lo es. Una clínica de 400 citas al mes tiene más huecos que llenar que una de 200 con el mismo sistema. Cobramos en proporción a lo que recuperas, y así una clínica pequeña no paga lo mismo que una grande.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q"><button type="button" class="faq-trigger" id="faq-btn-8" aria-expanded="false" aria-controls="faq-panel-8"><span>He visto chatbots por 50 € al mes. ¿Por qué esto cuesta más?</span><svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-panel" id="faq-panel-8" role="region" aria-labelledby="faq-btn-8"><div class="faq-panel-inner"><p>Un chatbot responde preguntas en tu web. Nosotros nos conectamos a tu agenda, confirmamos cada cita, llenamos los huecos con tu lista de espera, escribimos a los pacientes que llevan meses sin venir y cada semana te decimos en euros lo que ha vuelto. Lo instalamos y lo mantenemos nosotros. Si lo que buscas es un chatbot, hay opciones más baratas y tienen sentido.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 · CONTACTO -->
-  <section class="band band-contact on-dark" id="contacto" aria-labelledby="contacto-title">
-    <div class="wrap contact">
-      <div>
-        <h2 id="contacto-title">Haz la cuenta. <span class="dim">Después decides.</span></h2>
-        <p class="lede">Escríbeme y te llamo. En treinta minutos vemos tu agenda y te digo cuánto se pierde y qué parte se puede recuperar. La cifra es tuya aunque no trabajemos juntos.</p>
-        <div class="ctas">
-          <a class="btn btn-brand" href="mailto:ceo@axionasystems.es" data-call>
-            <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pide una llamada
-          </a>
-        </div>
-        <p class="copy-row">Si no se abre tu correo, escribe a <span class="email">ceo@axionasystems.es</span> <button type="button" class="copy-btn" data-copy="ceo@axionasystems.es">Copiar</button></p>
-      </div>
-      <details class="more more-form" id="form-details">
-        <summary>Prefiero dejar mis datos y que me escribas tú</summary>
-        <div class="more-body">
-          <p>Te respondo en menos de 24 horas laborables.</p>
-          <form id="leadForm" class="form" novalidate>
-            <input type="hidden" name="_subject" value="Nueva solicitud desde la web de AXIONA" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="field">
-              <label for="f-name">Nombre</label>
-              <input id="f-name" name="nombre" type="text" placeholder="Tu nombre…" required autocomplete="name" />
-            </div>
-            <div class="field">
-              <label for="f-clinic">Clínica</label>
-              <input id="f-clinic" name="clinica" type="text" placeholder="Clínica Dental…" required autocomplete="organization" />
-            </div>
-            <div class="field">
-              <label for="f-phone">Teléfono o WhatsApp</label>
-              <input id="f-phone" name="telefono" type="tel" placeholder="600 000 000" required autocomplete="tel" />
-            </div>
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" spellcheck="false" placeholder="tu@clinica.com" required autocomplete="email" />
-            </div>
-            <div class="field full">
-              <label for="f-volume">Citas al mes</label>
-              <select id="f-volume" name="citas_al_mes" required>
-                <option value="" disabled selected>Elige un rango</option>
-                <option>Menos de 50</option>
-                <option>Entre 50 y 150</option>
-                <option>Entre 150 y 300</option>
-                <option>Más de 300</option>
-              </select>
-            </div>
-            <div class="form-foot full">
-              <button type="submit" class="btn btn-brand btn-plain">Enviar</button>
-              <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-            </div>
-            <p class="form-legal full">Uso tus datos solo para responder a esta solicitud. Más información en la <a href="/politica-privacidad">política de privacidad</a>.</p>
-          </form>
-        </div>
-      </details>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer on-dark">
-  <div class="wrap">
-    <div class="footer-top">
-      <a href="/" class="logo" aria-label="AXIONA Systems, inicio">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="39" width="64" height="6" fill="#8db8ff"/><path d="M32,4 L60,58 L4,58 Z M32,27 L47,51 L17,51 Z" fill="#e8edf6" fill-rule="evenodd"/></svg>
-        <span translate="no">AXIONA <small>SYSTEMS</small></span>
-      </a>
-      <nav class="footer-links" aria-label="Pie de página">
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#calculadora">Calculadora</a>
-        <a href="#precios">Precios</a>
-        <a href="#preguntas">Preguntas</a>
-        <a href="mailto:ceo@axionasystems.es">ceo@axionasystems.es</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> AXIONA Systems · Hugo Corbalán Romera · Barcelona</span>
-      <nav aria-label="Legal">
-        <a href="/politica-privacidad">Privacidad</a>
-        <a href="/aviso-legal">Aviso legal</a>
-        <a href="/politica-cookies">Cookies</a>
-        <button type="button" data-cookie-settings>Configurar cookies</button>
-      </nav>
-    </div>
+<section class="band fx2 dots" id="fugas">
+ <div class="in">
+  <div class="fx2-head"><h2>Los pacientes ya los tienes. Se pierden en los huecos.</h2><p class="sub">Hay tres sitios por donde se escapa la facturación de una clínica. Un sistema para cada uno.</p></div>
+  <div class="fx2-grid">
+   <div class="stage" aria-hidden="true"><div class="stage-in" id="stage"></div><div class="stage-nav" id="snav"><i></i><i></i><i></i></div></div>
+   <div class="steps">
+    <article class="step" data-k="0"><div class="sk">Fuga 1 de 3 · Silla Llena</div><h3>Citas que no se presentan</h3>
+     <p>El paciente recibe un WhatsApp 72 y 24 horas antes y confirma, cambia o cancela contestando. Si cancela, la hora se ofrece a tu lista de espera hasta que alguien la coge.</p>
+     <ul class="chips"><li>Aviso 72 h y 24 h antes</li><li>Hueco a la lista de espera</li><li>Confirmación contestando</li></ul>
+     <div class="pv"></div><div class="from">Desde 690 € al mes</div></article>
+    <article class="step" data-k="1"><div class="sk">Fuga 2 de 3 · Rescate de Facturación</div><h3>Pacientes que dejaron de venir</h3>
+     <p>Escribimos a quien lleva más de seis meses sin pasar por la clínica para su revisión. Si contesta, se le da cita. Cada mensaje lo apruebas tú antes de que salga.</p>
+     <ul class="chips"><li>Más de seis meses sin venir</li><li>Apruebas cada mensaje</li><li>Con el tono de tu clínica</li></ul>
+     <div class="pv"></div><div class="from">Desde 1.190 € al mes</div></article>
+    <article class="step" data-k="2"><div class="sk">Fuga 3 de 3 · Piloto Automático</div><h3>Consultas fuera de horario</h3>
+     <p>Quien pregunta por un implante un sábado a las diez de la noche recibe respuesta en el momento y una propuesta de cita. No espera al lunes ni se va a otra clínica.</p>
+     <ul class="chips"><li>Responde a cualquier hora</li><li>Propone cita con tu agenda</li><li>Recepción la confirma el lunes</li></ul>
+     <div class="pv"></div><div class="from">Desde 1.990 € al mes</div></article>
+   </div>
   </div>
-</footer>
+  <p class="note2">Pantallas de ejemplo con pacientes inventados.</p>
+ </div>
+</section>
 
-<script src="/assets/axiona.js"></script>
-<script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
-<script src="/assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
-<script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
-<script src="/assets/home.js" defer></script>
-<script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/ayuda.js" defer></script>
+<section class="band route glow grain">
+ <div class="in">
+  <h2>Cuatro semanas. No cambias de programa.</h2>
+  <div class="rt" id="rt">
+   <div class="ln"><i></i></div><span class="tok"></span>
+   <div class="st2"><span class="stn">1</span><small>Semana 1</small><h3>Auditoría</h3><p>Miramos tu agenda y calculamos cuánto se pierde en cada fuga.</p></div>
+   <div class="st2"><span class="stn">2</span><small>Semana 2</small><h3>Conexión</h3><p>Conectamos el sistema a tu agenda sin parar la consulta.</p></div>
+   <div class="st2"><span class="stn">3</span><small>Semana 3</small><h3>Prueba</h3><p>El sistema trabaja en paralelo y tú apruebas cada mensaje antes de que salga.</p></div>
+   <div class="st2"><span class="stn">4</span><small>Semana 4</small><h3>En marcha</h3><p>Cada lunes te llega cuánto dinero ha vuelto y de dónde.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ck" id="calculadora"><canvas class="fx" id="fx-calc" aria-hidden="true"></canvas>
+ <div class="in calc">
+  <div>
+   <h2>Cuánto pierde tu clínica en citas que no se presentan.</h2>
+   <p class="sub">Valores de ejemplo de una clínica de dos sillones. Cámbialos por los tuyos.</p>
+   <div class="inputs">
+    <div><label for="ci">Citas al mes</label><div class="rg"><input id="ci" type="range" min="100" max="800" step="10" value="300"><output id="oci"></output></div></div>
+    <div><label for="pc">Citas que no se presentan (%)</label><div class="rg"><input id="pc" type="range" min="2" max="30" step="1" value="12"><output id="opc"></output></div></div>
+    <div><label for="tk">Precio medio de una cita (€)</label><div class="rg"><input id="tk" type="range" min="40" max="300" step="5" value="85"><output id="otk"></output></div></div>
+   </div>
+  </div>
+  <div class="res">
+   <p>Se te escapan al año</p>
+   <div class="big" id="yr"></div>
+   <p id="mo"></p>
+   <p class="bench" id="bench"></p>
+   <div class="rec"><p>Una parte se puede recuperar.</p><p class="small">Cuánta depende de tu lista de espera y de con cuánta antelación avisan los pacientes. Te lo digo después de ver tu agenda. Esta calculadora enseña lo que pierdes, no promete lo que vuelve.</p></div>
+   <div class="chairs" id="gr" aria-hidden="true"></div>
+   <div class="legend"><span><b></b>Silla vacía</span><span><b class="g"></b>Cita atendida</span></div>
+   <p class="how">Cada silla es una cita del mes (se dibujan hasta 300). Cómo se calcula: citas al mes × porcentaje que no se presenta × precio medio × 12. El rango del sector sale de estudios citados por Servimedia en 2025.</p>
+  </div>
+ </div>
+ <div class="in short">
+  <h3>Esta cifra se queda corta</h3>
+  <p class="sub">La calculadora solo mide una de las tres fugas. Las otras dos no salen en ningún número de arriba.</p>
+  <div class="three">
+   <div class="tf"><span class="tg on">Medida</span><b>Citas que no se presentan</b><p>El paciente confirmó y no aparece.</p></div>
+   <div class="tf"><span class="tg">Sin medir</span><b>Pacientes que dejaron de venir</b><p>Llevan más de un año sin volver porque nadie les ha escrito.</p></div>
+   <div class="tf"><span class="tg">Sin medir</span><b>Consultas que nadie contesta a tiempo</b><p>Preguntan un sábado por la noche, les contestan el lunes y ya han reservado en otra clínica.</p></div>
+  </div>
+  <form class="desg" id="desg" action="https://formsubmit.co/ceo@axionasystems.es" method="POST">
+   <div class="dh"><h4>Te calculo las tres fugas.</h4><p>Con dos datos más te calculo las otras dos fugas y te digo qué parte se podría recuperar en tu caso. No te llamo si no me lo pides.</p></div>
+   <label>Pacientes en tu base de datos (aproximado)<input name="pacientes" type="number" min="0" inputmode="numeric" required></label>
+   <label>Consultas al mes por web, Instagram o Google (aproximado)<input name="consultas" type="number" min="0" inputmode="numeric" required></label>
+   <label>Email<input name="email" type="email" autocomplete="email" required></label>
+   <label class="chk"><input type="checkbox" required> Acepto que AXIONA use estos datos para enviarme el desglose.</label>
+   <button class="b b1" type="submit">Envíame el desglose</button>
+   <p class="pvw" id="pvw" role="status" hidden></p>
+  </form>
+ </div>
+</section>
+
+<section class="band pz weeks glow grain" id="precios">
+ <div class="in">
+  <h2>Lo que cuesta. La cifra exacta, después de ver tu agenda.</h2>
+  <p class="sub">Empiezas por la fuga que más te cuesta y añades las otras cuando veas la cifra.</p>
+  <div class="plans">
+   <div class="pl"><h3>Silla Llena</h3><p>Para las citas que no se presentan.</p><div class="pr"><small>Desde</small> 690 € <small>al mes</small></div>
+    <ul><li>WhatsApp 72 y 24 horas antes de cada cita</li><li>Huecos ofrecidos a tu lista de espera</li><li>Informe de cada lunes en euros</li></ul>
+    <a class="b b1" href="#cierre">Pide una llamada</a></div>
+   <div class="pl mid"><h3>Rescate de Facturación</h3><p>Para los pacientes que dejaron de venir.</p><div class="pr"><small>Desde</small> 1.190 € <small>al mes</small></div>
+    <ul><li>Mensajes a quien lleva más de seis meses sin venir</li><li>Apruebas cada mensaje antes de que salga</li><li>Informe de cada lunes en euros</li></ul>
+    <a class="b b1" href="#cierre">Pide una llamada</a></div>
+   <div class="pl"><h3>Piloto Automático</h3><p>Para las consultas que llegan con la clínica cerrada.</p><div class="pr"><small>Desde</small> 1.990 € <small>al mes</small></div>
+    <ul><li>Respuesta a cualquier hora</li><li>Propuesta de cita sin esperar al lunes</li><li>Informe de cada lunes en euros</li></ul>
+    <a class="b b1" href="#cierre">Pide una llamada</a></div>
+  </div>
+  <p class="fine">El precio depende del volumen de tu clínica. La instalación va aparte, de 990 € a 1.990 € según el plan. Sin permanencia. Precios sin IVA.</p>
+  <div class="gar">
+   <div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="#2a0f0a"/>
+    <g class="ring"><text font-family="Inter" font-weight="600" font-size="10.6" letter-spacing="1.5" fill="#ffe4dc"><textPath href="#circ">GARANTÍA · 30 DÍAS · FUNCIONANDO O TE DEVUELVO LA INSTALACIÓN · </textPath></text></g>
+    <circle cx="100" cy="100" r="56" fill="#ff5b4a"/>
+    <text x="100" y="98" text-anchor="middle" font-family="Hanken Grotesk" font-weight="800" font-size="44" fill="#2a0f0a">30</text>
+    <text x="100" y="122" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="#2a0f0a">días</text>
+   </svg></div>
+   <div><h3>Si en 30 días no está funcionando, te devuelvo la instalación.</h3><p>Sin permanencia. Si no te sale a cuenta, lo cancelas avisando con quince días.</p>
+    <details class="cond"><summary>Condiciones de la garantía</summary><ul>
+     <li>Los 30 días cuentan desde el inicio de la instalación.</li>
+     <li>Cubre el importe de la instalación si a los 30 días el sistema no está enviando mensajes a tus pacientes por causas nuestras.</li>
+     <li>Hace falta que la clínica nos dé acceso a la agenda y apruebe los mensajes en 48 horas.</li>
+    </ul></details></div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq glow" id="preguntas">
+ <div class="in fq">
+  <h2>Lo que me preguntan antes de empezar</h2>
+  <div>
+   <details open><summary>Esto ya lo hace mi software de gestión, ¿no?</summary><p>Tu software avisa. Esto gestiona. Cuando un paciente cancela el martes la cita del jueves, ¿tu software busca a alguien para esa hora? Si no lo hace, esa hora se pierde.</p></details>
+   <details><summary>Uso Doctoralia. ¿No es lo mismo?</summary><p>Doctoralia te trae pacientes y les recuerda la cita. Esto se ocupa de lo que pasa cuando cancelan: ofrece el hueco a tu lista de espera hasta que alguien lo coge.</p></details>
+   <details><summary>Mis pacientes son mayores, muchos no usan WhatsApp.</summary><p>En la auditoría medimos qué parte de tu base tiene WhatsApp. A quien no lo tenga, tu recepción le sigue llamando como ahora. El sistema trabaja con el resto.</p></details>
+   <details><summary>¿No sonará a robot? No quiero molestar a mis pacientes.</summary><p>Los mensajes llevan el tono de tu clínica y los apruebas tú, palabra por palabra, antes de que salga ninguno. En la fase de prueba validas cada mensaje real. Y vigilamos las bajas: si algo molesta, lo vemos en días.</p></details>
+   <details><summary>¿Qué pasa con los datos de mis pacientes?</summary><p>Firmamos un contrato de encargado de tratamiento antes de tocar nada. Usamos solo nombre, teléfono, cita y tipo de tratamiento. No accedemos a historiales ni a imágenes. Los datos son tuyos: puedes exportarlos o pedir que se borren cuando quieras.</p></details>
+   <details><summary>Por ese dinero contrato a alguien media jornada.</summary><p>Haz la cuenta entera: sueldo, cotizaciones, vacaciones, bajas y rotación. Esa persona trabaja unas horas concretas de lunes a viernes. El sistema escribe el domingo a las diez de la noche y no se olvida de nadie que tenga cita.</p></details>
+   <details><summary>¿Por qué el precio no es fijo?</summary><p>Porque lo que se recupera tampoco lo es. Una clínica de 400 citas al mes tiene el doble de huecos que una de 200. Cobramos según el volumen de tu clínica, y así una pequeña no paga lo mismo que una grande.</p></details>
+   <details><summary>He visto chatbots por 50 € al mes. ¿Por qué esto cuesta más?</summary><p>Un chatbot contesta preguntas en tu web. Esto se conecta a tu agenda, confirma cada cita, llena los huecos con tu lista de espera, escribe a los pacientes que llevan meses sin venir y cada lunes te dice en euros lo que ha vuelto. Lo instalamos y lo mantenemos nosotros. Si solo buscas un chatbot, hay opciones más baratas.</p></details>
+   <details><summary>Ya probé algo parecido y no funcionó.</summary><p>Cuéntame qué probaste. Casi siempre era un recordatorio sin gestión de huecos y sin nadie ajustándolo. Que lo hayas intentado quiere decir que ya conoces el problema.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="cierre"><canvas class="fx" id="fx-end" aria-hidden="true"></canvas>
+ <div class="in">
+  <div class="giant">Haz la cuenta.<span>Después decides.</span></div>
+  <div class="row">
+   <p>Escríbeme y te llamo. En treinta minutos vemos tu agenda y te digo cuánto se pierde y qué parte se podría recuperar. La cifra es tuya aunque no trabajemos juntos.</p>
+   <div><a class="b b1" href="mailto:ceo@axionasystems.es?subject=Quiero%20hablar%20de%20mi%20cl%C3%ADnica">Pide una llamada</a><p class="mail">O escribe a ceo@axionasystems.es</p></div>
+  </div>
+  <footer><span>AXIONA Systems · Hugo Corbalán · Barcelona</span><nav><a href="/aviso-legal">Aviso legal</a><a href="/politica-privacidad">Privacidad</a><a href="/politica-cookies">Cookies</a></nav></footer>
+ </div>
+</section>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const days=['Lun','Mar','Mié','Jue','Vie'],hours=['09:00','09:30','10:00','10:30','11:00','11:30'];
+const appts={'0-0':['Pau R.','Revisión'],'0-1':['Núria G.','Limpieza'],'0-3':['Jordi M.','Empaste'],'0-4':['Eva S.','Ortodoncia'],'1-0':['Marc T.','Implante'],'1-2':['Sara L.','Revisión'],'1-3':['Laura P.','Limpieza'],'1-5':['Toni V.','Endodoncia'],'2-1':['Clara B.','Revisión'],'2-2':['Albert F.','Empaste'],'2-4':['Rosa C.','Limpieza'],'3-0':['Iván D.','Ortodoncia'],'3-3':['Mireia A.','Revisión'],'3-5':['Joan E.','Implante'],'4-1':['Lucía H.','Limpieza'],'4-2':['David N.','Revisión'],'4-4':['Ana Q.','Empaste']};
+const cal=document.getElementById('cal');
+let h='<div></div>'+days.map((d,i)=>`<div class="h d${i+1}">${d}</div>`).join('');
+hours.forEach((t,r)=>{h+=`<div class="t">${t}</div>`;days.forEach((d,c)=>{const a=appts[c+'-'+r];h+=`<div class="c d${c+1} ${a?'':'e'}" id="c${c}-${r}">${a?`<b>${a[0]}</b>${a[1]}`:''}</div>`})});
+cal.innerHTML=h;
+const cell=document.getElementById('c1-3'),msgs=[...document.querySelectorAll('.msg')],sum=document.getElementById('sum'),clock=document.getElementById('clock');
+const steps=[
+ ()=>{cell.className='c d2';cell.innerHTML='<b>Laura P.</b>Limpieza';msgs.forEach(m=>m.classList.remove('on'));sum.textContent='0 €';clock.textContent='martes 09:12'},
+ ()=>{cell.className='c d2 x';cell.innerHTML='<b>Laura P.</b>Canceló';msgs[0].classList.add('on')},
+ ()=>{msgs[1].classList.add('on');clock.textContent='martes 09:13'},
+ ()=>{msgs[2].classList.add('on')},
+ ()=>{msgs[3].classList.add('on');clock.textContent='martes 09:21'},
+ ()=>{msgs[4].classList.add('on');cell.className='c d2 f';cell.innerHTML='<b>Marta S.</b>Lista de espera';sum.textContent='+85 €'},
+ ()=>{}
+];
+if(still){steps.forEach(s=>s())}else{let i=0;const tick=()=>{steps[i]();i=(i+1)%steps.length;setTimeout(tick,i===0?3200:1500)};tick()}
+
+const words=['Agenda sin huecos','Silla Llena','Pacientes que vuelven','Respuesta a las 22:00','Rescate de Facturación','Piloto Automático'];
+const half=words.map(w=>`<span>${w}</span>`).join('');
+document.getElementById('mqt').innerHTML=half+half;
+
+const man=document.getElementById('manifesto');
+man.innerHTML=man.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const ws=[...man.querySelectorAll('span')];
+
+const rt=document.getElementById('rt');
+const onScroll=()=>{const vh=innerHeight;
+ const r=man.getBoundingClientRect();const p=still?1:Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.35)));const k=Math.round(p*ws.length);ws.forEach((s,i)=>s.classList.toggle('on',i<k));
+ const q=rt.getBoundingClientRect();const pr=still?1:Math.min(1,Math.max(0,(vh*0.75-q.top)/(q.height*0.9)));rt.style.setProperty('--p',(pr*100)+'%');
+ rt.querySelectorAll('.stn').forEach((s,i)=>{const on=pr>=i/3-0.01;s.style.borderColor=on?'var(--okd)':'';s.style.background=on?'var(--okd)':'';s.style.color=on?'var(--bg)':''})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+const fmt=n=>Math.round(n).toLocaleString('es-ES');
+const ci=document.getElementById('ci'),pc=document.getElementById('pc'),tk=document.getElementById('tk'),gr=document.getElementById('gr');
+const bench=document.getElementById('bench');
+const calc=()=>{const c=+ci.value,p=+pc.value,t=+tk.value,lost=c*p/100,m=lost*t;
+ bench.textContent='En clínicas privadas no se presentan entre el 12 y el 19 % de las citas. '+(p<12?'Estás por debajo de lo habitual.':p<=19?'Estás en lo habitual del sector.':'Estás por encima de lo habitual.');
+ document.getElementById('oci').textContent=fmt(c);document.getElementById('opc').textContent=p+' %';document.getElementById('otk').textContent=t+' €';
+ document.getElementById('yr').textContent=fmt(m*12)+' €';
+ document.getElementById('mo').textContent=fmt(m)+' € al mes · '+fmt(lost)+' citas vacías al mes';
+ const n=Math.min(c,300),k=Math.round(n*p/100);let sd=7;const set=new Set([...Array(n).keys()].map(i=>{sd=sd*16807%2147483647;return[sd,i]}).sort((a,b)=>a[0]-b[0]).slice(0,k).map(x=>x[1]));
+ let cells='';for(let i=0;i<n;i++){cells+=`<i class="${set.has(i)?'l':''}"></i>`}gr.innerHTML=cells};
+[ci,pc,tk].forEach(x=>x.addEventListener('input',calc));calc();
+document.getElementById('desg').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,st=document.getElementById('pvw'),bt=f.querySelector('button[type=submit]');if(!f.checkValidity()){f.reportValidity();return}bt.disabled=true;st.hidden=false;st.textContent='Enviando…';const d=Object.fromEntries(new FormData(f));d._subject='Desglose de las tres fugas (web)';const g=id=>{const x=document.getElementById(id);return x?x.value:''};d.citas_mes=g('ci');d.ausencias_pct=g('pc');d.precio_cita=g('tk');fetch('https://formsubmit.co/ajax/ceo@axionasystems.es',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():Promise.reject()).then(r=>{if(String(r.success)!=='true')throw 0;f.querySelectorAll('label,button').forEach(x=>x.hidden=true);st.textContent='Recibido. Te envío el desglose por correo.'}).catch(()=>{st.textContent='No he podido confirmar el envío. Escríbeme a ceo@axionasystems.es.';bt.disabled=false})});
+}
+</script>
+<script>
+/* fondos animados con WebGL: ligeros, se paran fuera de pantalla */
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=matchMedia('(max-width: 700px)').matches;
+const FS=`precision mediump float;uniform vec2 r;uniform float t;uniform vec3 a,b,c,g;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,m=.5;for(int i=0;i<4;i++){v+=m*n(p);p=p*2.02+vec2(1.7,9.2);m*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.6;
+vec2 q=vec2(fb(p+t*.03),fb(p+vec2(5.2,1.3)-t*.025));
+float f=fb(p+1.2*q);
+vec3 col=mix(a,b,clamp(uv.y*.55+uv.x*.25+f*.35,0.,1.));
+col=mix(col,c,smoothstep(.55,1.,f)*.35);
+float k=f*12.;float d=abs(fract(k)-.5);
+float ln=1.-smoothstep(.0,.035,d);
+float mask=smoothstep(.15,.95,uv.x*.7+uv.y*.6);
+col+=g*ln*.16*mask;
+col*=1.-.35*pow(distance(uv,vec2(.6,.6)),2.);
+gl_FragColor=vec4(col,1.);}`;
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+const hex=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+const make=(cv,pal)=>{
+ const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
+ const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U=k=>gl.getUniformLocation(pr,k);['a','b','c','g'].forEach((k,i)=>gl.uniform3fv(U(k),hex(pal[i])));
+ const ur=U('r'),ut=U('t');const scale=small?.35:.5;
+ const size=()=>{const w=Math.max(2,Math.round(cv.clientWidth*scale)),hh=Math.max(2,Math.round(cv.clientHeight*scale));if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh);gl.uniform2f(ur,w,hh)}};
+ let vis=false,raf=0,last=0;const t0=performance.now()-Math.random()*20000;
+ const frame=now=>{raf=0;if(!vis)return;if(small&&now-last<50){raf=requestAnimationFrame(frame);return}last=now;size();gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)raf=requestAnimationFrame(frame)};
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)});io.observe(cv);
+ const ro=new ResizeObserver(()=>{if(still&&vis){size();gl.uniform1f(ut,12.);gl.drawArrays(gl.TRIANGLES,0,3)}});ro.observe(cv);
+};
+make(document.getElementById('fx-calc'),['#03120c','#08392b','#0c5c45','#2fbf89']);
+}
+</script>
+<script>
+/* fugas: pantallas animadas */
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+document.querySelectorAll('a.b1').forEach(a=>{const t=a.textContent.trim();a.innerHTML=`<span class="lblw"><span class="lbl" data-alt="Abriendo tu correo">${t}</span></span><span class="ico">${arrow}${arrow}</span>`;
+ if(a.getAttribute('href').startsWith('mailto'))a.addEventListener('click',()=>{a.classList.add('sent');setTimeout(()=>a.classList.remove('sent'),2600)})});
+document.querySelectorAll('a.b2').forEach(a=>{if(a.getAttribute('href')==='#calculadora')a.insertAdjacentHTML('beforeend','<span class="dn">↓</span>')});
+const heroCta=document.querySelector('.top .b1');if(heroCta&&!still)heroCta.classList.add('pulse');
+if(!still&&matchMedia('(hover:hover) and (min-width:900px)').matches){document.querySelectorAll('.b1').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})})}
+
+const T={
+0:()=>`<div class="scr-h"><b>Agenda del jueves</b><span class="live">En directo</span></div>
+ ${[['09:00','Pau R.','Revisión'],['09:30','Núria G.','Limpieza'],['10:30','Laura P.','Limpieza'],['11:00','Jordi M.','Empaste'],['11:30','Eva S.','Ortodoncia']].map((r,i)=>`<div class="row" data-i="${i}"><span class="tm">${r[0]}</span><span class="nm"><b>${r[1]}</b><span>${r[2]}</span></span><span class="st">Aviso enviado</span></div>`).join('')}
+ <div class="toast"><span>Hueco de las 10:30 ocupado por la lista de espera</span><strong>+85 €</strong></div>`,
+1:()=>`<div class="scr-h"><b>Pacientes sin venir</b><span>Más de 6 meses</span></div>
+ ${[['Joan E.','Última visita: hace 8 meses'],['Carme V.','Última visita: hace 11 meses'],['Òscar L.','Última visita: hace 7 meses'],['Silvia R.','Última visita: hace 14 meses']].map((r,i)=>`<div class="row" data-i="${i}" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm"><b>${r[0]}</b><span>${r[1]}</span></span><span class="st wait">Por aprobar</span></div>`).join('')}
+ <div class="toast"><span>Joan vuelve a revisión el martes a las 17:00</span><strong>Cita</strong></div>`,
+2:()=>`<div class="scr-h"><b>WhatsApp de la clínica</b><span>Sábado 22:04</span></div>
+ <div class="phone"><div class="ph">Hoy</div>
+ <div class="bub bin">Hola, ¿tenéis hueco para ver lo de un implante?</div>
+ <div class="typing"><i></i><i></i><i></i></div>
+ <div class="bub bout">Hola. Sí, el martes a las 17:00 con la doctora. ¿Te la reservo?</div>
+ <div class="bub bin">vale, perfecto</div>
+ <div class="bub bout">Hecho. Te esperamos el martes a las 17:00.</div>
+ <div class="booked">Cita propuesta en la agenda</div></div>`};
+const S={
+0:[s=>{},s=>s.st(0,'ok','Confirmada'),s=>s.st(1,'ok','Confirmada'),s=>{s.st(2,'bad','Cancela');s.row(2,'hot')},s=>s.st(3,'ok','Confirmada'),s=>s.st(2,'wait','Ofrecida a 3'),s=>{s.row(2,'won');s.nm(2,'Marta S.','Lista de espera');s.st(2,'ok','Confirmada')},s=>{s.st(4,'ok','Confirmada');s.on('.toast')},s=>{}],
+1:[s=>{},s=>s.st(0,'','Aprobado'),s=>{s.st(0,'','Enviado');s.st(1,'','Aprobado')},s=>{s.st(1,'','Enviado');s.st(2,'','Aprobado')},s=>{s.st(0,'ok','Ha respondido');s.row(0,'won')},s=>{s.st(2,'','Enviado');s.st(0,'ok','Cita martes')},s=>s.on('.toast'),s=>{}],
+2:[s=>{},s=>s.on('.bub',0),s=>s.on('.typing'),s=>{s.off('.typing');s.on('.bub',1)},s=>s.on('.bub',2),s=>s.on('.bub',3),s=>s.on('.booked'),s=>{}]};
+const insts=[];
+const mk=(host,k,stage)=>{const el=document.createElement('div');el.className='scr';host.appendChild(el);insts.push({el,k,stage});};
+const stage=document.getElementById('stage');[0,1,2].forEach(k=>mk(stage,k,true));
+document.querySelectorAll('.step').forEach(st=>mk(st.querySelector('.pv'),+st.dataset.k,false));
+const api=el=>({st:(i,c,t)=>{const x=el.querySelectorAll('.row .st')[i];x.className='st '+c;x.textContent=t},row:(i,c)=>{el.querySelectorAll('.row')[i].className='row '+c},
+ nm:(i,a,b)=>{el.querySelectorAll('.row .nm')[i].innerHTML=`<b>${a}</b><span>${b}</span>`},on:(q,i)=>{const l=el.querySelectorAll(q);(i==null?[...l]:[l[i]]).forEach(x=>x.classList.add('on'))},off:q=>el.querySelectorAll(q).forEach(x=>x.classList.remove('on'))});
+const timers=new Map();
+const run=inst=>{clearTimeout(timers.get(inst));inst.el.innerHTML=T[inst.k]();const a=api(inst.el),steps=S[inst.k];
+ if(still){steps.forEach(f=>f(a));return}let i=0;const tick=()=>{steps[i](a);i++;if(i<steps.length)timers.set(inst,setTimeout(tick,i===1?600:1100));else timers.set(inst,setTimeout(()=>run(inst),2600))};tick()};
+const stop=inst=>clearTimeout(timers.get(inst));
+let cur=-1;const nav=[...document.querySelectorAll('#snav i')];
+const activate=k=>{if(k===cur)return;cur=k;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.k===k));nav.forEach((n,i)=>n.classList.toggle('on',i===k));
+ insts.filter(x=>x.stage).forEach(x=>{const on=x.k===k;x.el.classList.toggle('on',on);on?run(x):stop(x)})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(+e.target.dataset.k)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{const inst=insts.find(x=>x.el===e.target);if(!inst||inst.stage)return;e.isIntersecting?run(inst):stop(inst)}),{threshold:.3});
+insts.filter(x=>!x.stage).forEach(x=>{x.el.innerHTML=T[x.k]();io2.observe(x.el)});
+insts.filter(x=>x.stage).forEach(x=>{x.el.innerHTML=T[x.k]()});
+activate(0);
+}
+</script>
+<script>
+/* Topografía: curvas de nivel vivas (WebGL2), paleta AXIONA */
+{
+const FS=`#version 300 es
+precision highp float;
+uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;uniform float u_hover;uniform float u_dpr;uniform vec2 u_center;
+out vec4 o;
+uniform vec3 u_c1;uniform vec3 u_c2;uniform vec3 u_c3;uniform vec3 u_c4;
+#define CORAL u_c1
+#define GELO u_c2
+#define ANIL u_c3
+#define ABISMO u_c4
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float grain(vec2 p){uvec2 q=uvec2(ivec2(p)+4096);uint h=(q.x*1597334677u)^(q.y*3812015801u);h=(h^(h>>16u))*0x45d9f3bu;h^=h>>16u;return float(h)/4294967295.0;}
+const float N=28.0;
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.0-15.0)+10.0);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+float terrain(vec2 q){float h=0.64*vnoise(q);h+=0.28*vnoise(mat2(0.8,0.6,-0.6,0.8)*q*1.85+vec2(3.1,7.7));h+=0.08*vnoise(mat2(0.6,-0.8,0.8,0.6)*q*3.3+vec2(9.4,1.3));return h;}
+float relief(vec2 p,float t,vec2 m){
+ vec2 q=p*0.9;
+ vec2 w=vec2(vnoise(q*0.45+vec2(t,3.1)),vnoise(q*0.45+vec2(7.4,-t)))-0.5;
+ float h=terrain(q+0.22*w+vec2(t*0.5,-t*0.3));
+ h+=0.12*(vnoise(q*0.6+vec2(11.0,5.0))-0.5)*sin(t*6.0+vnoise(q*0.35)*6.28);
+ float asp=u_res.x/u_res.y;
+ float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.55,-0.15,p.y);
+ h=mix(0.42+0.3*(h-0.42),h,0.15+0.85*side);
+ vec2 d=p-m;h+=0.34*u_hover*exp(-dot(d,d)*12.0);
+ return h;}
+void main(){
+ float asp=u_res.x/u_res.y;
+ vec2 p=(gl_FragCoord.xy-0.5*u_res)/u_res.y;
+ vec2 m=(u_mouse-0.5)*vec2(asp,1.0);
+ float t=u_time*0.05;
+ p*=asp<1.0?1.25:1.0;m*=asp<1.0?1.25:1.0;
+ float h=relief(p,t,m);
+ float e=0.004;
+ vec2 g=vec2(relief(p+vec2(e,0.0),t,m)-h,relief(p+vec2(0.0,e),t,m)-h)/e;
+ vec3 nrm=normalize(vec3(-g*0.12,1.0));
+ float shade=dot(nrm,normalize(vec3(-0.6,0.7,0.55)));
+ float f=h*N;float fw=max(fwidth(f),1e-4);float k=floor(f+0.5);float dpx=abs(f-k)/fw;
+ bool master=mod(k,5.0)==0.0;
+ float px=max(u_dpr,0.5);
+ float hw=(master?1.25:0.55)*px;
+ float core=1.0-smoothstep(hw-0.5,hw+0.7,dpx);
+ float glow=exp(-dpx/((master?7.0:3.5)*px));
+ float slope=smoothstep(0.1,0.32,length(g));core*=slope;glow*=slope;
+ float a=clamp((h-0.25)/0.6,0.0,1.0);
+ vec3 lc=mix(ANIL,GELO,smoothstep(0.1,0.55,a));lc=mix(lc,CORAL,smoothstep(0.5,0.82,a));
+ float side=asp>1.0?smoothstep(-0.75,0.4,p.x):smoothstep(0.7,-0.1,p.y);
+ float lit=0.25+0.75*side;
+ float strength=(master?1.0:0.62)*lit;
+ vec3 bg=ABISMO*(0.55+0.35*a);
+ bg*=0.6+0.8*clamp(shade,0.0,1.0);
+ bg+=mix(ANIL,CORAL,a)*0.035*side;
+ vec3 col=bg;
+ col+=lc*glow*(master?0.32:0.2)*lit;
+ col=mix(col,mix(lc,vec3(1.0),master?0.25:0.1),core*strength);
+ col*=smoothstep(2.0,0.4,length(p*vec2(0.55,0.9)));
+ col+=(grain(gl_FragCoord.xy)-0.5)*0.025;
+ o=vec4(col,1.0);}`;
+const VS=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0.0,1.0);}`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hex=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+/* cumbre esmeralda, ladera verde muy claro, valle verde medio, fondo verde muy oscuro */
+const PAL=['#2cc38c','#dcefe6','#1f7a5e','#06231c'];
+const topo=(cv,host)=>{
+ const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+ if(!gl){host.classList.add('no-gl');return null}
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){host.classList.add('no-gl');return null}
+ gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());
+ const U=n=>gl.getUniformLocation(pr,n);
+ ['u_c1','u_c2','u_c3','u_c4'].forEach((n,i)=>gl.uniform3fv(U(n),hex(PAL[i])));gl.uniform2f(U('u_center'),0,0);
+ const uRes=U('u_res'),uT=U('u_time'),uM=U('u_mouse'),uH=U('u_hover'),uD=U('u_dpr');
+ let scale=1;const size=()=>{scale=Math.min(devicePixelRatio||1,2)*.5;const w=Math.max(2,Math.round(host.clientWidth*scale)),h=Math.max(2,Math.round(host.clientHeight*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(uRes,w,h);gl.uniform1f(uD,scale)};
+ const target={x:.7,y:.5,h:0},cur={x:.7,y:.5,h:0};
+ const onMove=e=>{const r=host.getBoundingClientRect();target.x=(e.clientX-r.left)/r.width;target.y=1-(e.clientY-r.top)/r.height;target.h=1;if(still)frame(performance.now())};
+ const onLeave=()=>{target.h=0;if(still)frame(performance.now())};
+ host.addEventListener('pointermove',onMove,{passive:true});host.addEventListener('pointerleave',onLeave);
+ let raf=0,vis=false,last=performance.now();const t0=performance.now();
+ const frame=now=>{raf=0;const dt=Math.min(.1,(now-last)/1000)||1/60;last=now;const fps=1/dt;
+  const kp=1-Math.pow(.94,60/fps),kh=1-Math.pow(.96,60/fps);
+  if(still){cur.x=target.x;cur.y=target.y;cur.h=target.h}else{cur.x+=(target.x-cur.x)*kp;cur.y+=(target.y-cur.y)*kp;cur.h+=(target.h-cur.h)*kh}
+  size();gl.uniform1f(uT,still?18:(now-t0)/1000);gl.uniform2f(uM,cur.x,cur.y);gl.uniform1f(uH,cur.h);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(vis&&!still)raf=requestAnimationFrame(frame)};
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}},{rootMargin:'100px'});io.observe(host);
+ const ro=new ResizeObserver(()=>{if(!raf)raf=requestAnimationFrame(frame)});ro.observe(host);
+ return{dispose(){cancelAnimationFrame(raf);io.disconnect();ro.disconnect();host.removeEventListener('pointermove',onMove);host.removeEventListener('pointerleave',onLeave);gl.getExtension('WEBGL_lose_context')?.loseContext()}};
+};
+topo(document.getElementById('fx-hero'),document.querySelector('.hero'));
+topo(document.getElementById('fx-end'),document.querySelector('.end'));
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* sillón dental 3D que cuenta la cancelación con el scroll */
+{
+const sec=document.getElementById('silla'),cv=document.getElementById('c3');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=matchMedia('(max-width: 800px)').matches;
+const caps=[...sec.querySelectorAll('.cap')],bar=sec.querySelector('.s3-bar');
+let stage=-1;
+const setStage=k=>{if(k===stage)return;stage=k;sec.classList.remove('k0','k1','k2');sec.classList.add('k'+k);caps.forEach((c,i)=>c.classList.toggle('on',i===k))};
+const prog=()=>{const r=sec.getBoundingClientRect(),tot=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))};
+setStage(still?2:0);
+
+if(typeof THREE!=='undefined'){
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true,powerPreference:'high-performance'})}catch(e){R=null}
+ if(R){
+ R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.25:2));
+ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.74;
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(small?34:28,1,.1,50);
+
+ /* entorno de estudio para reflejos */
+ const env=new THREE.Scene();
+ const eb=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x0c2a21,side:THREE.BackSide}));eb.scale.set(14,8,14);env.add(eb);
+ const lamp=(w,h,x,y,z,ry,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;m.lookAt(0,1,0);env.add(m)};
+ lamp(6,2,0,3.8,0,0,0xffffff,3);lamp(3,4,-5,2,2,0,0xffffff,1.6);lamp(3,3,5,2,-1,0,0xcffff0,1.2);lamp(8,1,0,.5,6,0,0xffffff,.8);
+ const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04).texture;
+
+ const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,5,4);scene.add(key);
+ scene.add(new THREE.HemisphereLight(0xdffff2,0x04170f,.5));
+ const glow=new THREE.PointLight(0xff5b4a,2.2,3.2);glow.position.set(.2,1.05,.4);scene.add(glow);
+
+ const white=new THREE.MeshPhysicalMaterial({color:0xe8ecea,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.12});
+ const chrome=new THREE.MeshPhysicalMaterial({color:0xdfe7e4,roughness:.18,metalness:1});
+ const dark=new THREE.MeshPhysicalMaterial({color:0x0b1a15,roughness:.5,metalness:.2});
+ const uph=new THREE.MeshPhysicalMaterial({color:0xeee3cc,roughness:.62,metalness:0,clearcoat:.15,clearcoatRoughness:.5,emissive:0x000000,envMapIntensity:.55});
+
+ const seg=small?6:10;
+ const rr=(w,l,r)=>{const s=new THREE.Shape(),x=-w/2,y=-l/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+l-r);s.quadraticCurveTo(x+w,y+l,x+w-r,y+l);s.lineTo(x+r,y+l);s.quadraticCurveTo(x,y+l,x,y+l-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+ const slab=(w,l,t,r,mat)=>{const b=Math.min(t*.45,.04);const g=new THREE.ExtrudeGeometry(rr(w,l,r),{depth:Math.max(.001,t-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:seg/2|0||2,curveSegments:seg});g.rotateX(-Math.PI/2);g.translate(0,b,0);const m=new THREE.Mesh(g,mat);return m};
+ /* una pieza: carcasa blanca + cojín */
+ const part=(len,wid,len2)=>{const g=new THREE.Group();const sh=slab(len,wid,.07,.12,white);g.add(sh);const cu=slab(len2||len-.06,wid-.06,.09,.11,uph);cu.position.y=.065;g.add(cu);return g};
+
+ const chair=new THREE.Group();scene.add(chair);
+ /* suelo: sombra suave y anillo de estado */
+ const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.55,'rgba(0,0,0,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,256,256);
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.002;scene.add(shadow);
+ const ringMat=new THREE.MeshBasicMaterial({color:0xff5b4a,transparent:true,opacity:.9});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.007,8,160),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=.004;scene.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.25,.003,6,160),new THREE.MeshBasicMaterial({color:0x2a5a4b,transparent:true,opacity:.7}));ring2.rotation.x=Math.PI/2;ring2.position.y=.003;scene.add(ring2);
+
+ /* sillón dental realista (inspirado en la foto de Hugo): tapizado marfil continuo, carcasa blanca, base ovalada, escupidera, lámpara, módulo de instrumental y taburete */
+ const V3=(x,y,z)=>new THREE.Vector3(x,y,z||0);
+ const sweep=(pts,nS,wF,hF,off,mat,nC)=>{nC=nC||(small?16:28);const cur=new THREE.CatmullRomCurve3(pts.map(p=>V3(p[0],p[1])),false,'centripetal');const pos=[],idx=[];const edge=.07;
+  for(let i=0;i<=nS;i++){const s=i/nS;const P=cur.getPoint(s),T=cur.getTangent(s);const N=V3(T.y,-T.x);
+   const te=Math.min(1,s/edge,(1-s)/edge);const k=Math.sqrt(Math.max(0,1-(1-te)*(1-te)));
+   const W=wF(s)*k,H=hF(s)*k;
+   for(let j=0;j<nC;j++){const a=j/nC*Math.PI*2,c=Math.cos(a),si=Math.sin(a);const u=W/2*Math.sign(c)*Math.pow(Math.abs(c),.45),v=H/2*Math.sign(si)*Math.pow(Math.abs(si),.6)+(si>0?H*.08*si:0);
+    pos.push(P.x+N.x*(v+off),P.y+N.y*(v+off),u)}}
+  for(let i=0;i<nS;i++)for(let j=0;j<nC;j++){const a=i*nC+j,b=i*nC+(j+1)%nC,c=a+nC,d=b+nC;idx.push(a,c,b,b,c,d)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return new THREE.Mesh(g,mat)};
+ const rod=(a,b,r,mat,seg2)=>{const A=V3(...a),B=V3(...b),d=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),seg2||20),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(V3(0,1,0),d.normalize());return m};
+ const lathe=(prof,mat,sx,sz)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),small?28:56),mat);m.scale.set(sx||1,1,sz||1);return m};
+ const cream=new THREE.MeshPhysicalMaterial({color:0xe2cfac,roughness:.6,clearcoat:.2,clearcoatRoughness:.5,envMapIntensity:.6});
+ const hose=new THREE.MeshPhysicalMaterial({color:0x9aa5a1,roughness:.45,clearcoat:.4});
+
+ /* tapizado continuo: pies → asiento → respaldo */
+ const path=[[1.04,.53],[.86,.6],[.62,.69],[.4,.745],[.2,.735],[0,.715],[-.18,.725],[-.32,.8],[-.47,.97],[-.62,1.15],[-.74,1.3]];
+ const wC=s=>s<.32?.42+.14*s/.32:s<.62?.56:.56-.1*(s-.62)/.38;
+ chair.add(sweep(path,small?40:80,wC,()=>.115,0,uph));
+ chair.add(sweep(path,small?40:80,s=>wC(s)+.05,()=>.06,-.085,white));
+ /* reposacabezas con su vástago */
+ chair.add(rod([-.71,1.24,0],[-.83,1.39,0],.03,white));
+ chair.add(sweep([[-.8,1.37],[-.87,1.46],[-.94,1.55]],small?14:24,()=>.27,()=>.1,0,uph));
+ chair.add(sweep([[-.8,1.37],[-.87,1.46],[-.94,1.55]],small?14:24,()=>.3,()=>.05,-.07,white));
+ /* base ovalada y columna */
+ const base=lathe([[0,0],[.4,0],[.45,.015],[.47,.045],[.45,.075],[.34,.1],[.26,.14],[.23,.25],[.22,.42],[.2,.56],[0,.57]],white,1.55,1);base.position.x=.05;chair.add(base);
+ const foot=lathe([[0,0],[.34,0],[.37,.02],[.36,.04],[0,.045]],dark,1.75,1.1);foot.position.set(.12,-.001,0);chair.add(foot);
+ /* reposabrazos */
+ const armR=sweep([[.22,.87],[.02,.9],[-.18,.87]],small?12:20,()=>.1,()=>.055,0,white);armR.position.z=.34;chair.add(armR);
+ chair.add(rod([-.12,.66,.3],[-.08,.86,.34],.018,chrome));
+ /* módulo del auxiliar: columna, escupidera y lámpara */
+ const col1=slab(.24,.26,.98,.09,white);col1.position.set(-.5,0,-.58);chair.add(col1);
+ const bowl=lathe([[0,0],[.06,0],[.1,.03],[.12,.08],[.115,.085],[.09,.035],[.05,.02],[0,.02]],white);bowl.position.set(-.33,.98,-.4);chair.add(bowl);
+ chair.add(rod([-.47,.94,-.52],[-.36,.99,-.43],.025,white));
+ chair.add(rod([-.48,1.04,-.5],[-.42,1.12,-.44],.008,chrome));
+ const pole=rod([-.5,.95,-.58],[-.5,2.12,-.58],.032,white);chair.add(pole);
+ chair.add(rod([-.5,2.12,-.58],[-.1,2.12,-.22],.026,white));
+ const knuckle=new THREE.Mesh(new THREE.SphereGeometry(.045,24,16),chrome);knuckle.position.set(-.1,2.12,-.22);chair.add(knuckle);
+ chair.add(rod([-.1,2.12,-.22],[-.16,1.97,-.05],.02,white));
+ const lh=new THREE.Group();lh.position.set(-.18,1.94,0);lh.rotation.z=.55;lh.scale.setScalar(.72);chair.add(lh);
+ const lhs=lathe([[0,.06],[.14,.055],[.19,.03],[.2,0],[.18,-.02],[0,-.02]],white,1.35,.75);lh.add(lhs);
+ const lens=new THREE.Mesh(new THREE.CircleGeometry(.16,40),new THREE.MeshBasicMaterial({color:0xfff7df}));lens.rotation.x=Math.PI/2;lens.scale.set(1.3,.7,1);lens.position.y=-.021;lh.add(lens);
+ /* módulo del doctor: bandeja con instrumentos colgando */
+ chair.add(rod([.1,.42,-.22],[.32,.88,-.56],.025,chrome));
+ const del=slab(.42,.2,.07,.06,white);del.position.set(.38,.88,-.6);chair.add(del);
+ for(let i=0;i<4;i++){const x=.24+i*.095;chair.add(rod([x,.94,-.53],[x+.03,1.08,-.5],.012,i%2?chrome:white));
+  const hc=new THREE.CatmullRomCurve3([V3(x,.9,-.51),V3(x+.01,.62,-.46),V3(x+.04,.48,-.38),V3(x+.03,.62,-.34),V3(x-.02,.86,-.5)]);
+  chair.add(new THREE.Mesh(new THREE.TubeGeometry(hc,small?16:32,.008,6,false),hose))}
+ /* taburete del dentista */
+ const stool=new THREE.Group();stool.position.set(1.12,0,-.62);chair.add(stool);
+ stool.add(lathe([[0,0],[.2,0],[.21,.015],[.19,.03],[0,.03]],dark));
+ stool.add(rod([0,.02,0],[0,.38,0],.028,chrome));
+ stool.add(lathe([[0,.36],[.19,.36],[.215,.38],[.225,.43],[.215,.48],[.19,.505],[0,.51]],cream));
+ chair.position.y=0;
+ const C={grey:new THREE.Color(0xe2cfac),red:new THREE.Color(0xe8553f),amber:new THREE.Color(0xf2b632),green:new THREE.Color(0x2cc38c)};
+ const col=new THREE.Color(),tmp=new THREE.Color(),CR=new THREE.Color(0xe2cfac);
+ const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ let vis=false,raf=0,t0=performance.now();
+ const draw=now=>{raf=0;const p=still?1:prog();const t=(now-t0)/1000;
+  const k=p<.36?0:p<.68?1:2;setStage(still?2:k);bar.style.setProperty('--p',(p*100)+'%');
+  /* color del cojín y la luz */
+  if(p<.04){col.copy(C.grey).lerp(C.red,sm(0,.04,p))}else if(p<.5){col.copy(C.red).lerp(tmp.copy(C.amber),sm(.36,.5,p))}else{col.copy(C.amber).lerp(C.green,sm(.58,.74,p))}
+  uph.color.copy(CR).lerp(col,.5);uph.emissive.copy(col).multiplyScalar(.12+.12*Math.sin(t*2.4)*(still?0:1)*(k===1?1:.4));
+  glow.color.copy(col);ringMat.color.copy(col);
+  /* cámara y giro */
+  const turn=-.75+p*1.25+(still?0:Math.sin(t*.4)*.04);
+  chair.rotation.y=turn;
+  const d=small?7.6:5.4;cam.position.set(Math.sin(.5)*d,small?2.3:1.75,Math.cos(.5)*d);
+  if(!small){cam.position.x-=.9;}
+  cam.lookAt(small?.1:-.55,small?.35:.95,0);
+  ring.scale.setScalar(1+(k===1&&!still?.03*Math.sin(t*3):0));
+  R.render(scene,cam);
+  if(vis&&!still)raf=requestAnimationFrame(draw)};
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){size();raf=requestAnimationFrame(draw)}},{rootMargin:'100px'});io.observe(sec);
+ const ro=new ResizeObserver(()=>{size();if(!raf)raf=requestAnimationFrame(draw)});ro.observe(cv);
+ }
+}
+if(still||typeof THREE==='undefined'){addEventListener('scroll',()=>{},{passive:true})}else{addEventListener('scroll',()=>{const p=prog();setStage(p<.36?0:p<.68?1:2)},{passive:true})}
+}
+</script>
 </body>
 </html>
